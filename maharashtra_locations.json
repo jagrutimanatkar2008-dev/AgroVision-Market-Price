@@ -5,7 +5,7 @@
   "districts": [
     {
       "district_code": "466",
-      "district_english": "",
+      "district_english": "Ahilyanagar",
       "district_marathi": "अहिल्यानगर",
       "talukas": [
         {
@@ -82,7 +82,7 @@
     },
     {
       "district_code": "467",
-      "district_english": "",
+      "district_english": "Akola",
       "district_marathi": "अकोला",
       "talukas": [
         {
@@ -124,7 +124,7 @@
     },
     {
       "district_code": "468",
-      "district_english": "",
+      "district_english": "Amravati",
       "district_marathi": "अमरावती",
       "talukas": [
         {
@@ -201,7 +201,7 @@
     },
     {
       "district_code": "470",
-      "district_english": "",
+      "district_english": "Beed",
       "district_marathi": "बीड",
       "talukas": [
         {
@@ -263,7 +263,7 @@
     },
     {
       "district_code": "471",
-      "district_english": "",
+      "district_english": "Bhandara",
       "district_marathi": "भंडारा",
       "talukas": [
         {
@@ -305,7 +305,7 @@
     },
     {
       "district_code": "472",
-      "district_english": "",
+      "district_english": "Buldhana",
       "district_marathi": "बुलढाणा",
       "talukas": [
         {
@@ -377,13 +377,13 @@
     },
     {
       "district_code": "473",
-      "district_english": "",
+      "district_english": "Chandrapur",
       "district_marathi": "चंद्रपूर",
       "talukas": [
         {
           "taluka_code": "4064",
           "taluka_english": "Warora",
-          "taluka_marathi": "वरोरा "
+          "taluka_marathi": "वरोरा"
         },
         {
           "taluka_code": "4065",
@@ -403,22 +403,22 @@
         {
           "taluka_code": "4068",
           "taluka_english": "Sawali",
-          "taluka_marathi": "सावली "
+          "taluka_marathi": "सावली"
         },
         {
           "taluka_code": "4069",
           "taluka_english": "Sindewahi",
-          "taluka_marathi": "सिंदेवाही "
+          "taluka_marathi": "सिंदेवाही"
         },
         {
           "taluka_code": "4070",
           "taluka_english": "Bhadravati",
-          "taluka_marathi": "भद्रावती "
+          "taluka_marathi": "भद्रावती"
         },
         {
           "taluka_code": "4071",
           "taluka_english": "Chandrapur",
-          "taluka_marathi": "चंद्रपूर "
+          "taluka_marathi": "चंद्रपूर"
         },
         {
           "taluka_code": "4072",
@@ -448,7 +448,7 @@
         {
           "taluka_code": "4077",
           "taluka_english": "Rajura",
-          "taluka_marathi": "राजुरा "
+          "taluka_marathi": "राजुरा"
         },
         {
           "taluka_code": "4078",
@@ -459,7 +459,7 @@
     },
     {
       "district_code": "469",
-      "district_english": "",
+      "district_english": "Chhatrapati Sambhajinagar",
       "district_marathi": "छत्रपती संभाजीनगर",
       "talukas": [
         {
@@ -511,7 +511,7 @@
     },
     {
       "district_code": "488",
-      "district_english": "",
+      "district_english": "Dharashiv",
       "district_marathi": "धाराशिव",
       "talukas": [
         {
@@ -558,7 +558,7 @@
     },
     {
       "district_code": "474",
-      "district_english": "",
+      "district_english": "Dhule",
       "district_marathi": "धुळे",
       "talukas": [
         {
@@ -585,7 +585,7 @@
     },
     {
       "district_code": "475",
-      "district_english": "",
+      "district_english": "Gadchiroli",
       "district_marathi": "गडचिरोली",
       "talukas": [
         {
@@ -601,7 +601,7 @@
         {
           "taluka_code": "4054",
           "taluka_english": "Kurkheda",
-          "taluka_marathi": "कुरखेडा "
+          "taluka_marathi": "कुरखेडा"
         },
         {
           "taluka_code": "4055",
@@ -611,48 +611,48 @@
         {
           "taluka_code": "4056",
           "taluka_english": "Dhanora",
-          "taluka_marathi": "धानोरा "
+          "taluka_marathi": "धानोरा"
         },
         {
           "taluka_code": "4057",
           "taluka_english": "Gadchiroli",
-          "taluka_marathi": "गडचिरोली "
+          "taluka_marathi": "गडचिरोली"
         },
         {
           "taluka_code": "4058",
           "taluka_english": "Chamorshi",
-          "taluka_marathi": "चामोर्शी "
+          "taluka_marathi": "चामोर्शी"
         },
         {
           "taluka_code": "4059",
           "taluka_english": "Mulchera",
-          "taluka_marathi": "मुलचेरा "
+          "taluka_marathi": "मुलचेरा"
         },
         {
           "taluka_code": "4060",
           "taluka_english": "Etapalli",
-          "taluka_marathi": "एटापल्ली "
+          "taluka_marathi": "एटापल्ली"
         },
         {
           "taluka_code": "4061",
           "taluka_english": "Bhamragad",
-          "taluka_marathi": "भामरागड "
+          "taluka_marathi": "भामरागड"
         },
         {
           "taluka_code": "4062",
           "taluka_english": "Aheri",
-          "taluka_marathi": "अहेरी "
+          "taluka_marathi": "अहेरी"
         },
         {
           "taluka_code": "4063",
           "taluka_english": "Sironcha",
-          "taluka_marathi": "सिरोंचा "
+          "taluka_marathi": "सिरोंचा"
         }
       ]
     },
     {
       "district_code": "476",
-      "district_english": "",
+      "district_english": "Gondia",
       "district_marathi": "गोंदीया",
       "talukas": [
         {
@@ -699,7 +699,7 @@
     },
     {
       "district_code": "477",
-      "district_english": "",
+      "district_english": "Hingoli",
       "district_marathi": "हिंगोली",
       "talukas": [
         {
@@ -710,7 +710,7 @@
         {
           "taluka_code": "4112",
           "taluka_english": "Hingoli",
-          "taluka_marathi": "हिंगोली "
+          "taluka_marathi": "हिंगोली"
         },
         {
           "taluka_code": "4113",
@@ -731,7 +731,7 @@
     },
     {
       "district_code": "478",
-      "district_english": "",
+      "district_english": "Jalgaon",
       "district_marathi": "जळगाव",
       "talukas": [
         {
@@ -813,7 +813,7 @@
     },
     {
       "district_code": "479",
-      "district_english": "",
+      "district_english": "Jalna",
       "district_marathi": "जालना",
       "talukas": [
         {
@@ -860,7 +860,7 @@
     },
     {
       "district_code": "480",
-      "district_english": "",
+      "district_english": "Kolhapur",
       "district_marathi": "कोल्हापूर",
       "talukas": [
         {
@@ -927,7 +927,7 @@
     },
     {
       "district_code": "481",
-      "district_english": "",
+      "district_english": "Latur",
       "district_marathi": "लातूर",
       "talukas": [
         {
@@ -984,13 +984,13 @@
     },
     {
       "district_code": "482",
-      "district_english": "",
+      "district_english": "Mumbai",
       "district_marathi": "मुंबई",
       "talukas": []
     },
     {
       "district_code": "483",
-      "district_english": "",
+      "district_english": "Mumbai Suburban",
       "district_marathi": "मुंबई उपनगर",
       "talukas": [
         {
@@ -1012,7 +1012,7 @@
     },
     {
       "district_code": "484",
-      "district_english": "",
+      "district_english": "Nagpur",
       "district_marathi": "नागपूर",
       "talukas": [
         {
@@ -1028,7 +1028,7 @@
         {
           "taluka_code": "4025",
           "taluka_english": "Kalameshwar",
-          "taluka_marathi": "कळमेश्वर "
+          "taluka_marathi": "कळमेश्वर"
         },
         {
           "taluka_code": "4026",
@@ -1089,7 +1089,7 @@
     },
     {
       "district_code": "485",
-      "district_english": "",
+      "district_english": "Nanded",
       "district_marathi": "नांदेड",
       "talukas": [
         {
@@ -1176,7 +1176,7 @@
     },
     {
       "district_code": "486",
-      "district_english": "",
+      "district_english": "Nandurbar",
       "district_marathi": "नंदूरबार",
       "talukas": [
         {
@@ -1213,7 +1213,7 @@
     },
     {
       "district_code": "487",
-      "district_english": "",
+      "district_english": "Nashik",
       "district_marathi": "नाशिक",
       "talukas": [
         {
@@ -1295,8 +1295,8 @@
     },
     {
       "district_code": "665",
-      "district_english": "",
-      "district_marathi": "पालघर ",
+      "district_english": "Palghar",
+      "district_marathi": "पालघर",
       "talukas": [
         {
           "taluka_code": "4157",
@@ -1342,7 +1342,7 @@
     },
     {
       "district_code": "489",
-      "district_english": "",
+      "district_english": "Parbhani",
       "district_marathi": "परभणी",
       "talukas": [
         {
@@ -1394,7 +1394,7 @@
     },
     {
       "district_code": "490",
-      "district_english": "",
+      "district_english": "Pune",
       "district_marathi": "पुणे",
       "talukas": [
         {
@@ -1471,7 +1471,7 @@
     },
     {
       "district_code": "491",
-      "district_english": "",
+      "district_english": "Raigad",
       "district_marathi": "रायगड",
       "talukas": [
         {
@@ -1553,7 +1553,7 @@
     },
     {
       "district_code": "492",
-      "district_english": "",
+      "district_english": "Ratnagiri",
       "district_marathi": "रत्नागिरी",
       "talukas": [
         {
@@ -1605,7 +1605,7 @@
     },
     {
       "district_code": "493",
-      "district_english": "",
+      "district_english": "Sangli",
       "district_marathi": "सांगली",
       "talukas": [
         {
@@ -1662,7 +1662,7 @@
     },
     {
       "district_code": "494",
-      "district_english": "",
+      "district_english": "Satara",
       "district_marathi": "सातारा",
       "talukas": [
         {
@@ -1724,7 +1724,7 @@
     },
     {
       "district_code": "495",
-      "district_english": "",
+      "district_english": "Sindhudurg",
       "district_marathi": "सिंधुदुर्ग",
       "talukas": [
         {
@@ -1771,7 +1771,7 @@
     },
     {
       "district_code": "496",
-      "district_english": "",
+      "district_english": "Solapur",
       "district_marathi": "सोलापूर",
       "talukas": [
         {
@@ -1833,7 +1833,7 @@
     },
     {
       "district_code": "497",
-      "district_english": "",
+      "district_english": "Thane",
       "district_marathi": "ठाणे",
       "talukas": [
         {
@@ -1875,7 +1875,7 @@
     },
     {
       "district_code": "498",
-      "district_english": "",
+      "district_english": "Wardha",
       "district_marathi": "वर्धा",
       "talukas": [
         {
@@ -1922,7 +1922,7 @@
     },
     {
       "district_code": "499",
-      "district_english": "",
+      "district_english": "Washim",
       "district_marathi": "वाशिम",
       "talukas": [
         {
@@ -1959,7 +1959,7 @@
     },
     {
       "district_code": "500",
-      "district_english": "",
+      "district_english": "Yavatmal",
       "district_marathi": "यवतमाळ",
       "talukas": [
         {
