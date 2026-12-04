@@ -1,0 +1,2048 @@
+{
+  "state": "Maharashtra",
+  "district_count": 36,
+  "taluka_count": 358,
+  "districts": [
+    {
+      "district_code": "466",
+      "district_english": "",
+      "district_marathi": "अहिल्यानगर",
+      "talukas": [
+        {
+          "taluka_code": "4201",
+          "taluka_english": "Akole",
+          "taluka_marathi": "अकोले"
+        },
+        {
+          "taluka_code": "4202",
+          "taluka_english": "Sangamner",
+          "taluka_marathi": "संगमनेर"
+        },
+        {
+          "taluka_code": "4203",
+          "taluka_english": "Kopargaon",
+          "taluka_marathi": "कोपरगाव"
+        },
+        {
+          "taluka_code": "4204",
+          "taluka_english": "Rahta",
+          "taluka_marathi": "रहाता"
+        },
+        {
+          "taluka_code": "4205",
+          "taluka_english": "Shrirampur",
+          "taluka_marathi": "श्रीरामपूर"
+        },
+        {
+          "taluka_code": "4206",
+          "taluka_english": "Nevasa",
+          "taluka_marathi": "नेवासा"
+        },
+        {
+          "taluka_code": "4207",
+          "taluka_english": "Shevgaon",
+          "taluka_marathi": "शेगाव"
+        },
+        {
+          "taluka_code": "4208",
+          "taluka_english": "Pathardi",
+          "taluka_marathi": "पाथर्डी"
+        },
+        {
+          "taluka_code": "4209",
+          "taluka_english": "Nagar",
+          "taluka_marathi": "नगर"
+        },
+        {
+          "taluka_code": "4210",
+          "taluka_english": "Rahuri",
+          "taluka_marathi": "राहुरी"
+        },
+        {
+          "taluka_code": "4211",
+          "taluka_english": "Parner",
+          "taluka_marathi": "पारनेर"
+        },
+        {
+          "taluka_code": "4212",
+          "taluka_english": "Shrigonda",
+          "taluka_marathi": "श्रीगोंदा"
+        },
+        {
+          "taluka_code": "4213",
+          "taluka_english": "Karjat",
+          "taluka_marathi": "कर्जत"
+        },
+        {
+          "taluka_code": "4214",
+          "taluka_english": "Jamkhed",
+          "taluka_marathi": "जामखेड"
+        }
+      ]
+    },
+    {
+      "district_code": "467",
+      "district_english": "",
+      "district_marathi": "अकोला",
+      "talukas": [
+        {
+          "taluka_code": "3988",
+          "taluka_english": "Telhara",
+          "taluka_marathi": "तेल्हारा"
+        },
+        {
+          "taluka_code": "3989",
+          "taluka_english": "Akot",
+          "taluka_marathi": "अकोट"
+        },
+        {
+          "taluka_code": "3990",
+          "taluka_english": "Balapur",
+          "taluka_marathi": "बाळापूर"
+        },
+        {
+          "taluka_code": "3991",
+          "taluka_english": "Akola",
+          "taluka_marathi": "अकोला"
+        },
+        {
+          "taluka_code": "3992",
+          "taluka_english": "Murtijapur",
+          "taluka_marathi": "मुर्तिजापूर"
+        },
+        {
+          "taluka_code": "3993",
+          "taluka_english": "Patur",
+          "taluka_marathi": "पातूर"
+        },
+        {
+          "taluka_code": "3994",
+          "taluka_english": "Barshitakli",
+          "taluka_marathi": "बार्शीटाकळी"
+        }
+      ]
+    },
+    {
+      "district_code": "468",
+      "district_english": "",
+      "district_marathi": "अमरावती",
+      "talukas": [
+        {
+          "taluka_code": "4001",
+          "taluka_english": "Dharni",
+          "taluka_marathi": "धारणी"
+        },
+        {
+          "taluka_code": "4002",
+          "taluka_english": "Chikhaldara",
+          "taluka_marathi": "चिखलदरा"
+        },
+        {
+          "taluka_code": "4003",
+          "taluka_english": "Anjangaon Surji",
+          "taluka_marathi": "अंजनगाव सुर्जी"
+        },
+        {
+          "taluka_code": "4004",
+          "taluka_english": "Achalpur",
+          "taluka_marathi": "अचलपूर"
+        },
+        {
+          "taluka_code": "4005",
+          "taluka_english": "Chandurbazar",
+          "taluka_marathi": "चांदूर बाजार"
+        },
+        {
+          "taluka_code": "4006",
+          "taluka_english": "Morshi",
+          "taluka_marathi": "मोर्शी"
+        },
+        {
+          "taluka_code": "4007",
+          "taluka_english": "Warud",
+          "taluka_marathi": "वरूड"
+        },
+        {
+          "taluka_code": "4008",
+          "taluka_english": "Tiosa",
+          "taluka_marathi": "तिवसा"
+        },
+        {
+          "taluka_code": "4009",
+          "taluka_english": "Amravati",
+          "taluka_marathi": "अमरावती"
+        },
+        {
+          "taluka_code": "4010",
+          "taluka_english": "Bhatkuli",
+          "taluka_marathi": "भातकुली"
+        },
+        {
+          "taluka_code": "4011",
+          "taluka_english": "Daryapur",
+          "taluka_marathi": "दर्यापूर"
+        },
+        {
+          "taluka_code": "4012",
+          "taluka_english": "Nandgaon-Khandeshwar",
+          "taluka_marathi": "नांदगाव खंडेश्वर"
+        },
+        {
+          "taluka_code": "4013",
+          "taluka_english": "Chandur Railway",
+          "taluka_marathi": "चांदूर रेल्वे"
+        },
+        {
+          "taluka_code": "4014",
+          "taluka_english": "Dhamangaon Railway",
+          "taluka_marathi": "धामनगाव रेल्वे"
+        }
+      ]
+    },
+    {
+      "district_code": "470",
+      "district_english": "",
+      "district_marathi": "बीड",
+      "talukas": [
+        {
+          "taluka_code": "4215",
+          "taluka_english": "Ashti",
+          "taluka_marathi": "आष्टी"
+        },
+        {
+          "taluka_code": "4216",
+          "taluka_english": "Patoda",
+          "taluka_marathi": "पाटोदा"
+        },
+        {
+          "taluka_code": "4217",
+          "taluka_english": "Shirur (Kasar)",
+          "taluka_marathi": "शिरूर (कासार)"
+        },
+        {
+          "taluka_code": "4218",
+          "taluka_english": "Georai",
+          "taluka_marathi": "गेवराई"
+        },
+        {
+          "taluka_code": "4219",
+          "taluka_english": "Majalgaon",
+          "taluka_marathi": "माजलगाव"
+        },
+        {
+          "taluka_code": "4220",
+          "taluka_english": "Wadwani",
+          "taluka_marathi": "वडवणी"
+        },
+        {
+          "taluka_code": "4221",
+          "taluka_english": "Beed",
+          "taluka_marathi": "बीड"
+        },
+        {
+          "taluka_code": "4222",
+          "taluka_english": "Kaij",
+          "taluka_marathi": "केज"
+        },
+        {
+          "taluka_code": "4223",
+          "taluka_english": "Dharur",
+          "taluka_marathi": "धारूर"
+        },
+        {
+          "taluka_code": "4224",
+          "taluka_english": "Parli",
+          "taluka_marathi": "परळी"
+        },
+        {
+          "taluka_code": "4225",
+          "taluka_english": "Ambejogai",
+          "taluka_marathi": "आंबेजोगाई"
+        }
+      ]
+    },
+    {
+      "district_code": "471",
+      "district_english": "",
+      "district_marathi": "भंडारा",
+      "talukas": [
+        {
+          "taluka_code": "4037",
+          "taluka_english": "Tumsar",
+          "taluka_marathi": "तुमसर"
+        },
+        {
+          "taluka_code": "4038",
+          "taluka_english": "Mohadi",
+          "taluka_marathi": "मोहाडी"
+        },
+        {
+          "taluka_code": "4039",
+          "taluka_english": "Bhandara",
+          "taluka_marathi": "भंडारा"
+        },
+        {
+          "taluka_code": "4040",
+          "taluka_english": "Sakoli",
+          "taluka_marathi": "साकोली"
+        },
+        {
+          "taluka_code": "4041",
+          "taluka_english": "Lakhani",
+          "taluka_marathi": "लाखनी"
+        },
+        {
+          "taluka_code": "4042",
+          "taluka_english": "Pauni",
+          "taluka_marathi": "पवनी"
+        },
+        {
+          "taluka_code": "4043",
+          "taluka_english": "Lakhandur",
+          "taluka_marathi": "लाखंदूर"
+        }
+      ]
+    },
+    {
+      "district_code": "472",
+      "district_english": "",
+      "district_marathi": "बुलढाणा",
+      "talukas": [
+        {
+          "taluka_code": "3975",
+          "taluka_english": "Jalgaon (Jamod)",
+          "taluka_marathi": "जळगाव (जामोद)"
+        },
+        {
+          "taluka_code": "3976",
+          "taluka_english": "Sangrampur",
+          "taluka_marathi": "संग्रामपूर"
+        },
+        {
+          "taluka_code": "3977",
+          "taluka_english": "Shegaon",
+          "taluka_marathi": "शेगाव"
+        },
+        {
+          "taluka_code": "3978",
+          "taluka_english": "Nandura",
+          "taluka_marathi": "नांदुरा"
+        },
+        {
+          "taluka_code": "3979",
+          "taluka_english": "Malkapur",
+          "taluka_marathi": "मलकापूर"
+        },
+        {
+          "taluka_code": "3980",
+          "taluka_english": "Motala",
+          "taluka_marathi": "मोताळा"
+        },
+        {
+          "taluka_code": "3981",
+          "taluka_english": "Khamgaon",
+          "taluka_marathi": "खामगाव"
+        },
+        {
+          "taluka_code": "3982",
+          "taluka_english": "Mehkar",
+          "taluka_marathi": "मेहकर"
+        },
+        {
+          "taluka_code": "3983",
+          "taluka_english": "Chikhli",
+          "taluka_marathi": "चिखली"
+        },
+        {
+          "taluka_code": "3984",
+          "taluka_english": "Buldana",
+          "taluka_marathi": "बुलडाणा"
+        },
+        {
+          "taluka_code": "3985",
+          "taluka_english": "Deolgaon Raja",
+          "taluka_marathi": "देउळगाव राजा"
+        },
+        {
+          "taluka_code": "3986",
+          "taluka_english": "Sindkhed Raja",
+          "taluka_marathi": "सिंदखेड राजा"
+        },
+        {
+          "taluka_code": "3987",
+          "taluka_english": "Lonar",
+          "taluka_marathi": "लोणार"
+        }
+      ]
+    },
+    {
+      "district_code": "473",
+      "district_english": "",
+      "district_marathi": "चंद्रपूर",
+      "talukas": [
+        {
+          "taluka_code": "4064",
+          "taluka_english": "Warora",
+          "taluka_marathi": "वरोरा "
+        },
+        {
+          "taluka_code": "4065",
+          "taluka_english": "Chimur",
+          "taluka_marathi": "चिमूर"
+        },
+        {
+          "taluka_code": "4066",
+          "taluka_english": "Nagbhid",
+          "taluka_marathi": "नागभिड"
+        },
+        {
+          "taluka_code": "4067",
+          "taluka_english": "Brahmapuri",
+          "taluka_marathi": "ब्रम्हपुरी"
+        },
+        {
+          "taluka_code": "4068",
+          "taluka_english": "Sawali",
+          "taluka_marathi": "सावली "
+        },
+        {
+          "taluka_code": "4069",
+          "taluka_english": "Sindewahi",
+          "taluka_marathi": "सिंदेवाही "
+        },
+        {
+          "taluka_code": "4070",
+          "taluka_english": "Bhadravati",
+          "taluka_marathi": "भद्रावती "
+        },
+        {
+          "taluka_code": "4071",
+          "taluka_english": "Chandrapur",
+          "taluka_marathi": "चंद्रपूर "
+        },
+        {
+          "taluka_code": "4072",
+          "taluka_english": "Mul",
+          "taluka_marathi": "मुल"
+        },
+        {
+          "taluka_code": "4073",
+          "taluka_english": "Pombhurna",
+          "taluka_marathi": "पोम्भूर्णा"
+        },
+        {
+          "taluka_code": "4074",
+          "taluka_english": "Ballarpur",
+          "taluka_marathi": "बल्लारपूर"
+        },
+        {
+          "taluka_code": "4075",
+          "taluka_english": "Korpana",
+          "taluka_marathi": "कोरपना"
+        },
+        {
+          "taluka_code": "4076",
+          "taluka_english": "Jiwati",
+          "taluka_marathi": "जिवती"
+        },
+        {
+          "taluka_code": "4077",
+          "taluka_english": "Rajura",
+          "taluka_marathi": "राजुरा "
+        },
+        {
+          "taluka_code": "4078",
+          "taluka_english": "Gondpipri",
+          "taluka_marathi": "गोंडपिपरी"
+        }
+      ]
+    },
+    {
+      "district_code": "469",
+      "district_english": "",
+      "district_marathi": "छत्रपती संभाजीनगर",
+      "talukas": [
+        {
+          "taluka_code": "4133",
+          "taluka_english": "Kannad",
+          "taluka_marathi": "कन्नड"
+        },
+        {
+          "taluka_code": "4134",
+          "taluka_english": "Soegaon",
+          "taluka_marathi": "सोयगाव"
+        },
+        {
+          "taluka_code": "4135",
+          "taluka_english": "Sillod",
+          "taluka_marathi": "सिल्लोड"
+        },
+        {
+          "taluka_code": "4136",
+          "taluka_english": "Phulambri",
+          "taluka_marathi": "फुलंब्री"
+        },
+        {
+          "taluka_code": "4137",
+          "taluka_english": "Chhatrapati Sambhajinagar",
+          "taluka_marathi": "छत्रपती संभाजीनगर"
+        },
+        {
+          "taluka_code": "4138",
+          "taluka_english": "Khuldabad",
+          "taluka_marathi": "खुलताबाद"
+        },
+        {
+          "taluka_code": "4139",
+          "taluka_english": "Vaijapur",
+          "taluka_marathi": "वैजापूर"
+        },
+        {
+          "taluka_code": "4140",
+          "taluka_english": "Gangapur",
+          "taluka_marathi": "गंगापूर"
+        },
+        {
+          "taluka_code": "4141",
+          "taluka_english": "Paithan",
+          "taluka_marathi": "पैठण"
+        }
+      ]
+    },
+    {
+      "district_code": "488",
+      "district_english": "",
+      "district_marathi": "धाराशिव",
+      "talukas": [
+        {
+          "taluka_code": "4236",
+          "taluka_english": "Paranda",
+          "taluka_marathi": "परंडा"
+        },
+        {
+          "taluka_code": "4237",
+          "taluka_english": "Bhum",
+          "taluka_marathi": "भूम"
+        },
+        {
+          "taluka_code": "4238",
+          "taluka_english": "Washi",
+          "taluka_marathi": "वाशी"
+        },
+        {
+          "taluka_code": "4239",
+          "taluka_english": "Kalamb",
+          "taluka_marathi": "कळंब"
+        },
+        {
+          "taluka_code": "4240",
+          "taluka_english": "Dharashiv",
+          "taluka_marathi": "धाराशिव"
+        },
+        {
+          "taluka_code": "4241",
+          "taluka_english": "Tuljapur",
+          "taluka_marathi": "तुळजापूर"
+        },
+        {
+          "taluka_code": "4242",
+          "taluka_english": "Lohara",
+          "taluka_marathi": "लोहारा"
+        },
+        {
+          "taluka_code": "4243",
+          "taluka_english": "Omarga",
+          "taluka_marathi": "उमरगा"
+        }
+      ]
+    },
+    {
+      "district_code": "474",
+      "district_english": "",
+      "district_marathi": "धुळे",
+      "talukas": [
+        {
+          "taluka_code": "3956",
+          "taluka_english": "Shirpur",
+          "taluka_marathi": "शिरपूर"
+        },
+        {
+          "taluka_code": "3957",
+          "taluka_english": "Sindkhede",
+          "taluka_marathi": "सिंदखेडे"
+        },
+        {
+          "taluka_code": "3958",
+          "taluka_english": "Sakri",
+          "taluka_marathi": "साक्री"
+        },
+        {
+          "taluka_code": "3959",
+          "taluka_english": "Dhule",
+          "taluka_marathi": "धुळे"
+        }
+      ]
+    },
+    {
+      "district_code": "475",
+      "district_english": "",
+      "district_marathi": "गडचिरोली",
+      "talukas": [
+        {
+          "taluka_code": "4052",
+          "taluka_english": "Desaiganj (Vadasa)",
+          "taluka_marathi": "देसाईगंज (वडसा)"
+        },
+        {
+          "taluka_code": "4053",
+          "taluka_english": "Armori",
+          "taluka_marathi": "आरमोरी"
+        },
+        {
+          "taluka_code": "4054",
+          "taluka_english": "Kurkheda",
+          "taluka_marathi": "कुरखेडा "
+        },
+        {
+          "taluka_code": "4055",
+          "taluka_english": "Korchi",
+          "taluka_marathi": "कोरची"
+        },
+        {
+          "taluka_code": "4056",
+          "taluka_english": "Dhanora",
+          "taluka_marathi": "धानोरा "
+        },
+        {
+          "taluka_code": "4057",
+          "taluka_english": "Gadchiroli",
+          "taluka_marathi": "गडचिरोली "
+        },
+        {
+          "taluka_code": "4058",
+          "taluka_english": "Chamorshi",
+          "taluka_marathi": "चामोर्शी "
+        },
+        {
+          "taluka_code": "4059",
+          "taluka_english": "Mulchera",
+          "taluka_marathi": "मुलचेरा "
+        },
+        {
+          "taluka_code": "4060",
+          "taluka_english": "Etapalli",
+          "taluka_marathi": "एटापल्ली "
+        },
+        {
+          "taluka_code": "4061",
+          "taluka_english": "Bhamragad",
+          "taluka_marathi": "भामरागड "
+        },
+        {
+          "taluka_code": "4062",
+          "taluka_english": "Aheri",
+          "taluka_marathi": "अहेरी "
+        },
+        {
+          "taluka_code": "4063",
+          "taluka_english": "Sironcha",
+          "taluka_marathi": "सिरोंचा "
+        }
+      ]
+    },
+    {
+      "district_code": "476",
+      "district_english": "",
+      "district_marathi": "गोंदीया",
+      "talukas": [
+        {
+          "taluka_code": "4044",
+          "taluka_english": "Tirora",
+          "taluka_marathi": "तिरोडा"
+        },
+        {
+          "taluka_code": "4045",
+          "taluka_english": "Goregaon",
+          "taluka_marathi": "गोरेगाव"
+        },
+        {
+          "taluka_code": "4046",
+          "taluka_english": "Gondiya",
+          "taluka_marathi": "गोंदिया"
+        },
+        {
+          "taluka_code": "4047",
+          "taluka_english": "Amgaon",
+          "taluka_marathi": "आमगाव"
+        },
+        {
+          "taluka_code": "4048",
+          "taluka_english": "Salekasa",
+          "taluka_marathi": "सालेकसा"
+        },
+        {
+          "taluka_code": "4049",
+          "taluka_english": "Sadak-Arjuni",
+          "taluka_marathi": "सडक अर्जुनी"
+        },
+        {
+          "taluka_code": "4050",
+          "taluka_english": "Arjuni Morgaon",
+          "taluka_marathi": "अर्जुनी मोरगाव"
+        },
+        {
+          "taluka_code": "4051",
+          "taluka_english": "Deori",
+          "taluka_marathi": "देवरी"
+        }
+      ]
+    },
+    {
+      "district_code": "477",
+      "district_english": "",
+      "district_marathi": "हिंगोली",
+      "talukas": [
+        {
+          "taluka_code": "4111",
+          "taluka_english": "Sengaon",
+          "taluka_marathi": "सेनगाव"
+        },
+        {
+          "taluka_code": "4112",
+          "taluka_english": "Hingoli",
+          "taluka_marathi": "हिंगोली "
+        },
+        {
+          "taluka_code": "4113",
+          "taluka_english": "Aundha (Nagnath)",
+          "taluka_marathi": "औंढा (नागनाथ)"
+        },
+        {
+          "taluka_code": "4114",
+          "taluka_english": "Kalamnuri",
+          "taluka_marathi": "कळमनुरी"
+        },
+        {
+          "taluka_code": "4115",
+          "taluka_english": "Vasmath",
+          "taluka_marathi": "वसमत"
+        }
+      ]
+    },
+    {
+      "district_code": "478",
+      "district_english": "",
+      "district_marathi": "जळगाव",
+      "talukas": [
+        {
+          "taluka_code": "3960",
+          "taluka_english": "Chopda",
+          "taluka_marathi": "चोपडा"
+        },
+        {
+          "taluka_code": "3961",
+          "taluka_english": "Yawal",
+          "taluka_marathi": "यावल"
+        },
+        {
+          "taluka_code": "3962",
+          "taluka_english": "Raver",
+          "taluka_marathi": "रावेर"
+        },
+        {
+          "taluka_code": "3963",
+          "taluka_english": "Muktainagar (Edlabad)",
+          "taluka_marathi": "मुक्ताईनगर(एदलाबाद)"
+        },
+        {
+          "taluka_code": "3964",
+          "taluka_english": "Bodvad",
+          "taluka_marathi": "बोधवड"
+        },
+        {
+          "taluka_code": "3965",
+          "taluka_english": "Bhusawal",
+          "taluka_marathi": "भुसावळ"
+        },
+        {
+          "taluka_code": "3966",
+          "taluka_english": "Jalgaon",
+          "taluka_marathi": "जळगाव"
+        },
+        {
+          "taluka_code": "3967",
+          "taluka_english": "Erandol",
+          "taluka_marathi": "एरंडोल"
+        },
+        {
+          "taluka_code": "3968",
+          "taluka_english": "Dharangaon",
+          "taluka_marathi": "धरणगाव"
+        },
+        {
+          "taluka_code": "3969",
+          "taluka_english": "Amalner",
+          "taluka_marathi": "अमळनेर"
+        },
+        {
+          "taluka_code": "3970",
+          "taluka_english": "Parola",
+          "taluka_marathi": "पारोळा"
+        },
+        {
+          "taluka_code": "3971",
+          "taluka_english": "Bhadgaon",
+          "taluka_marathi": "भडगाव"
+        },
+        {
+          "taluka_code": "3972",
+          "taluka_english": "Chalisgaon",
+          "taluka_marathi": "चाळीसगाव"
+        },
+        {
+          "taluka_code": "3973",
+          "taluka_english": "Pachora",
+          "taluka_marathi": "पाचोरा"
+        },
+        {
+          "taluka_code": "3974",
+          "taluka_english": "Jamner",
+          "taluka_marathi": "जामनेर"
+        }
+      ]
+    },
+    {
+      "district_code": "479",
+      "district_english": "",
+      "district_marathi": "जालना",
+      "talukas": [
+        {
+          "taluka_code": "4125",
+          "taluka_english": "Bhokardan",
+          "taluka_marathi": "भोकरदन"
+        },
+        {
+          "taluka_code": "4126",
+          "taluka_english": "Jafrabad",
+          "taluka_marathi": "जाफ्राबाद"
+        },
+        {
+          "taluka_code": "4127",
+          "taluka_english": "Jalna",
+          "taluka_marathi": "जालना"
+        },
+        {
+          "taluka_code": "4128",
+          "taluka_english": "Badnapur",
+          "taluka_marathi": "बदनापूर"
+        },
+        {
+          "taluka_code": "4129",
+          "taluka_english": "Ambad",
+          "taluka_marathi": "अंबड"
+        },
+        {
+          "taluka_code": "4130",
+          "taluka_english": "Ghansawangi",
+          "taluka_marathi": "घनसावंगी"
+        },
+        {
+          "taluka_code": "4131",
+          "taluka_english": "Partur",
+          "taluka_marathi": "परतूर"
+        },
+        {
+          "taluka_code": "4132",
+          "taluka_english": "Mantha",
+          "taluka_marathi": "मंठा"
+        }
+      ]
+    },
+    {
+      "district_code": "480",
+      "district_english": "",
+      "district_marathi": "कोल्हापूर",
+      "talukas": [
+        {
+          "taluka_code": "4283",
+          "taluka_english": "Shahuwadi",
+          "taluka_marathi": "शाहूवाडी"
+        },
+        {
+          "taluka_code": "4284",
+          "taluka_english": "Panhala",
+          "taluka_marathi": "पन्हाळा"
+        },
+        {
+          "taluka_code": "4285",
+          "taluka_english": "Hatkanangle",
+          "taluka_marathi": "हातकणंगले"
+        },
+        {
+          "taluka_code": "4286",
+          "taluka_english": "Shirol",
+          "taluka_marathi": "शिरोळ"
+        },
+        {
+          "taluka_code": "4287",
+          "taluka_english": "Karvir",
+          "taluka_marathi": "करवीर"
+        },
+        {
+          "taluka_code": "4288",
+          "taluka_english": "Gaganbawada",
+          "taluka_marathi": "गगनबावडा"
+        },
+        {
+          "taluka_code": "4289",
+          "taluka_english": "Radhanagari",
+          "taluka_marathi": "राधानगरी"
+        },
+        {
+          "taluka_code": "4290",
+          "taluka_english": "Kagal",
+          "taluka_marathi": "कागल"
+        },
+        {
+          "taluka_code": "4291",
+          "taluka_english": "Bhudargad",
+          "taluka_marathi": "भूदरगड"
+        },
+        {
+          "taluka_code": "4292",
+          "taluka_english": "Ajra",
+          "taluka_marathi": "आजरा"
+        },
+        {
+          "taluka_code": "4293",
+          "taluka_english": "Gadhinglaj",
+          "taluka_marathi": "गडहिंग्लज"
+        },
+        {
+          "taluka_code": "4294",
+          "taluka_english": "Chandgad",
+          "taluka_marathi": "चंदगड"
+        }
+      ]
+    },
+    {
+      "district_code": "481",
+      "district_english": "",
+      "district_marathi": "लातूर",
+      "talukas": [
+        {
+          "taluka_code": "4226",
+          "taluka_english": "Latur",
+          "taluka_marathi": "लातूर"
+        },
+        {
+          "taluka_code": "4227",
+          "taluka_english": "Renapur",
+          "taluka_marathi": "रेनापूर"
+        },
+        {
+          "taluka_code": "4228",
+          "taluka_english": "Ahmadpur",
+          "taluka_marathi": "अहमदपूर"
+        },
+        {
+          "taluka_code": "4229",
+          "taluka_english": "Jalkot",
+          "taluka_marathi": "जलकोट"
+        },
+        {
+          "taluka_code": "4230",
+          "taluka_english": "Chakur",
+          "taluka_marathi": "चाकूर"
+        },
+        {
+          "taluka_code": "4231",
+          "taluka_english": "Shirur Anantpal",
+          "taluka_marathi": "शिरूर अनंतपाळ"
+        },
+        {
+          "taluka_code": "4232",
+          "taluka_english": "Ausa",
+          "taluka_marathi": "औसा"
+        },
+        {
+          "taluka_code": "4233",
+          "taluka_english": "Nilanga",
+          "taluka_marathi": "निलंगा"
+        },
+        {
+          "taluka_code": "4234",
+          "taluka_english": "Deoni",
+          "taluka_marathi": "देवनी"
+        },
+        {
+          "taluka_code": "4235",
+          "taluka_english": "Udgir",
+          "taluka_marathi": "उदगीर"
+        }
+      ]
+    },
+    {
+      "district_code": "482",
+      "district_english": "",
+      "district_marathi": "मुंबई",
+      "talukas": []
+    },
+    {
+      "district_code": "483",
+      "district_english": "",
+      "district_marathi": "मुंबई उपनगर",
+      "talukas": [
+        {
+          "taluka_code": "7179",
+          "taluka_english": "Andheri",
+          "taluka_marathi": "अंधेरी"
+        },
+        {
+          "taluka_code": "7180",
+          "taluka_english": "Kurla",
+          "taluka_marathi": "कुर्ला"
+        },
+        {
+          "taluka_code": "7181",
+          "taluka_english": "Borivali",
+          "taluka_marathi": "बोरीवली"
+        }
+      ]
+    },
+    {
+      "district_code": "484",
+      "district_english": "",
+      "district_marathi": "नागपूर",
+      "talukas": [
+        {
+          "taluka_code": "4023",
+          "taluka_english": "Narkhed",
+          "taluka_marathi": "नरखेड"
+        },
+        {
+          "taluka_code": "4024",
+          "taluka_english": "Katol",
+          "taluka_marathi": "काटोल"
+        },
+        {
+          "taluka_code": "4025",
+          "taluka_english": "Kalameshwar",
+          "taluka_marathi": "कळमेश्वर "
+        },
+        {
+          "taluka_code": "4026",
+          "taluka_english": "Savner",
+          "taluka_marathi": "सावनेर"
+        },
+        {
+          "taluka_code": "4027",
+          "taluka_english": "Parseoni",
+          "taluka_marathi": "पारशिवनी"
+        },
+        {
+          "taluka_code": "4028",
+          "taluka_english": "Ramtek",
+          "taluka_marathi": "रामटेक"
+        },
+        {
+          "taluka_code": "4029",
+          "taluka_english": "Mauda",
+          "taluka_marathi": "मौदा"
+        },
+        {
+          "taluka_code": "4030",
+          "taluka_english": "Kamptee",
+          "taluka_marathi": "कामठी"
+        },
+        {
+          "taluka_code": "4031",
+          "taluka_english": "Nagpur (Rural)",
+          "taluka_marathi": "नागपूर (ग्रामीण)"
+        },
+        {
+          "taluka_code": "4032",
+          "taluka_english": "Nagpur (Urban)",
+          "taluka_marathi": "नागपूर (शहर)"
+        },
+        {
+          "taluka_code": "4033",
+          "taluka_english": "Hingna",
+          "taluka_marathi": "हिंगणा"
+        },
+        {
+          "taluka_code": "4034",
+          "taluka_english": "Umred",
+          "taluka_marathi": "उमरेड"
+        },
+        {
+          "taluka_code": "4035",
+          "taluka_english": "Kuhi",
+          "taluka_marathi": "कुही"
+        },
+        {
+          "taluka_code": "4036",
+          "taluka_english": "Bhiwapur",
+          "taluka_marathi": "भिवापूर"
+        }
+      ]
+    },
+    {
+      "district_code": "485",
+      "district_english": "",
+      "district_marathi": "नांदेड",
+      "talukas": [
+        {
+          "taluka_code": "4095",
+          "taluka_english": "Mahur",
+          "taluka_marathi": "माहूर"
+        },
+        {
+          "taluka_code": "4096",
+          "taluka_english": "Kinwat",
+          "taluka_marathi": "किनवत"
+        },
+        {
+          "taluka_code": "4097",
+          "taluka_english": "Himayatnagar",
+          "taluka_marathi": "हिमायतनगर"
+        },
+        {
+          "taluka_code": "4098",
+          "taluka_english": "Hadgaon",
+          "taluka_marathi": "हदगाव"
+        },
+        {
+          "taluka_code": "4099",
+          "taluka_english": "Ardhapur",
+          "taluka_marathi": "अर्धापूर"
+        },
+        {
+          "taluka_code": "4100",
+          "taluka_english": "Nanded",
+          "taluka_marathi": "नांदेड"
+        },
+        {
+          "taluka_code": "4101",
+          "taluka_english": "Mudkhed",
+          "taluka_marathi": "मुदखेड"
+        },
+        {
+          "taluka_code": "4102",
+          "taluka_english": "Bhokar",
+          "taluka_marathi": "भोकर"
+        },
+        {
+          "taluka_code": "4103",
+          "taluka_english": "Umri",
+          "taluka_marathi": "उमरी"
+        },
+        {
+          "taluka_code": "4104",
+          "taluka_english": "Dharmabad",
+          "taluka_marathi": "धर्माबाद"
+        },
+        {
+          "taluka_code": "4105",
+          "taluka_english": "Biloli",
+          "taluka_marathi": "बिलोली"
+        },
+        {
+          "taluka_code": "4106",
+          "taluka_english": "Naigaon (Khairgaon)",
+          "taluka_marathi": "नायगाव (खैरगाव)"
+        },
+        {
+          "taluka_code": "4107",
+          "taluka_english": "Loha",
+          "taluka_marathi": "लोहा"
+        },
+        {
+          "taluka_code": "4108",
+          "taluka_english": "Kandhar",
+          "taluka_marathi": "कंधार"
+        },
+        {
+          "taluka_code": "4109",
+          "taluka_english": "Mukhed",
+          "taluka_marathi": "मुखेड"
+        },
+        {
+          "taluka_code": "4110",
+          "taluka_english": "Deglur",
+          "taluka_marathi": "देगलुर"
+        }
+      ]
+    },
+    {
+      "district_code": "486",
+      "district_english": "",
+      "district_marathi": "नंदूरबार",
+      "talukas": [
+        {
+          "taluka_code": "3950",
+          "taluka_english": "Akkalkuwa",
+          "taluka_marathi": "अक्कलकुवा"
+        },
+        {
+          "taluka_code": "3951",
+          "taluka_english": "Akrani",
+          "taluka_marathi": "अकर्नी"
+        },
+        {
+          "taluka_code": "3952",
+          "taluka_english": "Talode",
+          "taluka_marathi": "तलोदा"
+        },
+        {
+          "taluka_code": "3953",
+          "taluka_english": "Shahade",
+          "taluka_marathi": "शहादा"
+        },
+        {
+          "taluka_code": "3954",
+          "taluka_english": "Nandurbar",
+          "taluka_marathi": "नंदूरबार"
+        },
+        {
+          "taluka_code": "3955",
+          "taluka_english": "Nawapur",
+          "taluka_marathi": "नवापूर"
+        }
+      ]
+    },
+    {
+      "district_code": "487",
+      "district_english": "",
+      "district_marathi": "नाशिक",
+      "talukas": [
+        {
+          "taluka_code": "4142",
+          "taluka_english": "Surgana",
+          "taluka_marathi": "सुरगना"
+        },
+        {
+          "taluka_code": "4143",
+          "taluka_english": "Kalwan",
+          "taluka_marathi": "कालवण"
+        },
+        {
+          "taluka_code": "4144",
+          "taluka_english": "Deola",
+          "taluka_marathi": "देवळा"
+        },
+        {
+          "taluka_code": "4145",
+          "taluka_english": "Baglan",
+          "taluka_marathi": "बागलण"
+        },
+        {
+          "taluka_code": "4146",
+          "taluka_english": "Malegaon",
+          "taluka_marathi": "मालेगाव"
+        },
+        {
+          "taluka_code": "4147",
+          "taluka_english": "Nandgaon",
+          "taluka_marathi": "नांदगाव"
+        },
+        {
+          "taluka_code": "4148",
+          "taluka_english": "Chandvad",
+          "taluka_marathi": "चांदवड"
+        },
+        {
+          "taluka_code": "4149",
+          "taluka_english": "Dindori",
+          "taluka_marathi": "दिंडोरी"
+        },
+        {
+          "taluka_code": "4150",
+          "taluka_english": "Peth",
+          "taluka_marathi": "पेठ"
+        },
+        {
+          "taluka_code": "4151",
+          "taluka_english": "Trimbakeshwar",
+          "taluka_marathi": "त्र्यंबक"
+        },
+        {
+          "taluka_code": "4152",
+          "taluka_english": "Nashik",
+          "taluka_marathi": "नाशिक"
+        },
+        {
+          "taluka_code": "4153",
+          "taluka_english": "Igatpuri",
+          "taluka_marathi": "इगतपूरी"
+        },
+        {
+          "taluka_code": "4154",
+          "taluka_english": "Sinnar",
+          "taluka_marathi": "सिन्नर"
+        },
+        {
+          "taluka_code": "4155",
+          "taluka_english": "Niphad",
+          "taluka_marathi": "निफाड"
+        },
+        {
+          "taluka_code": "4156",
+          "taluka_english": "Yevla",
+          "taluka_marathi": "येवला"
+        }
+      ]
+    },
+    {
+      "district_code": "665",
+      "district_english": "",
+      "district_marathi": "पालघर ",
+      "talukas": [
+        {
+          "taluka_code": "4157",
+          "taluka_english": "Talasari",
+          "taluka_marathi": "तलासरी"
+        },
+        {
+          "taluka_code": "4158",
+          "taluka_english": "Dahanu",
+          "taluka_marathi": "डहाणू"
+        },
+        {
+          "taluka_code": "4159",
+          "taluka_english": "Vikramgad",
+          "taluka_marathi": "विक्रमगड"
+        },
+        {
+          "taluka_code": "4160",
+          "taluka_english": "Jawhar",
+          "taluka_marathi": "जव्हार"
+        },
+        {
+          "taluka_code": "4161",
+          "taluka_english": "Mokhada",
+          "taluka_marathi": "मोखाडा"
+        },
+        {
+          "taluka_code": "4162",
+          "taluka_english": "Wada",
+          "taluka_marathi": "वाडा"
+        },
+        {
+          "taluka_code": "4163",
+          "taluka_english": "Palghar",
+          "taluka_marathi": "पालघर"
+        },
+        {
+          "taluka_code": "4164",
+          "taluka_english": "Vasai",
+          "taluka_marathi": "वसई"
+        }
+      ]
+    },
+    {
+      "district_code": "489",
+      "district_english": "",
+      "district_marathi": "परभणी",
+      "talukas": [
+        {
+          "taluka_code": "4116",
+          "taluka_english": "Selu",
+          "taluka_marathi": "सेलू"
+        },
+        {
+          "taluka_code": "4117",
+          "taluka_english": "Jintur",
+          "taluka_marathi": "जिंतुर"
+        },
+        {
+          "taluka_code": "4118",
+          "taluka_english": "Parbhani",
+          "taluka_marathi": "परभणी"
+        },
+        {
+          "taluka_code": "4119",
+          "taluka_english": "Manwath",
+          "taluka_marathi": "मानवत"
+        },
+        {
+          "taluka_code": "4120",
+          "taluka_english": "Pathri",
+          "taluka_marathi": "पाथ्री"
+        },
+        {
+          "taluka_code": "4121",
+          "taluka_english": "Sonpeth",
+          "taluka_marathi": "सोनपेठ"
+        },
+        {
+          "taluka_code": "4122",
+          "taluka_english": "Gangakhed",
+          "taluka_marathi": "गंगाखेड"
+        },
+        {
+          "taluka_code": "4123",
+          "taluka_english": "Palam",
+          "taluka_marathi": "पालम"
+        },
+        {
+          "taluka_code": "4124",
+          "taluka_english": "Purna",
+          "taluka_marathi": "पुर्णा"
+        }
+      ]
+    },
+    {
+      "district_code": "490",
+      "district_english": "",
+      "district_marathi": "पुणे",
+      "talukas": [
+        {
+          "taluka_code": "4187",
+          "taluka_english": "Junnar",
+          "taluka_marathi": "जुन्नर"
+        },
+        {
+          "taluka_code": "4188",
+          "taluka_english": "Ambegaon",
+          "taluka_marathi": "आंबेगाव"
+        },
+        {
+          "taluka_code": "4189",
+          "taluka_english": "Shirur",
+          "taluka_marathi": "शिरूर"
+        },
+        {
+          "taluka_code": "4190",
+          "taluka_english": "Khed",
+          "taluka_marathi": "खेड"
+        },
+        {
+          "taluka_code": "4191",
+          "taluka_english": "Mawal",
+          "taluka_marathi": "मावळ"
+        },
+        {
+          "taluka_code": "4192",
+          "taluka_english": "Mulshi",
+          "taluka_marathi": "मुळशी"
+        },
+        {
+          "taluka_code": "4193",
+          "taluka_english": "Haveli",
+          "taluka_marathi": "हवेली"
+        },
+        {
+          "taluka_code": "4194",
+          "taluka_english": "Pune City",
+          "taluka_marathi": "पुणे शहर"
+        },
+        {
+          "taluka_code": "4195",
+          "taluka_english": "Daund",
+          "taluka_marathi": "दौंड"
+        },
+        {
+          "taluka_code": "4196",
+          "taluka_english": "Purandhar",
+          "taluka_marathi": "पुरंदर"
+        },
+        {
+          "taluka_code": "4197",
+          "taluka_english": "Rajgad",
+          "taluka_marathi": "राजगड"
+        },
+        {
+          "taluka_code": "4198",
+          "taluka_english": "Bhor",
+          "taluka_marathi": "भोर"
+        },
+        {
+          "taluka_code": "4199",
+          "taluka_english": "Baramati",
+          "taluka_marathi": "बारामती"
+        },
+        {
+          "taluka_code": "4200",
+          "taluka_english": "Indapur",
+          "taluka_marathi": "इंदापूर"
+        }
+      ]
+    },
+    {
+      "district_code": "491",
+      "district_english": "",
+      "district_marathi": "रायगड",
+      "talukas": [
+        {
+          "taluka_code": "4172",
+          "taluka_english": "Uran",
+          "taluka_marathi": "उरण"
+        },
+        {
+          "taluka_code": "4173",
+          "taluka_english": "Panvel",
+          "taluka_marathi": "पनवेल"
+        },
+        {
+          "taluka_code": "4174",
+          "taluka_english": "Karjat",
+          "taluka_marathi": "कर्जत"
+        },
+        {
+          "taluka_code": "4175",
+          "taluka_english": "Khalapur",
+          "taluka_marathi": "खालापूर"
+        },
+        {
+          "taluka_code": "4176",
+          "taluka_english": "Pen",
+          "taluka_marathi": "पेण"
+        },
+        {
+          "taluka_code": "4177",
+          "taluka_english": "Alibag",
+          "taluka_marathi": "अलिबाग"
+        },
+        {
+          "taluka_code": "4178",
+          "taluka_english": "Murud",
+          "taluka_marathi": "मुरूड"
+        },
+        {
+          "taluka_code": "4179",
+          "taluka_english": "Roha",
+          "taluka_marathi": "रोहा"
+        },
+        {
+          "taluka_code": "4180",
+          "taluka_english": "Sudhagad",
+          "taluka_marathi": "सुधागड"
+        },
+        {
+          "taluka_code": "4181",
+          "taluka_english": "Mangaon",
+          "taluka_marathi": "मानगाव"
+        },
+        {
+          "taluka_code": "4182",
+          "taluka_english": "Tala",
+          "taluka_marathi": "तळा"
+        },
+        {
+          "taluka_code": "4183",
+          "taluka_english": "Shrivardhan",
+          "taluka_marathi": "श्रीवर्धन"
+        },
+        {
+          "taluka_code": "4184",
+          "taluka_english": "Mhasla",
+          "taluka_marathi": "म्हासळा"
+        },
+        {
+          "taluka_code": "4185",
+          "taluka_english": "Mahad",
+          "taluka_marathi": "महाड"
+        },
+        {
+          "taluka_code": "4186",
+          "taluka_english": "Poladpur",
+          "taluka_marathi": "पोलादपूर"
+        }
+      ]
+    },
+    {
+      "district_code": "492",
+      "district_english": "",
+      "district_marathi": "रत्नागिरी",
+      "talukas": [
+        {
+          "taluka_code": "4266",
+          "taluka_english": "Mandangad",
+          "taluka_marathi": "मंडणगड"
+        },
+        {
+          "taluka_code": "4267",
+          "taluka_english": "Dapoli",
+          "taluka_marathi": "दापोली"
+        },
+        {
+          "taluka_code": "4268",
+          "taluka_english": "Khed",
+          "taluka_marathi": "खेड"
+        },
+        {
+          "taluka_code": "4269",
+          "taluka_english": "Chiplun",
+          "taluka_marathi": "चिपळूण"
+        },
+        {
+          "taluka_code": "4270",
+          "taluka_english": "Guhagar",
+          "taluka_marathi": "गुहाघर"
+        },
+        {
+          "taluka_code": "4271",
+          "taluka_english": "Ratnagiri",
+          "taluka_marathi": "रत्नागिरी"
+        },
+        {
+          "taluka_code": "4272",
+          "taluka_english": "Sangameshwar",
+          "taluka_marathi": "संगमेश्वर"
+        },
+        {
+          "taluka_code": "4273",
+          "taluka_english": "Lanja",
+          "taluka_marathi": "लांजा"
+        },
+        {
+          "taluka_code": "4274",
+          "taluka_english": "Rajapur",
+          "taluka_marathi": "राजापूर"
+        }
+      ]
+    },
+    {
+      "district_code": "493",
+      "district_english": "",
+      "district_marathi": "सांगली",
+      "talukas": [
+        {
+          "taluka_code": "4295",
+          "taluka_english": "Shirala",
+          "taluka_marathi": "शिराळा"
+        },
+        {
+          "taluka_code": "4296",
+          "taluka_english": "Walwa",
+          "taluka_marathi": "वाळवा"
+        },
+        {
+          "taluka_code": "4297",
+          "taluka_english": "Palus",
+          "taluka_marathi": "पलुस"
+        },
+        {
+          "taluka_code": "4298",
+          "taluka_english": "Kadegaon",
+          "taluka_marathi": "कडेगाव"
+        },
+        {
+          "taluka_code": "4299",
+          "taluka_english": "Khanapur",
+          "taluka_marathi": "खानापूर"
+        },
+        {
+          "taluka_code": "4300",
+          "taluka_english": "Atpadi",
+          "taluka_marathi": "आटपाडी"
+        },
+        {
+          "taluka_code": "4301",
+          "taluka_english": "Tasgaon",
+          "taluka_marathi": "तासगाव"
+        },
+        {
+          "taluka_code": "4302",
+          "taluka_english": "Miraj",
+          "taluka_marathi": "मिरज"
+        },
+        {
+          "taluka_code": "4303",
+          "taluka_english": "Kavathemahankal",
+          "taluka_marathi": "कवठेमहांकाळ"
+        },
+        {
+          "taluka_code": "4304",
+          "taluka_english": "Jat",
+          "taluka_marathi": "जत"
+        }
+      ]
+    },
+    {
+      "district_code": "494",
+      "district_english": "",
+      "district_marathi": "सातारा",
+      "talukas": [
+        {
+          "taluka_code": "4255",
+          "taluka_english": "Mahabaleshwar",
+          "taluka_marathi": "महाबळेश्वर"
+        },
+        {
+          "taluka_code": "4256",
+          "taluka_english": "Wai",
+          "taluka_marathi": "वाई"
+        },
+        {
+          "taluka_code": "4257",
+          "taluka_english": "Khandala",
+          "taluka_marathi": "खंडाळा"
+        },
+        {
+          "taluka_code": "4258",
+          "taluka_english": "Phaltan",
+          "taluka_marathi": "फलटण"
+        },
+        {
+          "taluka_code": "4259",
+          "taluka_english": "Man",
+          "taluka_marathi": "माण"
+        },
+        {
+          "taluka_code": "4260",
+          "taluka_english": "Khatav",
+          "taluka_marathi": "खटाव"
+        },
+        {
+          "taluka_code": "4261",
+          "taluka_english": "Koregaon",
+          "taluka_marathi": "कोरेगाव"
+        },
+        {
+          "taluka_code": "4262",
+          "taluka_english": "Satara",
+          "taluka_marathi": "सातारा"
+        },
+        {
+          "taluka_code": "4263",
+          "taluka_english": "Jaoli",
+          "taluka_marathi": "जावळी"
+        },
+        {
+          "taluka_code": "4264",
+          "taluka_english": "Patan",
+          "taluka_marathi": "पाटण"
+        },
+        {
+          "taluka_code": "4265",
+          "taluka_english": "Karad",
+          "taluka_marathi": "कराड"
+        }
+      ]
+    },
+    {
+      "district_code": "495",
+      "district_english": "",
+      "district_marathi": "सिंधुदुर्ग",
+      "talukas": [
+        {
+          "taluka_code": "4275",
+          "taluka_english": "Devgad",
+          "taluka_marathi": "देवगड"
+        },
+        {
+          "taluka_code": "4276",
+          "taluka_english": "Vaibhavvadi",
+          "taluka_marathi": "वैभववाडी"
+        },
+        {
+          "taluka_code": "4277",
+          "taluka_english": "Kankavli",
+          "taluka_marathi": "कणकवली"
+        },
+        {
+          "taluka_code": "4278",
+          "taluka_english": "Malwan",
+          "taluka_marathi": "मालवण"
+        },
+        {
+          "taluka_code": "4279",
+          "taluka_english": "Vengurla",
+          "taluka_marathi": "वेंगुर्ला"
+        },
+        {
+          "taluka_code": "4280",
+          "taluka_english": "Kudal",
+          "taluka_marathi": "कुडाळ"
+        },
+        {
+          "taluka_code": "4281",
+          "taluka_english": "Sawantwadi",
+          "taluka_marathi": "सावंतवाडी"
+        },
+        {
+          "taluka_code": "4282",
+          "taluka_english": "Dodamarg",
+          "taluka_marathi": "दोडामार्ग"
+        }
+      ]
+    },
+    {
+      "district_code": "496",
+      "district_english": "",
+      "district_marathi": "सोलापूर",
+      "talukas": [
+        {
+          "taluka_code": "4244",
+          "taluka_english": "Karmala",
+          "taluka_marathi": "करमाळा"
+        },
+        {
+          "taluka_code": "4245",
+          "taluka_english": "Madha",
+          "taluka_marathi": "माढा"
+        },
+        {
+          "taluka_code": "4246",
+          "taluka_english": "Barshi",
+          "taluka_marathi": "बार्शी"
+        },
+        {
+          "taluka_code": "4247",
+          "taluka_english": "Solapur North",
+          "taluka_marathi": "उत्तर सोलापूर"
+        },
+        {
+          "taluka_code": "4248",
+          "taluka_english": "Mohol",
+          "taluka_marathi": "मोहोळ"
+        },
+        {
+          "taluka_code": "4249",
+          "taluka_english": "Pandharpur",
+          "taluka_marathi": "पंढरपूर"
+        },
+        {
+          "taluka_code": "4250",
+          "taluka_english": "Malshiras",
+          "taluka_marathi": "माळशिरस"
+        },
+        {
+          "taluka_code": "4251",
+          "taluka_english": "Sangole",
+          "taluka_marathi": "सांगोले"
+        },
+        {
+          "taluka_code": "4252",
+          "taluka_english": "Mangalvedhe",
+          "taluka_marathi": "मंगळवेढे"
+        },
+        {
+          "taluka_code": "4253",
+          "taluka_english": "Solapur South",
+          "taluka_marathi": "दक्षिण सोलापूर"
+        },
+        {
+          "taluka_code": "4254",
+          "taluka_english": "Akkalkot",
+          "taluka_marathi": "अक्कलकोट"
+        }
+      ]
+    },
+    {
+      "district_code": "497",
+      "district_english": "",
+      "district_marathi": "ठाणे",
+      "talukas": [
+        {
+          "taluka_code": "4165",
+          "taluka_english": "Thane",
+          "taluka_marathi": "ठाणे"
+        },
+        {
+          "taluka_code": "4166",
+          "taluka_english": "Bhiwandi",
+          "taluka_marathi": "भिवंडी"
+        },
+        {
+          "taluka_code": "4167",
+          "taluka_english": "Shahapur",
+          "taluka_marathi": "शहापूर"
+        },
+        {
+          "taluka_code": "4168",
+          "taluka_english": "Kalyan",
+          "taluka_marathi": "कल्याण"
+        },
+        {
+          "taluka_code": "4169",
+          "taluka_english": "Ulhasnagar",
+          "taluka_marathi": "उल्हासनगर"
+        },
+        {
+          "taluka_code": "4170",
+          "taluka_english": "Ambarnath",
+          "taluka_marathi": "अंबरनाथ"
+        },
+        {
+          "taluka_code": "4171",
+          "taluka_english": "Murbad",
+          "taluka_marathi": "मुरबाड"
+        }
+      ]
+    },
+    {
+      "district_code": "498",
+      "district_english": "",
+      "district_marathi": "वर्धा",
+      "talukas": [
+        {
+          "taluka_code": "4015",
+          "taluka_english": "Ashti",
+          "taluka_marathi": "आष्टी"
+        },
+        {
+          "taluka_code": "4016",
+          "taluka_english": "Karanja",
+          "taluka_marathi": "कारंजा"
+        },
+        {
+          "taluka_code": "4017",
+          "taluka_english": "Arvi",
+          "taluka_marathi": "आर्वी"
+        },
+        {
+          "taluka_code": "4018",
+          "taluka_english": "Seloo",
+          "taluka_marathi": "सेलू"
+        },
+        {
+          "taluka_code": "4019",
+          "taluka_english": "Wardha",
+          "taluka_marathi": "वर्धा"
+        },
+        {
+          "taluka_code": "4020",
+          "taluka_english": "Deoli",
+          "taluka_marathi": "देवळी"
+        },
+        {
+          "taluka_code": "4021",
+          "taluka_english": "Hinganghat",
+          "taluka_marathi": "हिंगणघाट"
+        },
+        {
+          "taluka_code": "4022",
+          "taluka_english": "Samudrapur",
+          "taluka_marathi": "समुद्रपूर"
+        }
+      ]
+    },
+    {
+      "district_code": "499",
+      "district_english": "",
+      "district_marathi": "वाशिम",
+      "talukas": [
+        {
+          "taluka_code": "3995",
+          "taluka_english": "Malegaon",
+          "taluka_marathi": "मालेगाव"
+        },
+        {
+          "taluka_code": "3996",
+          "taluka_english": "Mangrulpir",
+          "taluka_marathi": "मंगरूळपीर"
+        },
+        {
+          "taluka_code": "3997",
+          "taluka_english": "Karanja",
+          "taluka_marathi": "कारंजा"
+        },
+        {
+          "taluka_code": "3998",
+          "taluka_english": "Manora",
+          "taluka_marathi": "मानोरा"
+        },
+        {
+          "taluka_code": "3999",
+          "taluka_english": "Washim",
+          "taluka_marathi": "वाशिम"
+        },
+        {
+          "taluka_code": "4000",
+          "taluka_english": "Risod",
+          "taluka_marathi": "रिसोड"
+        }
+      ]
+    },
+    {
+      "district_code": "500",
+      "district_english": "",
+      "district_marathi": "यवतमाळ",
+      "talukas": [
+        {
+          "taluka_code": "4079",
+          "taluka_english": "Ner",
+          "taluka_marathi": "नेर"
+        },
+        {
+          "taluka_code": "4080",
+          "taluka_english": "Babulgaon",
+          "taluka_marathi": "बाबूलगाव"
+        },
+        {
+          "taluka_code": "4081",
+          "taluka_english": "Kalamb",
+          "taluka_marathi": "कळंब"
+        },
+        {
+          "taluka_code": "4082",
+          "taluka_english": "Yavatmal",
+          "taluka_marathi": "यवतमाळ"
+        },
+        {
+          "taluka_code": "4083",
+          "taluka_english": "Darwha",
+          "taluka_marathi": "धारवा"
+        },
+        {
+          "taluka_code": "4084",
+          "taluka_english": "Digras",
+          "taluka_marathi": "दिग्रस"
+        },
+        {
+          "taluka_code": "4085",
+          "taluka_english": "Pusad",
+          "taluka_marathi": "पूसद"
+        },
+        {
+          "taluka_code": "4086",
+          "taluka_english": "Umarkhed",
+          "taluka_marathi": "उमरखेड"
+        },
+        {
+          "taluka_code": "4087",
+          "taluka_english": "Mahagaon",
+          "taluka_marathi": "महागाव"
+        },
+        {
+          "taluka_code": "4088",
+          "taluka_english": "Arni",
+          "taluka_marathi": "अर्नी"
+        },
+        {
+          "taluka_code": "4089",
+          "taluka_english": "Ghatanji",
+          "taluka_marathi": "घाटंजी"
+        },
+        {
+          "taluka_code": "4090",
+          "taluka_english": "Kelapur",
+          "taluka_marathi": "केलापूर"
+        },
+        {
+          "taluka_code": "4091",
+          "taluka_english": "Ralegaon",
+          "taluka_marathi": "राळेगाव"
+        },
+        {
+          "taluka_code": "4092",
+          "taluka_english": "Maregaon",
+          "taluka_marathi": "मारेगाव"
+        },
+        {
+          "taluka_code": "4093",
+          "taluka_english": "Zari-Jamani",
+          "taluka_marathi": "जरी जामनी"
+        },
+        {
+          "taluka_code": "4094",
+          "taluka_english": "Wani",
+          "taluka_marathi": "वनी"
+        }
+      ]
+    }
+  ]
+}
