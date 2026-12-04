@@ -1,4 +1,4 @@
-
+import ast
 import json
 import re
 import time
@@ -9,216 +9,289 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE_URL = "https://www.msamb.com"
-MAIN_URL = f"{BASE_URL}/ApmcDetail/ArrivalPriceInfo"
-DETAIL_URL = f"{BASE_URL}/ApmcDetail/DataGridBind"
+PAGE_URL = f"{BASE_URL}/ApmcDetail"
+DATA_URL = f"{BASE_URL}/ApmcDetail/DataGridBind"
+
+# Maharashtra APMC market codes
+MARKET_LIST_URL = (
+    "https://raw.githubusercontent.com/"
+    "vicharanashala/Mandi/main/utils/maharashtra.py"
+)
 
 OUTPUT_FILE = "market_prices.json"
+LOCATION_FILE = "maharashtra_locations.json"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36",
-    "Referer": MAIN_URL,
-    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 Chrome/120 Safari/537.36"
+    ),
+    "Accept": "text/html, */*",
+    "X-Requested-With": "XMLHttpRequest",
+    "Referer": PAGE_URL
 }
 
 
-def normalize_date(value):
-    value = value.strip()
-
-    formats = [
-        "%d/%m/%Y",
-        "%d-%m-%Y",
-        "%Y-%m-%d",
-        "%d/%m/%y"
-    ]
-
-    for fmt in formats:
-        try:
-            return datetime.strptime(value, fmt).strftime("%Y-%m-%d")
-        except ValueError:
-            pass
-
-    return value
+def normalize(value):
+    return re.sub(
+        r"[^a-z0-9]",
+        "",
+        str(value).lower()
+    )
 
 
-def get_commodities(session):
-    print("Opening MSAMB website...")
+def load_market_codes(session):
+    print("Loading Maharashtra APMC list...")
 
     response = session.get(
-        MAIN_URL,
-        headers=HEADERS,
+        MARKET_LIST_URL,
         timeout=40
     )
     response.raise_for_status()
 
-    soup = BeautifulSoup(response.text, "html.parser")
+    match = re.search(
+        r"mandi_code\s*=\s*(\[.*?\])",
+        response.text,
+        re.S
+    )
 
-    dropdown = soup.select_one("#CommoditiesId")
+    if not match:
+        raise RuntimeError("APMC market code list not found.")
 
-    if dropdown is None:
-        raise RuntimeError(
-            "Commodity dropdown not found. "
-            "MSAMB website structure may have changed."
-        )
+    markets = ast.literal_eval(match.group(1))
 
-    commodities = []
+    if not markets:
+        raise RuntimeError("APMC market list is empty.")
 
-    for option in dropdown.select("option"):
-        code = option.get("value", "").strip()
-        name = option.get_text(strip=True)
-
-        if code and name:
-            commodities.append({
-                "code": code,
-                "name": name
-            })
-
-    if not commodities:
-        raise RuntimeError("No commodities found on MSAMB website.")
-
-    print("Commodities found:", len(commodities))
-    return commodities
+    print("APMC markets:", len(markets))
+    return markets
 
 
-def get_commodity_prices(session, commodity):
-    params = {
-        "commodityCode": commodity["code"],
-        "apmcCode": "null"
+def load_location_map():
+    path = Path(LOCATION_FILE)
+
+    if not path.exists():
+        print("Location file not found; district mapping unavailable.")
+        return {}
+
+    data = json.loads(path.read_text(encoding="utf-8"))
+
+    mapping = {}
+
+    for district in data.get("districts", []):
+        district_name = district.get("district_english", "")
+
+        for taluka in district.get("talukas", []):
+            taluka_name = taluka.get("taluka_english", "")
+
+            if taluka_name:
+                mapping[normalize(taluka_name)] = {
+                    "district": district_name,
+                    "taluka": taluka_name
+                }
+
+    return mapping
+
+
+def map_market_location(market_name, location_map):
+    name = normalize(market_name)
+
+    # Exact taluka-name match only.
+    if name in location_map:
+        return location_map[name]
+
+    # Try the main market name before a sub-market suffix.
+    base_name = normalize(market_name.split("-")[0])
+
+    if base_name in location_map:
+        return location_map[base_name]
+
+    return {
+        "district": "",
+        "taluka": ""
     }
 
-    response = session.get(
-        DETAIL_URL,
-        params=params,
-        headers=HEADERS,
-        timeout=40
-    )
-    response.raise_for_status()
 
+def extract_html(response):
     html = response.text
 
-    # Some responses may contain HTML wrapped in JSON.
     try:
         payload = response.json()
 
-        if isinstance(payload, dict):
+        if isinstance(payload, str):
+            html = payload
+
+        elif isinstance(payload, dict):
             html = (
-                payload.get("data")
+                payload.get("d")
+                or payload.get("data")
                 or payload.get("html")
-                or payload.get("d")
                 or html
             )
-        elif isinstance(payload, str):
-            html = payload
+
     except ValueError:
         pass
 
+    return html
+
+
+def parse_market_prices(html, market_name, location_map):
     soup = BeautifulSoup(html, "html.parser")
 
     records = []
     current_date = ""
 
-    for row in soup.select("tr"):
-        date_cell = row.select_one("td[colspan]")
+    location = map_market_location(
+        market_name,
+        location_map
+    )
 
-        if date_cell:
-            current_date = normalize_date(
-                date_cell.get_text(" ", strip=True)
+    for row in soup.find_all("tr"):
+        cells = row.find_all("td")
+
+        if not cells:
+            continue
+
+        # Date heading row
+        if len(cells) == 1:
+            current_date = cells[0].get_text(
+                " ",
+                strip=True
             )
             continue
 
-        cells = [
-            cell.get_text(" ", strip=True)
-            for cell in row.select("td")
-        ]
-
-        if len(cells) < 7:
+        # Commodity rows
+        if len(cells) != 7:
             continue
 
-        market = cells[0]
+        values = [
+            cell.get_text(" ", strip=True)
+            for cell in cells
+        ]
 
-        if not market:
+        if not values[0]:
             continue
 
         records.append({
             "date": current_date,
-            "commodity": commodity["name"],
-            "market": market,
-            "variety": cells[1],
-            "unit": cells[2],
-            "arrival": cells[3],
-            "min_price": cells[4],
-            "max_price": cells[5],
-            "modal_price": cells[6],
-            "district": "",
-            "taluka": ""
+            "commodity": values[0],
+            "market": market_name,
+            "variety": values[1],
+            "unit": values[2],
+            "arrival": values[3],
+            "min_price": values[4],
+            "max_price": values[5],
+            "modal_price": values[6],
+            "district": location["district"],
+            "taluka": location["taluka"]
         })
 
     return records
 
 
+def fetch_market(session, market, location_map):
+    params = {
+        "commodityCode": "null",
+        "apmcCode": market["value"]
+    }
+
+    response = session.get(
+        DATA_URL,
+        params=params,
+        headers=HEADERS,
+        timeout=40
+    )
+
+    response.raise_for_status()
+
+    html = extract_html(response)
+
+    return parse_market_prices(
+        html,
+        market["text"],
+        location_map
+    )
+
+
 def main():
     all_records = []
-    failed_commodities = []
+    failed_markets = []
 
     with requests.Session() as session:
         session.headers.update(HEADERS)
 
-        commodities = get_commodities(session)
+        # Start an MSAMB session first.
+        print("Opening MSAMB...")
+        page = session.get(PAGE_URL, timeout=40)
+        page.raise_for_status()
 
-        for index, commodity in enumerate(commodities, start=1):
-            name = commodity["name"]
+        markets = load_market_codes(session)
+        location_map = load_location_map()
+
+        for index, market in enumerate(markets, start=1):
+            name = market["text"]
 
             print(
-                f"[{index}/{len(commodities)}] "
-                f"Getting prices for: {name}"
+                f"[{index}/{len(markets)}] "
+                f"Fetching {name}"
             )
 
             try:
-                records = get_commodity_prices(
+                records = fetch_market(
                     session,
-                    commodity
+                    market,
+                    location_map
                 )
 
                 all_records.extend(records)
 
-                print("  Records found:", len(records))
+                print("  Prices found:", len(records))
 
             except Exception as error:
-                failed_commodities.append({
-                    "commodity": name,
+                failed_markets.append({
+                    "market": name,
+                    "code": market["value"],
                     "error": str(error)
                 })
 
-                print("  ERROR:", error)
+                print("  FAILED:", error)
 
-            time.sleep(1)
+            time.sleep(0.3)
 
     if not all_records:
         raise RuntimeError(
-            "No market price records collected. "
-            "Check the MSAMB endpoint and GitHub Actions log."
+            "No price records received from MSAMB. "
+            "Check the failed market errors."
         )
 
     output = {
-        "source": "Maharashtra State Agricultural Marketing Board",
-        "source_url": MAIN_URL,
-        "updated_at_utc": datetime.utcnow().strftime(
-            "%Y-%m-%dT%H:%M:%SZ"
+        "source": "MSAMB",
+        "source_url": (
+            "https://www.msamb.com/"
+            "ApmcDetail/APMCPriceInformation"
         ),
+        "updated_at": datetime.now().astimezone().isoformat(),
         "total_records": len(all_records),
-        "failed_commodities": failed_commodities,
+        "total_markets": len(markets),
+        "failed_markets": failed_markets,
         "records": all_records
     }
 
     Path(OUTPUT_FILE).write_text(
-        json.dumps(output, ensure_ascii=False, indent=2),
+        json.dumps(
+            output,
+            ensure_ascii=False,
+            indent=2
+        ),
         encoding="utf-8"
     )
 
     print("--------------------------------")
-    print("Collection completed.")
-    print("Total records:", len(all_records))
-    print("Failed commodities:", len(failed_commodities))
-    print("Saved file:", OUTPUT_FILE)
+    print("MARKET PRICE COLLECTION COMPLETE")
+    print("Markets:", len(markets))
+    print("Price records:", len(all_records))
+    print("Failed markets:", len(failed_markets))
+    print("File:", OUTPUT_FILE)
     print("--------------------------------")
 
 
