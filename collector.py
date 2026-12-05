@@ -178,6 +178,7 @@ MARKET_CODE_MAP = {
 
     # Hingoli market
     "07501": ("Hingoli", ""),
+    "24201": ("Yavatmal", "Umarkhed"),
 }
 
 
