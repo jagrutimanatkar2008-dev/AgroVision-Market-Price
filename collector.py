@@ -3,26 +3,22 @@ import ast
 import json
 import re
 import time
-from datetime import datetime, timezone
 from pathlib import Path
+from datetime import datetime, timezone
 
 import requests
 from bs4 import BeautifulSoup
 
 
-# ------------------------------------------
+# ==========================================
 # CONFIGURATION
-# ------------------------------------------
+# ==========================================
 
 BASE_URL = "https://www.msamb.com"
 
-PAGE_URL = (
-    f"{BASE_URL}/ApmcDetail"
-)
+PAGE_URL = BASE_URL + "/ApmcDetail"
 
-DATA_URL = (
-    f"{BASE_URL}/ApmcDetail/DataGridBind"
-)
+DATA_URL = BASE_URL + "/ApmcDetail/DataGridBind"
 
 MARKET_LIST_URL = (
     "https://raw.githubusercontent.com/"
@@ -43,19 +39,34 @@ HEADERS = {
 }
 
 
-# ------------------------------------------
-# TEXT NORMALIZATION
-# ------------------------------------------
+# ==========================================
+# VERIFIED MARKET CODE MAPPING
+# ==========================================
+
+MARKET_CODE_MAP = {
+    "077": {
+        "district": "Washim",
+        "taluka": "Karanja"
+    }
+}
+
+
+# ==========================================
+# NORMALIZE
+# ==========================================
 
 ALIASES = {
     "ahmednagar": "ahilyanagar",
     "osmanabad": "dharashiv",
     "aurangabad": "chhatrapati sambhajinagar",
-    "nasik": "nashik"
+    "nasik": "nashik",
+    "yeotmal": "yavatmal",
+    "sangali": "sangli"
 }
 
 
 def normalize(value):
+
     value = str(value or "").lower().strip()
 
     for old, new in ALIASES.items():
@@ -64,9 +75,9 @@ def normalize(value):
     return re.sub(r"[^a-z0-9]", "", value)
 
 
-# ------------------------------------------
-# LOAD MAHARASHTRA DISTRICTS/TALUKAS
-# ------------------------------------------
+# ==========================================
+# LOAD LOCATION DATA
+# ==========================================
 
 def load_location_map():
 
@@ -83,9 +94,7 @@ def load_location_map():
 
     mapping = {}
 
-    districts = data.get("districts", [])
-
-    for district in districts:
+    for district in data.get("districts", []):
 
         district_name = district.get(
             "district_english", ""
@@ -107,45 +116,40 @@ def load_location_map():
 
             key = normalize(taluka_name)
 
-            mapping.setdefault(
-                key, []
-            ).append(entry)
-
-    print(
-        "Districts:",
-        len(districts)
-    )
-
-    print(
-        "Taluka names:",
-        sum(len(d.get("talukas", [])) for d in districts)
-    )
+            mapping.setdefault(key, []).append(entry)
 
     return mapping
 
 
-# ------------------------------------------
-# MAP APMC MARKET TO TALUKA
-# ------------------------------------------
+# ==========================================
+# MARKET LOCATION
+# ==========================================
 
-def map_market_location(market_name, location_map):
+def map_market_location(
+    market_name,
+    market_code,
+    location_map
+):
+
+    code = str(market_code).strip()
+
+    # Exact market-code mapping
+    if code in MARKET_CODE_MAP:
+        return MARKET_CODE_MAP[code].copy()
+
+    # Submarket code: use parent APMC code
+    # only when the parent code has a verified mapping.
+    if len(code) == 5 and code[:3] in MARKET_CODE_MAP:
+        return MARKET_CODE_MAP[code[:3]].copy()
 
     original = str(market_name or "").strip()
 
-    if not original:
-        return {
-            "district": "",
-            "taluka": ""
-        }
-
-    market_key = normalize(original)
-
-    # First: exact match
+    # Exact market name match
     candidates = location_map.get(
-        market_key, []
+        normalize(original), []
     )
 
-    # Second: try first part of compound name
+    # Try main part of compound market name
     if not candidates:
 
         base_name = re.split(
@@ -153,35 +157,13 @@ def map_market_location(market_name, location_map):
             original
         )[0].strip()
 
-        base_key = normalize(base_name)
-
         candidates = location_map.get(
-            base_key, []
+            normalize(base_name), []
         )
 
-    # Third: district hint inside brackets
-    bracket = re.search(
-        r"\((.*?)\)",
-        original
-    )
-
-    if bracket and candidates:
-
-        district_hint = normalize(
-            bracket.group(1)
-        )
-
-        filtered = [
-            item for item in candidates
-            if normalize(item["district"]) == district_hint
-        ]
-
-        if len(filtered) == 1:
-            return filtered[0]
-
-    # Accept only unambiguous matches
+    # Accept only unique match
     if len(candidates) == 1:
-        return candidates[0]
+        return candidates[0].copy()
 
     return {
         "district": "",
@@ -189,13 +171,13 @@ def map_market_location(market_name, location_map):
     }
 
 
-# ------------------------------------------
-# LOAD APMC MARKET CODES
-# ------------------------------------------
+# ==========================================
+# LOAD APMC MARKETS
+# ==========================================
 
 def load_market_codes(session):
 
-    print("Loading Maharashtra APMC list...")
+    print("Loading APMC markets...")
 
     response = session.get(
         MARKET_LIST_URL,
@@ -212,29 +194,22 @@ def load_market_codes(session):
 
     if not match:
         raise RuntimeError(
-            "APMC market code list not found"
+            "APMC code list not found"
         )
 
-    markets = ast.literal_eval(
-        match.group(1)
-    )
+    markets = ast.literal_eval(match.group(1))
 
     if not markets:
         raise RuntimeError(
-            "APMC market list is empty"
+            "APMC list is empty"
         )
-
-    print(
-        "Total APMC markets:",
-        len(markets)
-    )
 
     return markets
 
 
-# ------------------------------------------
-# EXTRACT HTML FROM RESPONSE
-# ------------------------------------------
+# ==========================================
+# EXTRACT HTML
+# ==========================================
 
 def extract_html(response):
 
@@ -262,29 +237,49 @@ def extract_html(response):
     return html
 
 
-# ------------------------------------------
-# PARSE MARKET PRICE TABLE
-# ------------------------------------------
+# ==========================================
+# FETCH MARKET PRICES
+# ==========================================
 
-def parse_market_prices(
-    html,
-    market_name,
+def fetch_market(
+    session,
+    market,
     location_map
 ):
+
+    market_name = market["text"]
+    market_code = str(market["value"])
+
+    params = {
+        "commodityCode": "null",
+        "apmcCode": market_code
+    }
+
+    response = session.get(
+        DATA_URL,
+        params=params,
+        headers=HEADERS,
+        timeout=40
+    )
+
+    response.raise_for_status()
+
+    html = extract_html(response)
 
     soup = BeautifulSoup(
         html,
         "html.parser"
     )
 
+    location = map_market_location(
+        market_name,
+        market_code,
+        location_map
+    )
+
     records = []
 
     current_date = ""
-
-    location = map_market_location(
-        market_name,
-        location_map
-    )
 
     for row in soup.find_all("tr"):
 
@@ -298,20 +293,16 @@ def parse_market_prices(
             for cell in cells
         ]
 
-        # Date row
         if len(values) == 1:
-
             current_date = values[0]
             continue
 
-        # Expected 7 columns
         if len(values) != 7:
             continue
 
         if not values[0]:
             continue
 
-        # Ignore possible table headings
         if normalize(values[0]) in {
             "commodity",
             "crop",
@@ -326,6 +317,8 @@ def parse_market_prices(
             "commodity": values[0],
 
             "market": market_name,
+
+            "market_code": market_code,
 
             "variety": values[1],
 
@@ -348,70 +341,100 @@ def parse_market_prices(
     return records
 
 
-# ------------------------------------------
-# FETCH ONE MARKET
-# ------------------------------------------
+# ==========================================
+# OLD DATA HISTORY
+# ==========================================
 
-def fetch_market(
-    session,
-    market,
-    location_map
-):
+def record_key(record):
 
-    params = {
-
-        "commodityCode": "null",
-
-        "apmcCode": market["value"]
-
-    }
-
-    response = session.get(
-
-        DATA_URL,
-
-        params=params,
-
-        headers=HEADERS,
-
-        timeout=40
-
-    )
-
-    response.raise_for_status()
-
-    html = extract_html(response)
-
-    return parse_market_prices(
-
-        html,
-
-        market["text"],
-
-        location_map
-
-    )
+    return "|".join([
+        str(record.get("date", "")),
+        normalize(record.get("market", "")),
+        normalize(record.get("commodity", "")),
+        normalize(record.get("variety", "")),
+        normalize(record.get("unit", ""))
+    ])
 
 
-# ------------------------------------------
-# MAIN COLLECTOR
-# ------------------------------------------
+def load_old_records():
+
+    path = Path(OUTPUT_FILE)
+
+    if not path.exists():
+        return []
+
+    try:
+
+        old_data = json.loads(
+            path.read_text(encoding="utf-8")
+        )
+
+        records = old_data.get("records", [])
+
+        if isinstance(records, list):
+            print(
+                "Previous records loaded:",
+                len(records)
+            )
+            return records
+
+    except Exception as error:
+
+        print(
+            "Could not read previous JSON:",
+            error
+        )
+
+    return []
+
+
+def merge_records(old_records, new_records):
+
+    merged = {}
+
+    # Keep historical records
+    for record in old_records:
+
+        if not isinstance(record, dict):
+            continue
+
+        key = record_key(record)
+
+        if key.strip("|"):
+            merged[key] = record
+
+    # New records replace matching old records
+    for record in new_records:
+
+        key = record_key(record)
+
+        if key.strip("|"):
+            merged[key] = record
+
+    result = list(merged.values())
+
+    return result
+
+
+# ==========================================
+# MAIN
+# ==========================================
 
 def main():
 
-    all_records = []
+    new_records = []
 
     failed_markets = []
 
-    unmapped_markets = []
-
     successful_markets = 0
+
+    markets = []
 
     with requests.Session() as session:
 
         session.headers.update(HEADERS)
 
-        print("Opening MSAMB website...")
+        print("Opening MSAMB...")
 
         page = session.get(
             PAGE_URL,
@@ -420,13 +443,9 @@ def main():
 
         page.raise_for_status()
 
-        markets = load_market_codes(
-            session
-        )
+        markets = load_market_codes(session)
 
         location_map = load_location_map()
-
-        total = len(markets)
 
         for index, market in enumerate(
             markets,
@@ -436,68 +455,87 @@ def main():
             name = market["text"]
 
             print(
-                f"[{index}/{total}] Fetching {name}"
+                f"[{index}/{len(markets)}] {name}"
             )
 
             try:
 
                 records = fetch_market(
-
                     session,
-
                     market,
-
                     location_map
-
                 )
 
-                all_records.extend(records)
+                new_records.extend(records)
 
                 successful_markets += 1
 
                 print(
-                    "  Prices found:",
+                    "Prices found:",
                     len(records)
                 )
-
-                if records and not records[0]["district"]:
-
-                    unmapped_markets.append({
-
-                        "market": name,
-
-                        "code": market["value"]
-
-                    })
 
             except Exception as error:
 
                 failed_markets.append({
-
                     "market": name,
-
                     "code": market["value"],
-
                     "error": str(error)
-
                 })
 
                 print(
-                    "  FAILED:",
+                    "FAILED:",
                     error
                 )
 
             time.sleep(0.3)
 
-    if not all_records:
+    # Do not overwrite good old data
+    # if the entire collection returns empty.
+    if not new_records:
 
         raise RuntimeError(
-            "No market prices received from MSAMB."
+            "No new records received. "
+            "Previous JSON has not been overwritten."
         )
 
-    # --------------------------------------
-    # OUTPUT JSON
-    # --------------------------------------
+    old_records = load_old_records()
+
+    all_records = merge_records(
+        old_records,
+        new_records
+    )
+
+    # Recheck mapping for all retained records
+    for record in all_records:
+
+        code = str(record.get("market_code", ""))
+
+        location = map_market_location(
+            record.get("market", ""),
+            code,
+            location_map
+        )
+
+        if location["district"]:
+            record["district"] = location["district"]
+            record["taluka"] = location["taluka"]
+
+    unmapped = {}
+
+    for record in all_records:
+
+        if not record.get("district"):
+
+            key = (
+                record.get("market", ""),
+                str(record.get("market_code", ""))
+            )
+
+            unmapped[key] = {
+                "market": key[0],
+                "code": key[1]
+            }
 
     output = {
 
@@ -514,17 +552,21 @@ def main():
 
         "total_records": len(all_records),
 
+        "new_records": len(new_records),
+
+        "previous_records": len(old_records),
+
         "total_markets": len(markets),
 
         "successful_markets": successful_markets,
 
         "failed_markets_count": len(failed_markets),
 
-        "unmapped_markets_count": len(unmapped_markets),
+        "unmapped_markets_count": len(unmapped),
 
         "failed_markets": failed_markets,
 
-        "unmapped_markets": unmapped_markets,
+        "unmapped_markets": list(unmapped.values()),
 
         "records": all_records
 
@@ -533,42 +575,33 @@ def main():
     Path(OUTPUT_FILE).write_text(
 
         json.dumps(
-
             output,
-
             ensure_ascii=False,
-
             indent=2
-
         ),
 
         encoding="utf-8"
 
     )
 
-    # --------------------------------------
-    # SUMMARY
-    # --------------------------------------
-
     print("--------------------------------")
 
-    print("MARKET PRICE COLLECTION COMPLETE")
+    print("COLLECTION COMPLETE")
 
-    print("Total markets:", len(markets))
+    print("Markets:", len(markets))
 
-    print("Successful markets:", successful_markets)
+    print("New records:", len(new_records))
 
-    print("Price records:", len(all_records))
+    print("Previous records:", len(old_records))
+
+    print("Total saved records:", len(all_records))
 
     print("Failed markets:", len(failed_markets))
 
-    print("Unmapped markets:", len(unmapped_markets))
-
-    print("Output:", OUTPUT_FILE)
+    print("Unmapped markets:", len(unmapped))
 
     print("--------------------------------")
 
 
 if __name__ == "__main__":
-
     main()
