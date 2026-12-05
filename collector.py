@@ -28,6 +28,13 @@ OUTPUT_FILE = Path("market_prices.json")
 LOCATION_FILE = Path("maharashtra_locations.json")
 BACKUP_FILE = Path("market_prices_backup.json")
 
+DEBUG_DIR = Path("debug_responses")
+
+# या बाजारांचे HTML नेहमी debug साठी save होईल.
+DEBUG_MARKET_CODES = {
+    "036", "006", "193", "195", "07501"
+}
+
 REQUEST_TIMEOUT = 45
 REQUEST_DELAY = 0.3
 
@@ -44,7 +51,6 @@ HEADERS = {
 
 # =========================================================
 # MARKET CODE MAPPING
-# तुझा आधीचा mapping जसाच्या तसा ठेवला आहे.
 # =========================================================
 
 MARKET_CODE_MAP = {
@@ -211,7 +217,6 @@ ALIASES = {
 # =========================================================
 
 def normalize(value):
-
     value = str(value or "").lower().strip()
 
     for old, new in ALIASES.items():
@@ -278,11 +283,7 @@ def load_location_map():
 # MAP MARKET TO DISTRICT AND TALUKA
 # =========================================================
 
-def map_market_location(
-    market_name,
-    market_code,
-    location_map
-):
+def map_market_location(market_name, market_code, location_map):
 
     code = str(market_code or "").strip()
     mapped = MARKET_CODE_MAP.get(code)
@@ -304,7 +305,7 @@ def map_market_location(
 
             return {
                 "district": district,
-                "taluka": ""
+                "taluka": taluka
             }
 
         return {
@@ -405,7 +406,7 @@ def load_market_codes(session):
 
 
 # =========================================================
-# EXTRACT HTML
+# EXTRACT HTML FROM RESPONSE
 # =========================================================
 
 def extract_html(response):
@@ -458,6 +459,64 @@ def is_date_heading(value):
 
 
 # =========================================================
+# SAVE DEBUG RESPONSE
+# =========================================================
+
+def save_debug_response(
+    market_name,
+    market_code,
+    response,
+    html,
+    row_debug,
+    parsed_count
+):
+
+    DEBUG_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    safe_name = re.sub(
+        r"[^A-Za-z0-9_-]+",
+        "_",
+        market_name
+    ).strip("_")
+
+    base_name = f"{safe_name}_{market_code}"
+
+    html_file = DEBUG_DIR / f"{base_name}.html"
+    json_file = DEBUG_DIR / f"{base_name}_rows.json"
+
+    html_file.write_text(
+        html,
+        encoding="utf-8"
+    )
+
+    report = {
+        "market": market_name,
+        "market_code": market_code,
+        "http_status": response.status_code,
+        "content_type": response.headers.get("Content-Type", ""),
+        "response_length": len(html),
+        "parsed_records": parsed_count,
+        "table_rows": row_debug,
+        "html_file": str(html_file)
+    }
+
+    json_file.write_text(
+        json.dumps(
+            report,
+            ensure_ascii=False,
+            indent=2
+        ),
+        encoding="utf-8"
+    )
+
+    print("DEBUG HTML saved:", html_file)
+    print("DEBUG row report saved:", json_file)
+
+
+# =========================================================
 # FETCH ONE MARKET
 # =========================================================
 
@@ -492,8 +551,12 @@ def fetch_market(session, market, location_map):
 
     records = []
     current_date = ""
+    row_debug = []
 
-    for row in soup.find_all("tr"):
+    for row_number, row in enumerate(
+        soup.find_all("tr"),
+        start=1
+    ):
 
         cells = row.find_all(["td", "th"])
 
@@ -505,10 +568,20 @@ def fetch_market(session, market, location_map):
             for cell in cells
         ]
 
+        # Debug मध्ये प्रत्येक row चा नमुना नोंदवणे
+        if len(row_debug) < 100:
+
+            row_debug.append({
+                "row_number": row_number,
+                "column_count": len(values),
+                "values": values
+            })
+
         if len(values) == 1 and is_date_heading(values[0]):
             current_date = values[0]
             continue
 
+        # सध्याच्या parser प्रमाणे 7 columns आवश्यक
         if len(values) != 7 or not current_date:
             continue
 
@@ -543,6 +616,18 @@ def fetch_market(session, market, location_map):
         }
 
         records.append(record)
+
+    # निवडक बाजार किंवा भाव न मिळालेले बाजार debug मध्ये save करा
+    if market_code in DEBUG_MARKET_CODES or not records:
+
+        save_debug_response(
+            market_name,
+            market_code,
+            response,
+            html,
+            row_debug,
+            len(records)
+        )
 
     return records
 
@@ -958,7 +1043,6 @@ def main():
             "Previous JSON was not changed."
         )
 
-    # नवीन तारीख आधी
     all_records.sort(
         key=lambda record: (
             parse_market_date(
@@ -972,17 +1056,16 @@ def main():
         new_records
     )
 
-    # आज भाव मिळालेल्या बाजारांची यादी
-    today = price_date_summary["india_date"]
+    india_today = datetime.now(
+        ZoneInfo("Asia/Kolkata")
+    ).date()
 
     today_market_codes = {
         str(record.get("market_code", "")).strip()
         for record in new_records
         if record.get("market_code")
         and parse_market_date(record.get("date", ""))
-        == datetime.now(
-            ZoneInfo("Asia/Kolkata")
-        ).date()
+        == india_today
     }
 
     markets_without_today_prices = [
@@ -994,7 +1077,6 @@ def main():
         if str(market["value"]) not in today_market_codes
     ]
 
-    # District / Taluka mapping report
     unmapped = get_unmapped_markets(all_records)
 
     output = {
@@ -1063,17 +1145,11 @@ def main():
     print("====================================")
 
     print("Markets:", len(markets))
-
     print("Successful markets:", successful_markets)
-
     print("Failed markets:", len(failed_markets))
-
     print("Raw fetched rows:", len(new_records))
-
     print("Previous records:", len(old_records))
-
     print("Distinct new rows added:", added_count)
-
     print("India date:", price_date_summary["india_date"])
 
     print(
@@ -1096,15 +1172,10 @@ def main():
         len(markets_without_today_prices)
     )
 
-    print(
-        "Unmapped markets:",
-        len(unmapped)
-    )
-
+    print("Unmapped markets:", len(unmapped))
     print("Total saved records:", len(all_records))
-
     print("Backup:", BACKUP_FILE)
-
+    print("Debug folder:", DEBUG_DIR)
     print("====================================")
 
 
