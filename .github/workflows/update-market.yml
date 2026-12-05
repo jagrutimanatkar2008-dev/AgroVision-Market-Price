@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: agrovision-market-price-update
+  cancel-in-progress: false
+
 jobs:
   update-market-prices:
     runs-on: ubuntu-latest
@@ -16,6 +20,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -34,6 +40,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add market_prices.json
-          git diff --cached --quiet || git commit -m "Update daily market prices"
-          git push
+
+          if git diff --cached --quiet; then
+            echo "No new market price changes."
+            exit 0
+          fi
+
+          git commit -m "Update daily market prices"
+
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+
+          git push origin "HEAD:${GITHUB_REF_NAME}"
