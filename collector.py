@@ -1,4 +1,3 @@
-
 import ast
 import json
 import re
@@ -10,9 +9,9 @@ import requests
 from bs4 import BeautifulSoup
 
 
-# ==========================================
+# =========================================================
 # CONFIGURATION
-# ==========================================
+# =========================================================
 
 BASE_URL = "https://www.msamb.com"
 
@@ -25,8 +24,10 @@ MARKET_LIST_URL = (
     "vicharanashala/Mandi/main/utils/maharashtra.py"
 )
 
-OUTPUT_FILE = "market_prices.json"
-LOCATION_FILE = "maharashtra_locations.json"
+OUTPUT_FILE = Path("market_prices.json")
+LOCATION_FILE = Path("maharashtra_locations.json")
+
+BACKUP_FILE = Path("market_prices_backup.json")
 
 HEADERS = {
     "User-Agent": (
@@ -38,10 +39,20 @@ HEADERS = {
     "Referer": PAGE_URL
 }
 
+REQUEST_TIMEOUT = 45
+REQUEST_DELAY = 0.3
 
-# ==========================================
+
+# =========================================================
 # VERIFIED MARKET CODE MAPPING
-# ==========================================
+# =========================================================
+#
+# फक्त खात्री असलेले mapping येथे ठेवा.
+# चुकीचा जिल्हा/तालुका दाखवण्यापेक्षा रिकामे ठेवणे योग्य.
+#
+# नवीन mapping जोडताना market code आणि location JSON
+# मधील अचूक district/taluka नाव तपासणे आवश्यक आहे.
+# =========================================================
 
 MARKET_CODE_MAP = {
     "077": {
@@ -51,9 +62,9 @@ MARKET_CODE_MAP = {
 }
 
 
-# ==========================================
-# NORMALIZE
-# ==========================================
+# =========================================================
+# NAME ALIASES
+# =========================================================
 
 ALIASES = {
     "ahmednagar": "ahilyanagar",
@@ -61,9 +72,18 @@ ALIASES = {
     "aurangabad": "chhatrapati sambhajinagar",
     "nasik": "nashik",
     "yeotmal": "yavatmal",
-    "sangali": "sangli"
+    "sangali": "sangli",
+    "aamgaon": "amgaon",
+    "chandur rly": "chandur railway",
+    "dhamangaon rly": "dhamangaon railway",
+    "gevarai": "georai",
+    "malegaon washim": "malegaon"
 }
 
+
+# =========================================================
+# NORMALIZATION
+# =========================================================
 
 def normalize(value):
 
@@ -75,38 +95,46 @@ def normalize(value):
     return re.sub(r"[^a-z0-9]", "", value)
 
 
-# ==========================================
-# LOAD LOCATION DATA
-# ==========================================
+# =========================================================
+# LOAD DISTRICT AND TALUKA DATA
+# =========================================================
 
 def load_location_map():
 
-    path = Path(LOCATION_FILE)
-
-    if not path.exists():
+    if not LOCATION_FILE.exists():
         raise RuntimeError(
-            "maharashtra_locations.json not found"
+            "maharashtra_locations.json file not found."
         )
 
     data = json.loads(
-        path.read_text(encoding="utf-8")
+        LOCATION_FILE.read_text(encoding="utf-8")
     )
+
+    if not isinstance(data, dict):
+        raise RuntimeError("Invalid location JSON format.")
+
+    districts = data.get("districts", [])
+
+    if not districts:
+        raise RuntimeError(
+            "District list not found in location JSON."
+        )
 
     mapping = {}
 
-    for district in data.get("districts", []):
+    for district in districts:
 
         district_name = district.get(
             "district_english", ""
-        )
+        ).strip()
 
         for taluka in district.get("talukas", []):
 
             taluka_name = taluka.get(
                 "taluka_english", ""
-            )
+            ).strip()
 
-            if not taluka_name:
+            if not district_name or not taluka_name:
                 continue
 
             entry = {
@@ -118,12 +146,18 @@ def load_location_map():
 
             mapping.setdefault(key, []).append(entry)
 
+    print(
+        "Location data loaded:",
+        len(districts),
+        "districts"
+    )
+
     return mapping
 
 
-# ==========================================
-# MARKET LOCATION
-# ==========================================
+# =========================================================
+# MARKET LOCATION MAPPING
+# =========================================================
 
 def map_market_location(
     market_name,
@@ -131,57 +165,48 @@ def map_market_location(
     location_map
 ):
 
-    code = str(market_code).strip()
+    code = str(market_code or "").strip()
 
-    # Exact market-code mapping
+    # 1. Exact verified market-code mapping
     if code in MARKET_CODE_MAP:
-        return MARKET_CODE_MAP[code].copy()
 
-    # Submarket code: use parent APMC code
-    # only when the parent code has a verified mapping.
-    if len(code) == 5 and code[:3] in MARKET_CODE_MAP:
-        return MARKET_CODE_MAP[code[:3]].copy()
+        return MARKET_CODE_MAP[code].copy()
 
     original = str(market_name or "").strip()
 
-    # Exact market name match
+    if not original:
+        return {
+            "district": "",
+            "taluka": ""
+        }
+
+    # 2. Exact market name matching
     candidates = location_map.get(
         normalize(original), []
     )
 
-    # Try main part of compound market name
-    if not candidates:
-
-        base_name = re.split(
-            r"[-(/]",
-            original
-        )[0].strip()
-
-        candidates = location_map.get(
-            normalize(base_name), []
-        )
-
-    # Accept only unique match
+    # 3. Accept only one exact taluka match
     if len(candidates) == 1:
         return candidates[0].copy()
 
+    # 4. Do not guess when multiple talukas have same name
     return {
         "district": "",
         "taluka": ""
     }
 
 
-# ==========================================
-# LOAD APMC MARKETS
-# ==========================================
+# =========================================================
+# LOAD APMC MARKET LIST
+# =========================================================
 
 def load_market_codes(session):
 
-    print("Loading APMC markets...")
+    print("Loading Maharashtra APMC market list...")
 
     response = session.get(
         MARKET_LIST_URL,
-        timeout=40
+        timeout=REQUEST_TIMEOUT
     )
 
     response.raise_for_status()
@@ -194,22 +219,50 @@ def load_market_codes(session):
 
     if not match:
         raise RuntimeError(
-            "APMC code list not found"
+            "APMC market list could not be read."
         )
 
     markets = ast.literal_eval(match.group(1))
 
-    if not markets:
+    if not isinstance(markets, list) or not markets:
         raise RuntimeError(
-            "APMC list is empty"
+            "APMC market list is empty or invalid."
         )
 
-    return markets
+    valid_markets = []
+
+    for market in markets:
+
+        if not isinstance(market, dict):
+            continue
+
+        name = str(market.get("text", "")).strip()
+        code = str(market.get("value", "")).strip()
+
+        if not name or not code:
+            continue
+
+        valid_markets.append({
+            "text": name,
+            "value": code
+        })
+
+    if not valid_markets:
+        raise RuntimeError(
+            "No valid APMC markets found."
+        )
+
+    print(
+        "Total APMC markets:",
+        len(valid_markets)
+    )
+
+    return valid_markets
 
 
-# ==========================================
-# EXTRACT HTML
-# ==========================================
+# =========================================================
+# EXTRACT HTML FROM MSAMB RESPONSE
+# =========================================================
 
 def extract_html(response):
 
@@ -237,9 +290,9 @@ def extract_html(response):
     return html
 
 
-# ==========================================
-# FETCH MARKET PRICES
-# ==========================================
+# =========================================================
+# FETCH ONE MARKET'S PRICES
+# =========================================================
 
 def fetch_market(
     session,
@@ -259,7 +312,7 @@ def fetch_market(
         DATA_URL,
         params=params,
         headers=HEADERS,
-        timeout=40
+        timeout=REQUEST_TIMEOUT
     )
 
     response.raise_for_status()
@@ -293,10 +346,13 @@ def fetch_market(
             for cell in cells
         ]
 
+        # Date heading row
         if len(values) == 1:
-            current_date = values[0]
+
+            current_date = values[0].strip()
             continue
 
+        # Expected MSAMB price row has 7 columns
         if len(values) != 7:
             continue
 
@@ -310,89 +366,149 @@ def fetch_market(
         }:
             continue
 
-        records.append({
+        # Do not save rows without a date
+        if not current_date:
+            continue
+
+        # Do not save rows without a modal price
+        if not values[6].strip():
+            continue
+
+        record = {
 
             "date": current_date,
 
-            "commodity": values[0],
+            "commodity": values[0].strip(),
 
             "market": market_name,
 
             "market_code": market_code,
 
-            "variety": values[1],
+            "variety": values[1].strip(),
 
-            "unit": values[2],
+            "unit": values[2].strip(),
 
-            "arrival": values[3],
+            "arrival": values[3].strip(),
 
-            "min_price": values[4],
+            "min_price": values[4].strip(),
 
-            "max_price": values[5],
+            "max_price": values[5].strip(),
 
-            "modal_price": values[6],
+            "modal_price": values[6].strip(),
 
             "district": location["district"],
 
             "taluka": location["taluka"]
 
-        })
+        }
+
+        records.append(record)
 
     return records
 
 
-# ==========================================
-# OLD DATA HISTORY
-# ==========================================
+# =========================================================
+# RECORD KEY
+# =========================================================
+#
+# बाजाराचे नाव सारखे असू शकते.
+# म्हणून market_code हा key मध्ये आवश्यक आहे.
+#
+# एका बाजारातील एकाच दिवशी एकाच पिकाची नोंद
+# नवीन भाव आल्यास update होईल.
+# =========================================================
 
 def record_key(record):
 
-    return "|".join([
-        str(record.get("date", "")),
-        normalize(record.get("market", "")),
-        normalize(record.get("commodity", "")),
-        normalize(record.get("variety", "")),
-        normalize(record.get("unit", ""))
-    ])
+    market_code = str(
+        record.get("market_code", "")
+    ).strip()
 
+    market_name = normalize(
+        record.get("market", "")
+    )
+
+    market_identifier = (
+        market_code if market_code
+        else market_name
+    )
+
+    parts = [
+
+        market_identifier,
+
+        str(record.get("date", "")).strip(),
+
+        normalize(record.get("commodity", "")),
+
+        normalize(record.get("variety", "")),
+
+        normalize(record.get("unit", ""))
+
+    ]
+
+    return "|".join(parts)
+
+
+# =========================================================
+# LOAD OLD JSON DATA
+# =========================================================
 
 def load_old_records():
 
-    path = Path(OUTPUT_FILE)
+    if not OUTPUT_FILE.exists():
 
-    if not path.exists():
+        print("Previous JSON not found. Starting new file.")
+
         return []
 
     try:
 
         old_data = json.loads(
-            path.read_text(encoding="utf-8")
+            OUTPUT_FILE.read_text(encoding="utf-8")
         )
 
-        records = old_data.get("records", [])
+        if not isinstance(old_data, dict):
+            raise ValueError("Invalid JSON root.")
 
-        if isinstance(records, list):
-            print(
-                "Previous records loaded:",
-                len(records)
+        records = old_data.get("records")
+
+        if not isinstance(records, list):
+            raise ValueError(
+                "Previous JSON records list is missing."
             )
-            return records
+
+        valid_records = [
+            record
+            for record in records
+            if isinstance(record, dict)
+        ]
+
+        print(
+            "Previous records loaded:",
+            len(valid_records)
+        )
+
+        return valid_records
 
     except Exception as error:
 
-        print(
-            "Could not read previous JSON:",
-            error
+        raise RuntimeError(
+            "Previous market_prices.json could not be read. "
+            "Existing data was not changed. Error: "
+            + str(error)
         )
 
-    return []
 
+# =========================================================
+# MERGE OLD AND NEW RECORDS
+# =========================================================
 
 def merge_records(old_records, new_records):
 
     merged = {}
 
-    # Keep historical records
+    # First keep all old records
     for record in old_records:
 
         if not isinstance(record, dict):
@@ -400,25 +516,150 @@ def merge_records(old_records, new_records):
 
         key = record_key(record)
 
-        if key.strip("|"):
-            merged[key] = record
+        if not key.strip("|"):
+            continue
 
-    # New records replace matching old records
+        merged[key] = record.copy()
+
+    # Then update matching records with new MSAMB data
     for record in new_records:
+
+        if not isinstance(record, dict):
+            continue
 
         key = record_key(record)
 
-        if key.strip("|"):
-            merged[key] = record
+        if not key.strip("|"):
+            continue
 
-    result = list(merged.values())
+        new_record = record.copy()
 
-    return result
+        old_record = merged.get(key)
+
+        # If new mapping is blank, preserve an existing
+        # known district/taluka instead of erasing it.
+        if old_record:
+
+            if not new_record.get("district"):
+                new_record["district"] = old_record.get(
+                    "district", ""
+                )
+
+            if not new_record.get("taluka"):
+                new_record["taluka"] = old_record.get(
+                    "taluka", ""
+                )
+
+        merged[key] = new_record
+
+    return list(merged.values())
 
 
-# ==========================================
-# MAIN
-# ==========================================
+# =========================================================
+# RECHECK LOCATION FOR ALL RECORDS
+# =========================================================
+
+def update_record_locations(records, location_map):
+
+    for record in records:
+
+        code = str(
+            record.get("market_code", "")
+        ).strip()
+
+        location = map_market_location(
+            record.get("market", ""),
+            code,
+            location_map
+        )
+
+        if location.get("district"):
+
+            record["district"] = location["district"]
+
+            record["taluka"] = location["taluka"]
+
+    return records
+
+
+# =========================================================
+# GET UNMAPPED MARKETS
+# =========================================================
+
+def get_unmapped_markets(records):
+
+    unmapped = {}
+
+    for record in records:
+
+        if not record.get("district"):
+
+            market_name = record.get("market", "")
+
+            market_code = str(
+                record.get("market_code", "")
+            )
+
+            key = (market_name, market_code)
+
+            unmapped[key] = {
+
+                "market": market_name,
+
+                "code": market_code
+
+            }
+
+    return list(unmapped.values())
+
+
+# =========================================================
+# SAFE JSON WRITE
+# =========================================================
+
+def save_json_safely(output):
+
+    json_text = json.dumps(
+        output,
+        ensure_ascii=False,
+        indent=2
+    )
+
+    temp_file = Path(
+        str(OUTPUT_FILE) + ".tmp"
+    )
+
+    # Write temporary file first
+    temp_file.write_text(
+        json_text,
+        encoding="utf-8"
+    )
+
+    # Verify temporary JSON before replacing old file
+    check_data = json.loads(
+        temp_file.read_text(encoding="utf-8")
+    )
+
+    if not isinstance(check_data.get("records"), list):
+        raise RuntimeError(
+            "Temporary JSON verification failed."
+        )
+
+    # Keep a backup of the existing JSON
+    if OUTPUT_FILE.exists():
+
+        BACKUP_FILE.write_text(
+            OUTPUT_FILE.read_text(encoding="utf-8"),
+            encoding="utf-8"
+        )
+
+    # Replace only after successful validation
+    temp_file.replace(OUTPUT_FILE)
+
+
+# =========================================================
+# MAIN COLLECTOR
+# =========================================================
 
 def main():
 
@@ -428,34 +669,37 @@ def main():
 
     successful_markets = 0
 
-    markets = []
-
     with requests.Session() as session:
 
         session.headers.update(HEADERS)
 
-        print("Opening MSAMB...")
+        print("Opening MSAMB website...")
 
         page = session.get(
             PAGE_URL,
-            timeout=40
+            timeout=REQUEST_TIMEOUT
         )
 
         page.raise_for_status()
 
+        # Load source data
         markets = load_market_codes(session)
 
         location_map = load_location_map()
 
+        # Fetch all APMC markets
         for index, market in enumerate(
             markets,
             start=1
         ):
 
-            name = market["text"]
+            market_name = market["text"]
+
+            market_code = market["value"]
 
             print(
-                f"[{index}/{len(markets)}] {name}"
+                f"[{index}/{len(markets)}] "
+                f"Fetching {market_name} ({market_code})"
             )
 
             try:
@@ -478,64 +722,59 @@ def main():
             except Exception as error:
 
                 failed_markets.append({
-                    "market": name,
-                    "code": market["value"],
+
+                    "market": market_name,
+
+                    "code": market_code,
+
                     "error": str(error)
+
                 })
 
                 print(
                     "FAILED:",
+                    market_name,
                     error
                 )
 
-            time.sleep(0.3)
+            time.sleep(REQUEST_DELAY)
 
-    # Do not overwrite good old data
-    # if the entire collection returns empty.
+    # Stop if the entire collection returned no prices
     if not new_records:
 
         raise RuntimeError(
-            "No new records received. "
-            "Previous JSON has not been overwritten."
+            "No new MSAMB price records received. "
+            "Previous JSON was not overwritten."
         )
 
+    # Load old data only after successful collection
     old_records = load_old_records()
 
+    # Merge without losing historical data
     all_records = merge_records(
         old_records,
         new_records
     )
 
-    # Recheck mapping for all retained records
-    for record in all_records:
+    # Protect against unexpected record loss
+    if len(all_records) < len(old_records):
 
-        code = str(record.get("market_code", ""))
-
-        location = map_market_location(
-            record.get("market", ""),
-            code,
-            location_map
+        raise RuntimeError(
+            "Safety check failed: merged record count "
+            "is smaller than previous record count. "
+            "Previous JSON was not overwritten."
         )
 
-        if location["district"]:
-            record["district"] = location["district"]
-            record["taluka"] = location["taluka"]
+    # Update locations using verified mappings
+    all_records = update_record_locations(
+        all_records,
+        location_map
+    )
 
-    unmapped = {}
-
-    for record in all_records:
-
-        if not record.get("district"):
-
-            key = (
-                record.get("market", ""),
-                str(record.get("market_code", ""))
-            )
-
-            unmapped[key] = {
-                "market": key[0],
-                "code": key[1]
-            }
+    # Build unmapped market list
+    unmapped = get_unmapped_markets(
+        all_records
+    )
 
     output = {
 
@@ -566,29 +805,26 @@ def main():
 
         "failed_markets": failed_markets,
 
-        "unmapped_markets": list(unmapped.values()),
+        "unmapped_markets": unmapped,
 
         "records": all_records
 
     }
 
-    Path(OUTPUT_FILE).write_text(
+    # Save safely
+    save_json_safely(output)
 
-        json.dumps(
-            output,
-            ensure_ascii=False,
-            indent=2
-        ),
-
-        encoding="utf-8"
-
-    )
-
-    print("--------------------------------")
-
-    print("COLLECTION COMPLETE")
+    # Final report
+    print()
+    print("====================================")
+    print("MSAMB COLLECTION COMPLETE")
+    print("====================================")
 
     print("Markets:", len(markets))
+
+    print("Successful markets:", successful_markets)
+
+    print("Failed markets:", len(failed_markets))
 
     print("New records:", len(new_records))
 
@@ -596,12 +832,26 @@ def main():
 
     print("Total saved records:", len(all_records))
 
-    print("Failed markets:", len(failed_markets))
-
     print("Unmapped markets:", len(unmapped))
 
-    print("--------------------------------")
+    print("JSON backup:", BACKUP_FILE)
 
+    print("====================================")
+
+
+# =========================================================
+# RUN
+# =========================================================
 
 if __name__ == "__main__":
-    main()
+
+    try:
+
+        main()
+
+    except Exception as error:
+
+        print()
+        print("COLLECTOR STOPPED:")
+        print(str(error))
+        raise
