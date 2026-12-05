@@ -1,20 +1,20 @@
 {
   "source": "MSAMB",
   "source_url": "https://www.msamb.com/ApmcDetail/APMCPriceInformation",
-  "updated_at": "2026-12-05T12:23:49.379906+00:00",
+  "updated_at": "2026-12-05T13:59:51.466225+00:00",
   "india_date": "05/12/2026",
   "latest_price_date": "05/12/2026",
-  "today_records_count": 1092,
-  "today_markets_count": 141,
-  "total_records": 11912,
-  "new_records": 12120,
-  "new_distinct_records_added": 11,
-  "previous_records": 11901,
+  "today_records_count": 1214,
+  "today_markets_count": 155,
+  "total_records": 11928,
+  "new_records": 12246,
+  "new_distinct_records_added": 16,
+  "previous_records": 11912,
   "total_markets": 283,
   "successful_markets": 283,
   "failed_markets_count": 0,
   "unmapped_markets_count": 1,
-  "markets_without_today_prices_count": 142,
+  "markets_without_today_prices_count": 128,
   "failed_markets": [],
   "unmapped_markets": [
     {
@@ -88,10 +88,6 @@
     {
       "market": "BHOR",
       "code": "158"
-    },
-    {
-      "market": "BRAHMPURI",
-      "code": "251"
     },
     {
       "market": "BULDHANA-DHAD",
@@ -170,10 +166,6 @@
       "code": "198"
     },
     {
-      "market": "HINGANGHAT",
-      "code": "038"
-    },
-    {
       "market": "INDAPUR",
       "code": "103"
     },
@@ -196,14 +188,6 @@
     {
       "market": "JUNNAR (ALEPHATA)",
       "code": "03303"
-    },
-    {
-      "market": "JUNNAR (NARAYANGAON)",
-      "code": "03302"
-    },
-    {
-      "market": "JUNNAR-OTUR",
-      "code": "03301"
     },
     {
       "market": "KALAMB (Yawatmal)",
@@ -246,10 +230,6 @@
       "code": "17101"
     },
     {
-      "market": "LASALGAON-VINCHUR",
-      "code": "01502"
-    },
-    {
       "market": "LOHA",
       "code": "193"
     },
@@ -276,10 +256,6 @@
     {
       "market": "MANCHAR- LONI",
       "code": "06801"
-    },
-    {
-      "market": "MANDHAL",
-      "code": "265"
     },
     {
       "market": "MANGAON(BHADAV)",
@@ -386,10 +362,6 @@
       "code": "152"
     },
     {
-      "market": "PATUR",
-      "code": "221"
-    },
-    {
       "market": "PEN",
       "code": "132"
     },
@@ -406,20 +378,12 @@
       "code": "02201"
     },
     {
-      "market": "PUNE-MANJRI",
-      "code": "02204"
-    },
-    {
       "market": "PURNA",
       "code": "212"
     },
     {
       "market": "RAJURA",
       "code": "255"
-    },
-    {
-      "market": "RAMTEK",
-      "code": "267"
     },
     {
       "market": "RATANAGARI",
@@ -436,10 +400,6 @@
     {
       "market": "SAILU",
       "code": "115"
-    },
-    {
-      "market": "SANGALI",
-      "code": "017"
     },
     {
       "market": "SANGAMNER",
@@ -470,10 +430,6 @@
       "code": "137"
     },
     {
-      "market": "SHIRPUR",
-      "code": "099"
-    },
-    {
       "market": "SHIRUR",
       "code": "161"
     },
@@ -500,10 +456,6 @@
     {
       "market": "SILLOD-BHARADI",
       "code": "07101"
-    },
-    {
-      "market": "SINDI",
-      "code": "271"
     },
     {
       "market": "SINNER",
@@ -566,16 +518,8 @@
       "code": "085"
     },
     {
-      "market": "VARORA - KHAMBADA",
-      "code": "12603"
-    },
-    {
       "market": "VARORA-MADHELI",
       "code": "12601"
-    },
-    {
-      "market": "VARORA-SHEGAON",
-      "code": "12602"
     },
     {
       "market": "VARUD",
@@ -3229,15 +3173,15 @@
     },
     {
       "date": "05/12/2026",
-      "commodity": "कोहळा",
+      "commodity": "सोयाबिन",
       "market": "CHANDRAPUR",
       "market_code": "039",
       "variety": "---",
       "unit": "क्विंटल",
-      "arrival": "5",
-      "min_price": "1000",
-      "max_price": "2000",
-      "modal_price": "1500",
+      "arrival": "97",
+      "min_price": "7000",
+      "max_price": "7250",
+      "modal_price": "7150",
       "district": "Chandrapur",
       "taluka": "Chandrapur"
     },
@@ -15026,6 +14970,202 @@
       "min_price": "7100",
       "max_price": "7325",
       "modal_price": "7200",
+      "district": "Chandrapur",
+      "taluka": "Warora"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "भात - धान",
+      "market": "BRAHMPURI",
+      "market_code": "251",
+      "variety": "जयश्रीराम",
+      "unit": "क्विंटल",
+      "arrival": "413",
+      "min_price": "3000",
+      "max_price": "3500",
+      "modal_price": "3300",
+      "district": "Chandrapur",
+      "taluka": "Brahmapuri"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "HINGANGHAT",
+      "market_code": "038",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "171",
+      "min_price": "2610",
+      "max_price": "2855",
+      "modal_price": "2750",
+      "district": "Wardha",
+      "taluka": "Hinganghat"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "वालवड",
+      "market": "JUNNAR (NARAYANGAON)",
+      "market_code": "03302",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "40",
+      "min_price": "1900",
+      "max_price": "3200",
+      "modal_price": "2500",
+      "district": "Pune",
+      "taluka": "Junnar"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "वालवड",
+      "market": "JUNNAR-OTUR",
+      "market_code": "03301",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "46",
+      "min_price": "2000",
+      "max_price": "3660",
+      "modal_price": "2800",
+      "district": "Pune",
+      "taluka": "Junnar"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "LASALGAON-VINCHUR",
+      "market_code": "01502",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "290",
+      "min_price": "5000",
+      "max_price": "7520",
+      "modal_price": "7450",
+      "district": "Nashik",
+      "taluka": "Niphad"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "MANDHAL",
+      "market_code": "265",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "25",
+      "min_price": "7200",
+      "max_price": "7450",
+      "modal_price": "7300",
+      "district": "Nagpur",
+      "taluka": "Kuhi"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "PATUR",
+      "market_code": "221",
+      "variety": "२१८९",
+      "unit": "क्विंटल",
+      "arrival": "7",
+      "min_price": "2442",
+      "max_price": "2442",
+      "modal_price": "2442",
+      "district": "Akola",
+      "taluka": "Patur"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "वालवड",
+      "market": "PUNE-MANJRI",
+      "market_code": "02204",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "32",
+      "min_price": "3000",
+      "max_price": "4000",
+      "modal_price": "3500",
+      "district": "Pune",
+      "taluka": "Haveli"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "टोमॅटो",
+      "market": "RAMTEK",
+      "market_code": "267",
+      "variety": "हायब्रीड",
+      "unit": "क्विंटल",
+      "arrival": "24",
+      "min_price": "800",
+      "max_price": "1000",
+      "modal_price": "900",
+      "district": "Nagpur",
+      "taluka": "Ramtek"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "SANGALI",
+      "market_code": "017",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "500",
+      "min_price": "4000",
+      "max_price": "5000",
+      "modal_price": "4500",
+      "district": "Sangli",
+      "taluka": "Miraj"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "कांदा",
+      "market": "SHIRPUR",
+      "market_code": "099",
+      "variety": "पांढरा",
+      "unit": "क्विंटल",
+      "arrival": "3",
+      "min_price": "300",
+      "max_price": "300",
+      "modal_price": "300",
+      "district": "Dhule",
+      "taluka": "Shirpur"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "SINDI",
+      "market_code": "271",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "55",
+      "min_price": "7100",
+      "max_price": "7300",
+      "modal_price": "7220",
+      "district": "Wardha",
+      "taluka": "Seloo"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "कापूस",
+      "market": "VARORA - KHAMBADA",
+      "market_code": "12603",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "337",
+      "min_price": "9000",
+      "max_price": "9150",
+      "modal_price": "9100",
+      "district": "Chandrapur",
+      "taluka": "Warora"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "VARORA-SHEGAON",
+      "market_code": "12602",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "25",
+      "min_price": "7100",
+      "max_price": "7400",
+      "modal_price": "7300",
       "district": "Chandrapur",
       "taluka": "Warora"
     },
@@ -37106,6 +37246,34 @@
       "modal_price": "1050",
       "district": "Dharashiv",
       "taluka": "Dharashiv"
+    },
+    {
+      "date": "04/12/2026",
+      "commodity": "भात - धान",
+      "market": "ROHA",
+      "market_code": "133",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "21",
+      "min_price": "2441",
+      "max_price": "2510",
+      "modal_price": "2475",
+      "district": "Raigad",
+      "taluka": "Roha"
+    },
+    {
+      "date": "04/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "VARORA-SHEGAON",
+      "market_code": "12602",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "65",
+      "min_price": "7300",
+      "max_price": "7450",
+      "modal_price": "7400",
+      "district": "Chandrapur",
+      "taluka": "Warora"
     },
     {
       "date": "03/12/2026",
