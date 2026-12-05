@@ -1,20 +1,20 @@
 {
   "source": "MSAMB",
   "source_url": "https://www.msamb.com/ApmcDetail/APMCPriceInformation",
-  "updated_at": "2026-12-05T14:09:33.703093+00:00",
-  "india_date": "05/12/2026",
+  "updated_at": "2026-12-05T21:44:56.500327+00:00",
+  "india_date": "06/12/2026",
   "latest_price_date": "05/12/2026",
-  "today_records_count": 1219,
-  "today_markets_count": 155,
-  "total_records": 11928,
-  "new_records": 12251,
-  "new_distinct_records_added": 0,
+  "today_records_count": 0,
+  "today_markets_count": 0,
+  "total_records": 11933,
+  "new_records": 10903,
+  "new_distinct_records_added": 5,
   "previous_records": 11928,
   "total_markets": 283,
   "successful_markets": 283,
   "failed_markets_count": 0,
   "unmapped_markets_count": 1,
-  "markets_without_today_prices_count": 128,
+  "markets_without_today_prices_count": 283,
   "failed_markets": [],
   "unmapped_markets": [
     {
@@ -26,12 +26,40 @@
   ],
   "markets_without_today_prices": [
     {
+      "market": "AAMGAON",
+      "code": "086"
+    },
+    {
+      "market": "ACHALPUR",
+      "code": "079"
+    },
+    {
+      "market": "AHILYANAGAR",
+      "code": "007"
+    },
+    {
+      "market": "AHMEDPUR",
+      "code": "184"
+    },
+    {
       "market": "AKKALKUWA",
       "code": "147"
     },
     {
+      "market": "AKLUJ",
+      "code": "001"
+    },
+    {
+      "market": "AKOLA",
+      "code": "010"
+    },
+    {
       "market": "AKOLE",
       "code": "030"
+    },
+    {
+      "market": "ALIBAG",
+      "code": "127"
     },
     {
       "market": "AMALNER",
@@ -42,8 +70,28 @@
       "code": "178"
     },
     {
+      "market": "AMRAVATI",
+      "code": "012"
+    },
+    {
+      "market": "AMRAVATI-FRUIT AND VEGETABLES",
+      "code": "01201"
+    },
+    {
       "market": "ANAJNGAON SURJI",
       "code": "080"
+    },
+    {
+      "market": "ARMORI",
+      "code": "046"
+    },
+    {
+      "market": "ARMORI-DESAIGANJ",
+      "code": "04601"
+    },
+    {
+      "market": "ARVI",
+      "code": "027"
     },
     {
       "market": "ASHTI (Wardha)",
@@ -58,16 +106,36 @@
       "code": "163"
     },
     {
+      "market": "AURAD SHAHAJANI",
+      "code": "188"
+    },
+    {
       "market": "AUSA",
       "code": "185"
+    },
+    {
+      "market": "BABHULGAON",
+      "code": "243"
     },
     {
       "market": "BALAPUR",
       "code": "217"
     },
     {
+      "market": "BARAMATI",
+      "code": "004"
+    },
+    {
       "market": "BARAMATI-JALOCHI",
       "code": "00402"
+    },
+    {
+      "market": "BARSHI",
+      "code": "031"
+    },
+    {
+      "market": "BARSHI-VAIRAG",
+      "code": "03101"
     },
     {
       "market": "BASMAT (KURUNDA)",
@@ -82,12 +150,32 @@
       "code": "245"
     },
     {
+      "market": "BHIVANDI",
+      "code": "134"
+    },
+    {
       "market": "BHIWAPUR",
       "code": "262"
     },
     {
+      "market": "BHOKAR",
+      "code": "074"
+    },
+    {
+      "market": "BHOKARDAN",
+      "code": "072"
+    },
+    {
       "market": "BHOR",
       "code": "158"
+    },
+    {
+      "market": "BHUSAVAL",
+      "code": "149"
+    },
+    {
+      "market": "BRAHMPURI",
+      "code": "251"
     },
     {
       "market": "BULDHANA-DHAD",
@@ -106,12 +194,48 @@
       "code": "06201"
     },
     {
+      "market": "CHAMORSHI",
+      "code": "261"
+    },
+    {
+      "market": "CHANDRAPUR",
+      "code": "039"
+    },
+    {
+      "market": "CHANDRAPUR-GANJWAD",
+      "code": "03901"
+    },
+    {
       "market": "CHANDUR BAJAR",
       "code": "118"
     },
     {
+      "market": "CHANDUR RLY.",
+      "code": "222"
+    },
+    {
+      "market": "CHANDVAD",
+      "code": "065"
+    },
+    {
+      "market": "CHHATRAPATI SAMBHAJINAGAR",
+      "code": "035"
+    },
+    {
+      "market": "CHIKHALI",
+      "code": "028"
+    },
+    {
+      "market": "CHIMUR",
+      "code": "252"
+    },
+    {
       "market": "CHOPDA",
       "code": "025"
+    },
+    {
+      "market": "DEULGAON RAJA",
+      "code": "121"
     },
     {
       "market": "DEVALA",
@@ -122,8 +246,20 @@
       "code": "298"
     },
     {
+      "market": "DHAMANGAON-RLY",
+      "code": "059"
+    },
+    {
+      "market": "DHARASHIV",
+      "code": "018"
+    },
+    {
       "market": "DHARMABAD",
       "code": "006"
+    },
+    {
+      "market": "DHULE",
+      "code": "014"
     },
     {
       "market": "DIGRAS",
@@ -154,16 +290,64 @@
       "code": "15902"
     },
     {
+      "market": "DUDHANI",
+      "code": "293"
+    },
+    {
+      "market": "GADCHIROLI",
+      "code": "013"
+    },
+    {
       "market": "GANGAKHED",
       "code": "113"
+    },
+    {
+      "market": "GANGAPUR",
+      "code": "174"
+    },
+    {
+      "market": "GEVRAI",
+      "code": "109"
+    },
+    {
+      "market": "GONDIYA",
+      "code": "054"
+    },
+    {
+      "market": "GONDPIMPRI",
+      "code": "257"
+    },
+    {
+      "market": "GOREGAON",
+      "code": "250"
     },
     {
       "market": "HADGAON",
       "code": "190"
     },
     {
+      "market": "HADGAON-TAMSA",
+      "code": "19001"
+    },
+    {
       "market": "HIMAYATNAGAR",
       "code": "198"
+    },
+    {
+      "market": "HINGANGHAT",
+      "code": "038"
+    },
+    {
+      "market": "HINGNA",
+      "code": "295"
+    },
+    {
+      "market": "HINGOLI",
+      "code": "075"
+    },
+    {
+      "market": "HINGOLI-KANEGAON NAKA",
+      "code": "07501"
     },
     {
       "market": "INDAPUR",
@@ -182,32 +366,88 @@
       "code": "296"
     },
     {
+      "market": "JALGAON",
+      "code": "016"
+    },
+    {
       "market": "JALGAON-MASAWAT",
       "code": "01601"
+    },
+    {
+      "market": "JALNA",
+      "code": "009"
+    },
+    {
+      "market": "JAMKHED",
+      "code": "089"
+    },
+    {
+      "market": "JINTUR",
+      "code": "076"
     },
     {
       "market": "JUNNAR (ALEPHATA)",
       "code": "03303"
     },
     {
+      "market": "JUNNAR (NARAYANGAON)",
+      "code": "03302"
+    },
+    {
+      "market": "JUNNAR-OTUR",
+      "code": "03301"
+    },
+    {
+      "market": "KALAMB (Dharashiv)",
+      "code": "204"
+    },
+    {
       "market": "KALAMB (Yawatmal)",
       "code": "282"
+    },
+    {
+      "market": "KALMESHWAR",
+      "code": "263"
+    },
+    {
+      "market": "KALVAN",
+      "code": "053"
     },
     {
       "market": "KALYAN",
       "code": "102"
     },
     {
+      "market": "KAMTHI",
+      "code": "294"
+    },
+    {
       "market": "KANNAD",
       "code": "175"
+    },
+    {
+      "market": "KARAD",
+      "code": "105"
     },
     {
       "market": "KARANJA",
       "code": "077"
     },
     {
+      "market": "KARJAT (A- Nagar)",
+      "code": "141"
+    },
+    {
+      "market": "KARJAT (Raigad)",
+      "code": "244"
+    },
+    {
       "market": "KARJAT-MIRAJGAON",
       "code": "14102"
+    },
+    {
+      "market": "KARJAT-RASHIN",
+      "code": "14101"
     },
     {
       "market": "KARMALA",
@@ -218,8 +458,36 @@
       "code": "264"
     },
     {
+      "market": "KHAMGAON",
+      "code": "082"
+    },
+    {
       "market": "KHED",
       "code": "067"
+    },
+    {
+      "market": "KHED-CHAKAN",
+      "code": "06701"
+    },
+    {
+      "market": "KILLE DHARUR",
+      "code": "179"
+    },
+    {
+      "market": "KOLHAPUR",
+      "code": "002"
+    },
+    {
+      "market": "KOLHAPUR-LAXMIPURI",
+      "code": "00201"
+    },
+    {
+      "market": "KOPARGAON",
+      "code": "091"
+    },
+    {
+      "market": "KOPARGAON-SHIRASGAON TILWANI",
+      "code": "09101"
     },
     {
       "market": "KURDWADI",
@@ -228,6 +496,30 @@
     {
       "market": "KURDWADI-MODNIMB",
       "code": "17101"
+    },
+    {
+      "market": "LASALGAON",
+      "code": "015"
+    },
+    {
+      "market": "LASALGAON-NIPHAD",
+      "code": "01501"
+    },
+    {
+      "market": "LASALGAON-VINCHUR",
+      "code": "01502"
+    },
+    {
+      "market": "LASUR STATION",
+      "code": "108"
+    },
+    {
+      "market": "LATUR",
+      "code": "005"
+    },
+    {
+      "market": "LATUR-MURUD",
+      "code": "00501"
     },
     {
       "market": "LOHA",
@@ -242,6 +534,14 @@
       "code": "122"
     },
     {
+      "market": "MAJALGAON",
+      "code": "037"
+    },
+    {
+      "market": "MALEGAON",
+      "code": "024"
+    },
+    {
       "market": "MALEGAON (Washim)",
       "code": "274"
     },
@@ -250,12 +550,24 @@
       "code": "02402"
     },
     {
+      "market": "MALKAPUR",
+      "code": "083"
+    },
+    {
       "market": "MANCHAR",
       "code": "068"
     },
     {
       "market": "MANCHAR- LONI",
       "code": "06801"
+    },
+    {
+      "market": "MANDHAL",
+      "code": "265"
+    },
+    {
+      "market": "MANGALWEDHA",
+      "code": "172"
     },
     {
       "market": "MANGAON(BHADAV)",
@@ -270,6 +582,10 @@
       "code": "21901"
     },
     {
+      "market": "MANMAD",
+      "code": "066"
+    },
+    {
       "market": "MANORA",
       "code": "220"
     },
@@ -278,16 +594,68 @@
       "code": "183"
     },
     {
+      "market": "MANWAT",
+      "code": "114"
+    },
+    {
+      "market": "MEHKAR",
+      "code": "123"
+    },
+    {
       "market": "MOHOL",
       "code": "173"
+    },
+    {
+      "market": "MORSHI",
+      "code": "224"
+    },
+    {
+      "market": "MUDKHED",
+      "code": "194"
     },
     {
       "market": "MUKHED",
       "code": "195"
     },
     {
+      "market": "MUL",
+      "code": "253"
+    },
+    {
+      "market": "MUMBAI",
+      "code": "050"
+    },
+    {
+      "market": "MUMBAI-FRUIT MARKET",
+      "code": "05002"
+    },
+    {
+      "market": "MUMBAI-ONION AND POTATO MKT",
+      "code": "05003"
+    },
+    {
       "market": "MURBAD",
       "code": "135"
+    },
+    {
+      "market": "MURTIZAPUR",
+      "code": "078"
+    },
+    {
+      "market": "MURUD",
+      "code": "131"
+    },
+    {
+      "market": "MURUM",
+      "code": "205"
+    },
+    {
+      "market": "NAGBHID",
+      "code": "254"
+    },
+    {
+      "market": "NAGPUR",
+      "code": "034"
     },
     {
       "market": "NAMPUR",
@@ -306,8 +674,20 @@
       "code": "155"
     },
     {
+      "market": "NANDURA",
+      "code": "228"
+    },
+    {
       "market": "NANDURBAR",
       "code": "040"
+    },
+    {
+      "market": "NARKHED",
+      "code": "266"
+    },
+    {
+      "market": "NASHIK",
+      "code": "011"
     },
     {
       "market": "NASHIK-DEVLALI",
@@ -322,16 +702,32 @@
       "code": "093"
     },
     {
+      "market": "NEWASA-GHODEGAON",
+      "code": "09301"
+    },
+    {
       "market": "NILANGA",
       "code": "186"
+    },
+    {
+      "market": "PACHORA",
+      "code": "064"
     },
     {
       "market": "PACHORA-BHADGAON",
       "code": "06401"
     },
     {
+      "market": "PAITHAN",
+      "code": "056"
+    },
+    {
       "market": "PALAM",
       "code": "216"
+    },
+    {
+      "market": "PALGHAR(BEVUR)",
+      "code": "136"
     },
     {
       "market": "PALUS",
@@ -340,6 +736,14 @@
     {
       "market": "PANDHARKAWADA",
       "code": "240"
+    },
+    {
+      "market": "PANDHARPUR",
+      "code": "029"
+    },
+    {
+      "market": "PANVEL",
+      "code": "043"
     },
     {
       "market": "PARANDA",
@@ -362,6 +766,30 @@
       "code": "152"
     },
     {
+      "market": "PARSHIWANI",
+      "code": "268"
+    },
+    {
+      "market": "PARTUR",
+      "code": "112"
+    },
+    {
+      "market": "PATAN",
+      "code": "055"
+    },
+    {
+      "market": "PATHARDI",
+      "code": "143"
+    },
+    {
+      "market": "PATHARI",
+      "code": "214"
+    },
+    {
+      "market": "PATUR",
+      "code": "221"
+    },
+    {
       "market": "PEN",
       "code": "132"
     },
@@ -370,20 +798,72 @@
       "code": "106"
     },
     {
+      "market": "PIMPALGAON (B)-AURANGPUR BHENDALI",
+      "code": "09604"
+    },
+    {
       "market": "PIMPALGAON (B)-PALKHED",
       "code": "09602"
+    },
+    {
+      "market": "PIMPALGAON (B)-SAYKHEDA",
+      "code": "09601"
+    },
+    {
+      "market": "PIMPALGAON BASAWANT",
+      "code": "096"
+    },
+    {
+      "market": "PULGAON",
+      "code": "270"
+    },
+    {
+      "market": "PUNE",
+      "code": "022"
     },
     {
       "market": "PUNE-KHADKI",
       "code": "02201"
     },
     {
+      "market": "PUNE-MANJRI",
+      "code": "02204"
+    },
+    {
+      "market": "PUNE-MOSHI",
+      "code": "02205"
+    },
+    {
+      "market": "PUNE-PIMPRI",
+      "code": "02202"
+    },
+    {
       "market": "PURNA",
       "code": "212"
     },
     {
+      "market": "RAHATA",
+      "code": "290"
+    },
+    {
+      "market": "RAHURI",
+      "code": "042"
+    },
+    {
+      "market": "RAHURI-VAMBORI",
+      "code": "04201"
+    },
+    {
       "market": "RAJURA",
       "code": "255"
+    },
+    {
+      "market": "RALEGAON",
+      "code": "241"
+    },
+    {
+      "market": "RAMTEK",
+      "code": "267"
     },
     {
       "market": "RATANAGARI",
@@ -394,6 +874,10 @@
       "code": "104"
     },
     {
+      "market": "RISOD",
+      "code": "116"
+    },
+    {
       "market": "ROHA",
       "code": "133"
     },
@@ -402,8 +886,32 @@
       "code": "115"
     },
     {
+      "market": "SAKRI",
+      "code": "145"
+    },
+    {
+      "market": "SAMUDRAPUR",
+      "code": "272"
+    },
+    {
+      "market": "SANGALI",
+      "code": "017"
+    },
+    {
       "market": "SANGAMNER",
       "code": "060"
+    },
+    {
+      "market": "SANGLI-MIRAJ",
+      "code": "01702"
+    },
+    {
+      "market": "SANGLI-PHALE BHAJI PALA MRKT",
+      "code": "01701"
+    },
+    {
+      "market": "SANGOLA",
+      "code": "070"
     },
     {
       "market": "SATANA",
@@ -422,12 +930,32 @@
       "code": "088"
     },
     {
+      "market": "SENGAON",
+      "code": "211"
+    },
+    {
       "market": "SHAHADA",
       "code": "020"
     },
     {
       "market": "SHAHAPUR",
       "code": "137"
+    },
+    {
+      "market": "SHEGAON",
+      "code": "230"
+    },
+    {
+      "market": "SHEVGAON",
+      "code": "098"
+    },
+    {
+      "market": "SHEVGAON-BODHEGAON",
+      "code": "09801"
+    },
+    {
+      "market": "SHIRPUR",
+      "code": "099"
     },
     {
       "market": "SHIRUR",
@@ -446,6 +974,10 @@
       "code": "094"
     },
     {
+      "market": "SHRIRAMPUR",
+      "code": "095"
+    },
+    {
       "market": "SHRIRAMPUR-BELAPUR",
       "code": "09501"
     },
@@ -456,6 +988,18 @@
     {
       "market": "SILLOD-BHARADI",
       "code": "07101"
+    },
+    {
+      "market": "SINDEVAHI",
+      "code": "256"
+    },
+    {
+      "market": "SINDI",
+      "code": "271"
+    },
+    {
+      "market": "SINDI (SELU)",
+      "code": "27101"
     },
     {
       "market": "SINNER",
@@ -478,12 +1022,24 @@
       "code": "04101"
     },
     {
+      "market": "SOLAPUR",
+      "code": "003"
+    },
+    {
       "market": "TALODA",
       "code": "146"
     },
     {
       "market": "TASGAON",
       "code": "164"
+    },
+    {
+      "market": "TIRODA",
+      "code": "248"
+    },
+    {
+      "market": "TULJAPUR",
+      "code": "207"
     },
     {
       "market": "TUMSAR",
@@ -494,8 +1050,20 @@
       "code": "139"
     },
     {
+      "market": "UMARED",
+      "code": "058"
+    },
+    {
       "market": "UMARGA",
       "code": "208"
+    },
+    {
+      "market": "UMARKHED",
+      "code": "242"
+    },
+    {
+      "market": "UMARKHED-DANKI",
+      "code": "24201"
     },
     {
       "market": "UMRANE",
@@ -506,6 +1074,10 @@
       "code": "097"
     },
     {
+      "market": "VADUJ",
+      "code": "169"
+    },
+    {
       "market": "VADVANI",
       "code": "292"
     },
@@ -514,24 +1086,72 @@
       "code": "170"
     },
     {
+      "market": "VAIJAPUR",
+      "code": "177"
+    },
+    {
+      "market": "VAIJAPUR- SHIUR",
+      "code": "17701"
+    },
+    {
       "market": "VANI",
       "code": "085"
+    },
+    {
+      "market": "VARORA",
+      "code": "126"
+    },
+    {
+      "market": "VARORA - KHAMBADA",
+      "code": "12603"
     },
     {
       "market": "VARORA-MADHELI",
       "code": "12601"
     },
     {
+      "market": "VARORA-SHEGAON",
+      "code": "12602"
+    },
+    {
       "market": "VARUD",
       "code": "120"
+    },
+    {
+      "market": "VARUD-RAJURA BAZAR",
+      "code": "12001"
+    },
+    {
+      "market": "VASAI",
+      "code": "138"
+    },
+    {
+      "market": "VITA",
+      "code": "165"
     },
     {
       "market": "WARDHA",
       "code": "063"
     },
     {
+      "market": "WASHIM",
+      "code": "049"
+    },
+    {
+      "market": "WASHIM-ANSING",
+      "code": "04901"
+    },
+    {
       "market": "YAWAL",
       "code": "153"
+    },
+    {
+      "market": "YEOLA",
+      "code": "008"
+    },
+    {
+      "market": "YEOLA-AANDARSUL",
+      "code": "00801"
     },
     {
       "market": "YEOTMAL",
@@ -7807,15 +8427,15 @@
     },
     {
       "date": "05/12/2026",
-      "commodity": "कांदा",
+      "commodity": "टोमॅटो",
       "market": "PIMPALGAON BASAWANT",
       "market_code": "096",
-      "variety": "उन्हाळी",
+      "variety": "---",
       "unit": "क्विंटल",
-      "arrival": "200",
-      "min_price": "1500",
-      "max_price": "3890",
-      "modal_price": "3200",
+      "arrival": "7734",
+      "min_price": "250",
+      "max_price": "1205",
+      "modal_price": "755",
       "district": "Nashik",
       "taluka": "Niphad"
     },
@@ -15168,6 +15788,62 @@
       "modal_price": "7300",
       "district": "Chandrapur",
       "taluka": "Warora"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "कापूस",
+      "market": "BHIWAPUR",
+      "market_code": "262",
+      "variety": "लांब स्टेपल",
+      "unit": "क्विंटल",
+      "arrival": "452",
+      "min_price": "8950",
+      "max_price": "9250",
+      "modal_price": "9100",
+      "district": "Nagpur",
+      "taluka": "Bhiwapur"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "PARBHANI",
+      "market_code": "021",
+      "variety": "२१८९",
+      "unit": "क्विंटल",
+      "arrival": "36",
+      "min_price": "2800",
+      "max_price": "3300",
+      "modal_price": "3000",
+      "district": "Parbhani",
+      "taluka": "Parbhani"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "टोमॅटो",
+      "market": "VADGAON PETH",
+      "market_code": "097",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "34",
+      "min_price": "1000",
+      "max_price": "4500",
+      "modal_price": "2000",
+      "district": "Pune",
+      "taluka": "Ambegaon"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "टोमॅटो",
+      "market": "VAI",
+      "market_code": "170",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "15",
+      "min_price": "800",
+      "max_price": "1400",
+      "modal_price": "1100",
+      "district": "Satara",
+      "taluka": "Wai"
     },
     {
       "date": "04/12/2026",
@@ -37274,6 +37950,20 @@
       "modal_price": "7400",
       "district": "Chandrapur",
       "taluka": "Warora"
+    },
+    {
+      "date": "04/12/2026",
+      "commodity": "मका",
+      "market": "KURDWADI",
+      "market_code": "171",
+      "variety": "हायब्रीड",
+      "unit": "क्विंटल",
+      "arrival": "45",
+      "min_price": "2450",
+      "max_price": "3150",
+      "modal_price": "2850",
+      "district": "Solapur",
+      "taluka": "Madha"
     },
     {
       "date": "03/12/2026",
