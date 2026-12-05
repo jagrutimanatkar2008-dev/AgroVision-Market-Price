@@ -97,12 +97,9 @@ MARKET_CODE_MAP = {
     "21901": ("Washim", "Mangrulpir"),
     "066": ("Nashik", "Nandgaon"),
     "114": ("Parbhani", "Manwath"),
-
-    # Mumbai markets: district is mapped, taluka is blank
     "050": ("Mumbai", ""),
     "05002": ("Mumbai", ""),
     "05003": ("Mumbai", ""),
-
     "078": ("Akola", "Murtijapur"),
     "205": ("Dharashiv", "Omerga"),
     "034": ("Nagpur", "Nagpur"),
@@ -178,6 +175,9 @@ MARKET_CODE_MAP = {
     "17701": ("Chhatrapati Sambhajinagar", "Vaijapur"),
     "04901": ("Washim", "Washim"),
     "00501": ("Latur", "Latur"),
+
+    # Hingoli market
+    "07501": ("Hingoli", ""),
 }
 
 
