@@ -1,20 +1,16 @@
 {
   "source": "MSAMB",
   "source_url": "https://www.msamb.com/ApmcDetail/APMCPriceInformation",
-  "updated_at": "2026-12-05T08:44:14.573044+00:00",
-  "total_records": 1409,
-  "new_records": 11528,
-  "previous_records": 10800,
+  "updated_at": "2026-12-05T08:58:18.184255+00:00",
+  "total_records": 1415,
+  "new_records": 11616,
+  "previous_records": 1409,
   "total_markets": 283,
   "successful_markets": 283,
   "failed_markets_count": 0,
-  "unmapped_markets_count": 119,
+  "unmapped_markets_count": 118,
   "failed_markets": [],
   "unmapped_markets": [
-    {
-      "market": "AAMGAON",
-      "code": "086"
-    },
     {
       "market": "AHILYANAGAR",
       "code": "007"
@@ -66,10 +62,6 @@
     {
       "market": "CHANDUR BAJAR",
       "code": "118"
-    },
-    {
-      "market": "CHANDUR RLY.",
-      "code": "222"
     },
     {
       "market": "CHIKHALI",
@@ -486,6 +478,10 @@
     {
       "market": "YEOLA-AANDARSUL",
       "code": "00801"
+    },
+    {
+      "market": "HADGAON-TAMSA",
+      "code": "19001"
     }
   ],
   "records": [
@@ -500,8 +496,8 @@
       "min_price": "2451",
       "max_price": "2525",
       "modal_price": "2488",
-      "district": "",
-      "taluka": ""
+      "district": "Gondia",
+      "taluka": "Amgaon"
     },
     {
       "date": "02/12/2026",
@@ -514,8 +510,8 @@
       "min_price": "2500",
       "max_price": "3618",
       "modal_price": "3059",
-      "district": "",
-      "taluka": ""
+      "district": "Gondia",
+      "taluka": "Amgaon"
     },
     {
       "date": "01/12/2026",
@@ -528,8 +524,8 @@
       "min_price": "2417",
       "max_price": "2431",
       "modal_price": "2424",
-      "district": "",
-      "taluka": ""
+      "district": "Gondia",
+      "taluka": "Amgaon"
     },
     {
       "date": "28/11/2026",
@@ -542,8 +538,8 @@
       "min_price": "2391",
       "max_price": "2401",
       "modal_price": "2396",
-      "district": "",
-      "taluka": ""
+      "district": "Gondia",
+      "taluka": "Amgaon"
     },
     {
       "date": "04/12/2026",
@@ -3510,8 +3506,8 @@
       "min_price": "7150",
       "max_price": "7450",
       "modal_price": "7300",
-      "district": "",
-      "taluka": ""
+      "district": "Amravati",
+      "taluka": "Chandur Railway"
     },
     {
       "date": "03/12/2026",
@@ -3524,8 +3520,8 @@
       "min_price": "7325",
       "max_price": "7685",
       "modal_price": "7450",
-      "district": "",
-      "taluka": ""
+      "district": "Amravati",
+      "taluka": "Chandur Railway"
     },
     {
       "date": "02/12/2026",
@@ -3538,8 +3534,8 @@
       "min_price": "7200",
       "max_price": "7565",
       "modal_price": "7450",
-      "district": "",
-      "taluka": ""
+      "district": "Amravati",
+      "taluka": "Chandur Railway"
     },
     {
       "date": "01/12/2026",
@@ -3552,8 +3548,8 @@
       "min_price": "7200",
       "max_price": "7615",
       "modal_price": "7450",
-      "district": "",
-      "taluka": ""
+      "district": "Amravati",
+      "taluka": "Chandur Railway"
     },
     {
       "date": "30/11/2026",
@@ -3566,8 +3562,8 @@
       "min_price": "7200",
       "max_price": "7650",
       "modal_price": "7500",
-      "district": "",
-      "taluka": ""
+      "district": "Amravati",
+      "taluka": "Chandur Railway"
     },
     {
       "date": "28/11/2026",
@@ -3580,8 +3576,8 @@
       "min_price": "7360",
       "max_price": "7655",
       "modal_price": "7500",
-      "district": "",
-      "taluka": ""
+      "district": "Amravati",
+      "taluka": "Chandur Railway"
     },
     {
       "date": "04/12/2026",
@@ -18924,8 +18920,8 @@
       "min_price": "2500",
       "max_price": "2560",
       "modal_price": "2530",
-      "district": "",
-      "taluka": ""
+      "district": "Gondia",
+      "taluka": "Amgaon"
     },
     {
       "date": "04/12/2026",
@@ -18938,8 +18934,8 @@
       "min_price": "2441",
       "max_price": "2554",
       "modal_price": "2497",
-      "district": "",
-      "taluka": ""
+      "district": "Gondia",
+      "taluka": "Amgaon"
     },
     {
       "date": "05/12/2026",
@@ -19041,15 +19037,15 @@
     },
     {
       "date": "05/12/2026",
-      "commodity": "बटाटा",
+      "commodity": "टोमॅटो",
       "market": "AMRAVATI-FRUIT AND VEGETABLES",
       "market_code": "01201",
       "variety": "लोकल",
       "unit": "क्विंटल",
-      "arrival": "554",
-      "min_price": "700",
-      "max_price": "1200",
-      "modal_price": "950",
+      "arrival": "136",
+      "min_price": "1000",
+      "max_price": "1600",
+      "modal_price": "1300",
       "district": "Amravati",
       "taluka": "Amravati"
     },
@@ -19587,15 +19583,15 @@
     },
     {
       "date": "05/12/2026",
-      "commodity": "लिंबू",
+      "commodity": "भोपळा",
       "market": "MUMBAI",
       "market_code": "050",
       "variety": "लोकल",
       "unit": "क्विंटल",
-      "arrival": "144",
-      "min_price": "2000",
-      "max_price": "4000",
-      "modal_price": "3000",
+      "arrival": "170",
+      "min_price": "600",
+      "max_price": "1200",
+      "modal_price": "900",
       "district": "",
       "taluka": ""
     },
@@ -20212,6 +20208,90 @@
       "min_price": "1050",
       "max_price": "3180",
       "modal_price": "2950",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "DEULGAON RAJA",
+      "market_code": "121",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "17",
+      "min_price": "2401",
+      "max_price": "2825",
+      "modal_price": "2800",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "04/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "DEULGAON RAJA",
+      "market_code": "121",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "42",
+      "min_price": "7381",
+      "max_price": "7500",
+      "modal_price": "7451",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "खपली",
+      "market": "DUDHANI",
+      "market_code": "293",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "4",
+      "min_price": "5600",
+      "max_price": "5600",
+      "modal_price": "5600",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "GEVRAI",
+      "market_code": "109",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "49",
+      "min_price": "2725",
+      "max_price": "3445",
+      "modal_price": "3085",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "कापूस",
+      "market": "HADGAON-TAMSA",
+      "market_code": "19001",
+      "variety": "हायब्रीड",
+      "unit": "क्विंटल",
+      "arrival": "200",
+      "min_price": "8800",
+      "max_price": "9300",
+      "modal_price": "9200",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "UMARED",
+      "market_code": "058",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "59",
+      "min_price": "2700",
+      "max_price": "2750",
+      "modal_price": "2725",
       "district": "",
       "taluka": ""
     }
