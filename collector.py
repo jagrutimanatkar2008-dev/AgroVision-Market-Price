@@ -1,3 +1,4 @@
+
 import ast
 import json
 import re
@@ -7,7 +8,6 @@ from datetime import datetime, timezone
 
 import requests
 from bs4 import BeautifulSoup
-
 
 # =========================================================
 # CONFIGURATION
@@ -39,34 +39,16 @@ HEADERS = {
     "Referer": PAGE_URL
 }
 
-
 # =========================================================
 # VERIFIED MARKET CODE MAPPING
 # =========================================================
-# फक्त खात्री असलेले mapping.
-# उरलेले बाजार location JSON मधून unique exact match होतील.
-# चुकीचा तालुका दाखवण्यापेक्षा unmapped ठेवला जाईल.
-# =========================================================
 
 MARKET_CODE_MAP = {
-    "077": {
-        "district": "Washim",
-        "taluka": "Karanja"
-    },
-    "007": {
-        "district": "Ahilyanagar",
-        "taluka": "Nagar"
-    },
-    "184": {
-        "district": "Latur",
-        "taluka": "Ahmedpur"
-    },
-    "001": {
-        "district": "Solapur",
-        "taluka": "Malshiras"
-    }
+    "077": {"district": "Washim", "taluka": "Karanja"},
+    "007": {"district": "Ahilyanagar", "taluka": "Nagar"},
+    "184": {"district": "Latur", "taluka": "Ahmedpur"},
+    "001": {"district": "Solapur", "taluka": "Malshiras"}
 }
-
 
 # =========================================================
 # NAME ALIASES
@@ -146,18 +128,10 @@ def load_location_map():
             }
 
             key = normalize(taluka_name)
-
             mapping.setdefault(key, []).append(entry)
 
-    print(
-        "Districts loaded:",
-        len(districts)
-    )
-
-    print(
-        "Unique taluka-name keys:",
-        len(mapping)
-    )
+    print("Districts loaded:", len(districts))
+    print("Unique taluka-name keys:", len(mapping))
 
     return mapping
 
@@ -174,19 +148,14 @@ def map_market_location(
 
     code = str(market_code or "").strip()
 
-    # 1. Explicit market-code mapping
     if code in MARKET_CODE_MAP:
         return MARKET_CODE_MAP[code].copy()
 
     original = str(market_name or "").strip()
 
     if not original:
-        return {
-            "district": "",
-            "taluka": ""
-        }
+        return {"district": "", "taluka": ""}
 
-    # 2. Exact normalized market name
     candidates = location_map.get(
         normalize(original), []
     )
@@ -194,11 +163,7 @@ def map_market_location(
     if len(candidates) == 1:
         return candidates[0].copy()
 
-    # 3. Try only safe, known spelling aliases
-    alias_name = ALIASES.get(
-        original.lower(),
-        ""
-    )
+    alias_name = ALIASES.get(original.lower())
 
     if alias_name:
         candidates = location_map.get(
@@ -208,11 +173,7 @@ def map_market_location(
         if len(candidates) == 1:
             return candidates[0].copy()
 
-    # Do not guess compound/submarket locations.
-    return {
-        "district": "",
-        "taluka": ""
-    }
+    return {"district": "", "taluka": ""}
 
 
 # =========================================================
@@ -227,7 +188,6 @@ def load_market_codes(session):
         MARKET_LIST_URL,
         timeout=REQUEST_TIMEOUT
     )
-
     response.raise_for_status()
 
     match = re.search(
@@ -247,7 +207,6 @@ def load_market_codes(session):
         raise RuntimeError("APMC market list is empty.")
 
     valid_markets = []
-
     seen_codes = set()
 
     for market in markets:
@@ -258,10 +217,7 @@ def load_market_codes(session):
         name = str(market.get("text", "")).strip()
         code = str(market.get("value", "")).strip()
 
-        if not name or not code:
-            continue
-
-        if code in seen_codes:
+        if not name or not code or code in seen_codes:
             continue
 
         seen_codes.add(code)
@@ -280,7 +236,7 @@ def load_market_codes(session):
 
 
 # =========================================================
-# EXTRACT HTML FROM RESPONSE
+# EXTRACT HTML
 # =========================================================
 
 def extract_html(response):
@@ -354,10 +310,7 @@ def fetch_market(session, market, location_map):
 
     html = extract_html(response)
 
-    soup = BeautifulSoup(
-        html,
-        "html.parser"
-    )
+    soup = BeautifulSoup(html, "html.parser")
 
     location = map_market_location(
         market_name,
@@ -380,16 +333,11 @@ def fetch_market(session, market, location_map):
             for cell in cells
         ]
 
-        # Date heading row
         if len(values) == 1 and is_date_heading(values[0]):
             current_date = values[0]
             continue
 
-        # Expected price row: 7 columns
-        if len(values) != 7:
-            continue
-
-        if not current_date:
+        if len(values) != 7 or not current_date:
             continue
 
         if not values[0].strip():
@@ -404,7 +352,6 @@ def fetch_market(session, market, location_map):
         }:
             continue
 
-        # Price should be present
         if not values[6].strip():
             continue
 
@@ -429,11 +376,7 @@ def fetch_market(session, market, location_map):
 
 
 # =========================================================
-# LOSSLESS RECORD FINGERPRINT
-# =========================================================
-# वेगळी आवक किंवा वेगळे भाव असतील तर ती वेगळी नोंद राहील.
-# District/taluka key मध्ये नाहीत, कारण mapping सुधारल्यास
-# त्याच भावाच्या नोंदीला नवीन duplicate बनवायचे नाही.
+# RECORD FINGERPRINT
 # =========================================================
 
 def record_key(record):
@@ -487,10 +430,7 @@ def load_old_records():
             if isinstance(record, dict)
         ]
 
-        print(
-            "Previous records loaded:",
-            len(valid_records)
-        )
+        print("Previous records loaded:", len(valid_records))
 
         return valid_records
 
@@ -498,23 +438,17 @@ def load_old_records():
 
         raise RuntimeError(
             "Previous market_prices.json could not be read. "
-            "Existing file was not changed. "
-            + str(error)
+            "Existing file was not changed. " + str(error)
         )
 
 
 # =========================================================
-# MERGE WITHOUT LOSING DISTINCT PRICE ROWS
+# MERGE RECORDS WITHOUT LOSING OLD DATA
 # =========================================================
 
 def merge_records(old_records, new_records):
 
-    # Keep every old row. Do not convert old rows into a
-    # dictionary because that can silently discard records.
-    merged = [
-        record.copy()
-        for record in old_records
-    ]
+    merged = [record.copy() for record in old_records]
 
     seen = set()
 
@@ -531,10 +465,7 @@ def merge_records(old_records, new_records):
 
         key = record_key(record)
 
-        if not key.strip("|"):
-            continue
-
-        if key in seen:
+        if not key.strip("|") or key in seen:
             continue
 
         merged.append(record.copy())
@@ -547,7 +478,7 @@ def merge_records(old_records, new_records):
 
 
 # =========================================================
-# UPDATE LOCATIONS FOR ALL RECORDS
+# UPDATE LOCATIONS FOR ALL OLD AND NEW RECORDS
 # =========================================================
 
 def update_record_locations(records, location_map):
@@ -607,16 +538,13 @@ def save_json_safely(output):
         indent=2
     )
 
-    temp_file = Path(
-        str(OUTPUT_FILE) + ".tmp"
-    )
+    temp_file = Path(str(OUTPUT_FILE) + ".tmp")
 
     temp_file.write_text(
         json_text,
         encoding="utf-8"
     )
 
-    # Verify temporary JSON
     check_data = json.loads(
         temp_file.read_text(encoding="utf-8")
     )
@@ -627,7 +555,6 @@ def save_json_safely(output):
     if len(check_data["records"]) != output["total_records"]:
         raise RuntimeError("Record count verification failed.")
 
-    # Backup current file before replacing
     if OUTPUT_FILE.exists():
 
         BACKUP_FILE.write_text(
@@ -658,7 +585,6 @@ def main():
             PAGE_URL,
             timeout=REQUEST_TIMEOUT
         )
-
         page.raise_for_status()
 
         markets = load_market_codes(session)
@@ -702,7 +628,6 @@ def main():
             "Previous JSON was not changed."
         )
 
-    # Do not publish a severely incomplete collection
     if successful_markets < int(len(markets) * 0.90):
         raise RuntimeError(
             "More than 10% of markets failed. "
@@ -721,7 +646,6 @@ def main():
         location_map
     )
 
-    # Safety: old rows must never disappear
     if len(all_records) < len(old_records):
         raise RuntimeError(
             "Safety check failed. Previous JSON was not changed."
