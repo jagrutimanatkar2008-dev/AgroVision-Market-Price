@@ -1,4 +1,3 @@
-
 import ast
 import json
 import re
@@ -98,9 +97,12 @@ MARKET_CODE_MAP = {
     "21901": ("Washim", "Mangrulpir"),
     "066": ("Nashik", "Nandgaon"),
     "114": ("Parbhani", "Manwath"),
+
+    # Mumbai markets: district is mapped, taluka is blank
     "050": ("Mumbai", ""),
     "05002": ("Mumbai", ""),
     "05003": ("Mumbai", ""),
+
     "078": ("Akola", "Murtijapur"),
     "205": ("Dharashiv", "Omerga"),
     "034": ("Nagpur", "Nagpur"),
@@ -659,10 +661,10 @@ def get_unmapped_markets(records):
 
     for record in records:
 
-        if (
-            not record.get("district")
-            or not record.get("taluka")
-        ):
+        # District is the required mapping.
+        # Some markets, such as Mumbai, do not have
+        # a taluka value in the location master.
+        if not record.get("district"):
 
             key = (
                 record.get("market", ""),
