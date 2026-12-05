@@ -1,11 +1,11 @@
 {
   "source": "MSAMB",
   "source_url": "https://www.msamb.com/ApmcDetail/APMCPriceInformation",
-  "updated_at": "2026-12-05T10:31:21.953953+00:00",
-  "total_records": 11761,
-  "new_records": 11905,
+  "updated_at": "2026-12-05T10:44:11.230879+00:00",
+  "total_records": 11779,
+  "new_records": 11923,
   "new_distinct_records_added": 18,
-  "previous_records": 11743,
+  "previous_records": 11761,
   "total_markets": 283,
   "successful_markets": 283,
   "failed_markets_count": 0,
@@ -13,8 +13,8 @@
   "failed_markets": [],
   "unmapped_markets": [
     {
-      "market": "HINGOLI-KANEGAON NAKA",
-      "code": "07501"
+      "market": "UMARKHED-DANKI",
+      "code": "24201"
     }
   ],
   "records": [
@@ -5182,7 +5182,7 @@
       "max_price": "7500",
       "modal_price": "7400",
       "district": "Hingoli",
-      "taluka": "Hingoli"
+      "taluka": ""
     },
     {
       "date": "03/12/2026",
@@ -5196,7 +5196,7 @@
       "max_price": "7500",
       "modal_price": "7400",
       "district": "Hingoli",
-      "taluka": "Hingoli"
+      "taluka": ""
     },
     {
       "date": "02/12/2026",
@@ -5210,7 +5210,7 @@
       "max_price": "7500",
       "modal_price": "7400",
       "district": "Hingoli",
-      "taluka": "Hingoli"
+      "taluka": ""
     },
     {
       "date": "01/12/2026",
@@ -5224,7 +5224,7 @@
       "max_price": "7500",
       "modal_price": "7400",
       "district": "Hingoli",
-      "taluka": "Hingoli"
+      "taluka": ""
     },
     {
       "date": "30/11/2026",
@@ -5238,7 +5238,7 @@
       "max_price": "7700",
       "modal_price": "7600",
       "district": "Hingoli",
-      "taluka": "Hingoli"
+      "taluka": ""
     },
     {
       "date": "28/11/2026",
@@ -5252,7 +5252,7 @@
       "max_price": "7800",
       "modal_price": "7650",
       "district": "Hingoli",
-      "taluka": "Hingoli"
+      "taluka": ""
     },
     {
       "date": "04/12/2026",
@@ -164571,7 +164571,7 @@
       "min_price": "7300",
       "max_price": "7500",
       "modal_price": "7400",
-      "district": "",
+      "district": "Hingoli",
       "taluka": ""
     },
     {
@@ -164671,6 +164671,258 @@
       "modal_price": "7400",
       "district": "Hingoli",
       "taluka": "Sengaon"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "BABHULGAON",
+      "market_code": "243",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "500",
+      "min_price": "7001",
+      "max_price": "7520",
+      "modal_price": "7310",
+      "district": "Yavatmal",
+      "taluka": "Babhulgaon"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "उडीद",
+      "market": "BARSHI",
+      "market_code": "031",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "12",
+      "min_price": "9100",
+      "max_price": "9100",
+      "modal_price": "9100",
+      "district": "Solapur",
+      "taluka": "Barshi"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "हरभरा",
+      "market": "BARSHI",
+      "market_code": "031",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "41",
+      "min_price": "7100",
+      "max_price": "7200",
+      "modal_price": "7100",
+      "district": "Solapur",
+      "taluka": "Barshi"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "मूग",
+      "market": "BARSHI",
+      "market_code": "031",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "2",
+      "min_price": "7500",
+      "max_price": "8500",
+      "modal_price": "7500",
+      "district": "Solapur",
+      "taluka": "Barshi"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "कडबा",
+      "market": "BARSHI",
+      "market_code": "031",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "57",
+      "min_price": "1320",
+      "max_price": "1895",
+      "modal_price": "1501",
+      "district": "Solapur",
+      "taluka": "Barshi"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "ज्वारी",
+      "market": "BARSHI",
+      "market_code": "031",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "1007",
+      "min_price": "5200",
+      "max_price": "8500",
+      "modal_price": "7500",
+      "district": "Solapur",
+      "taluka": "Barshi"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "BARSHI",
+      "market_code": "031",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "301",
+      "min_price": "7550",
+      "max_price": "7600",
+      "modal_price": "7550",
+      "district": "Solapur",
+      "taluka": "Barshi"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "मका",
+      "market": "CHANDVAD",
+      "market_code": "065",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "720",
+      "min_price": "2855",
+      "max_price": "3105",
+      "modal_price": "3000",
+      "district": "Nashik",
+      "taluka": "Chandvad"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "कांदा",
+      "market": "CHANDVAD",
+      "market_code": "065",
+      "variety": "लाल",
+      "unit": "क्विंटल",
+      "arrival": "11000",
+      "min_price": "1605",
+      "max_price": "3375",
+      "modal_price": "2850",
+      "district": "Nashik",
+      "taluka": "Chandvad"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "हरभरा",
+      "market": "MEHKAR",
+      "market_code": "123",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "100",
+      "min_price": "6500",
+      "max_price": "7200",
+      "modal_price": "7000",
+      "district": "Buldhana",
+      "taluka": "Mehkar"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "तूर",
+      "market": "MEHKAR",
+      "market_code": "123",
+      "variety": "लाल",
+      "unit": "क्विंटल",
+      "arrival": "30",
+      "min_price": "9000",
+      "max_price": "9600",
+      "modal_price": "9400",
+      "district": "Buldhana",
+      "taluka": "Mehkar"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "MEHKAR",
+      "market_code": "123",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "1580",
+      "min_price": "7000",
+      "max_price": "7550",
+      "modal_price": "7450",
+      "district": "Buldhana",
+      "taluka": "Mehkar"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "हळद/ हळकुंड",
+      "market": "MEHKAR",
+      "market_code": "123",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "80",
+      "min_price": "18000",
+      "max_price": "20100",
+      "modal_price": "19500",
+      "district": "Buldhana",
+      "taluka": "Mehkar"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "MEHKAR",
+      "market_code": "123",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "90",
+      "min_price": "3000",
+      "max_price": "3500",
+      "modal_price": "3300",
+      "district": "Buldhana",
+      "taluka": "Mehkar"
+    },
+    {
+      "date": "04/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "SHRIRAMPUR",
+      "market_code": "095",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "7",
+      "min_price": "7300",
+      "max_price": "7450",
+      "modal_price": "7400",
+      "district": "Ahilyanagar",
+      "taluka": "Shrirampur"
+    },
+    {
+      "date": "04/12/2026",
+      "commodity": "गहू",
+      "market": "SHRIRAMPUR",
+      "market_code": "095",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "4",
+      "min_price": "2610",
+      "max_price": "2800",
+      "modal_price": "2700",
+      "district": "Ahilyanagar",
+      "taluka": "Shrirampur"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "UMARKHED",
+      "market_code": "242",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "210",
+      "min_price": "7100",
+      "max_price": "7300",
+      "modal_price": "7200",
+      "district": "Yavatmal",
+      "taluka": "Umarkhed"
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "सोयाबिन",
+      "market": "UMARKHED-DANKI",
+      "market_code": "24201",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "400",
+      "min_price": "7100",
+      "max_price": "7300",
+      "modal_price": "7200",
+      "district": "",
+      "taluka": ""
     }
   ]
 }
