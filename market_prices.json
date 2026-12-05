@@ -1,10 +1,10 @@
 {
   "source": "MSAMB",
   "source_url": "https://www.msamb.com/ApmcDetail/APMCPriceInformation",
-  "updated_at": "2026-12-05T08:58:18.184255+00:00",
-  "total_records": 1415,
-  "new_records": 11616,
-  "previous_records": 1409,
+  "updated_at": "2026-12-05T09:05:26.282557+00:00",
+  "total_records": 1416,
+  "new_records": 11654,
+  "previous_records": 1415,
   "total_markets": 283,
   "successful_markets": 283,
   "failed_markets_count": 0,
@@ -19583,15 +19583,15 @@
     },
     {
       "date": "05/12/2026",
-      "commodity": "भोपळा",
+      "commodity": "वालवड",
       "market": "MUMBAI",
       "market_code": "050",
       "variety": "लोकल",
       "unit": "क्विंटल",
-      "arrival": "170",
-      "min_price": "600",
-      "max_price": "1200",
-      "modal_price": "900",
+      "arrival": "186",
+      "min_price": "2400",
+      "max_price": "2800",
+      "modal_price": "2600",
       "district": "",
       "taluka": ""
     },
@@ -20073,15 +20073,15 @@
     },
     {
       "date": "05/12/2026",
-      "commodity": "बटाटा",
+      "commodity": "सोयाबिन",
       "market": "SOLAPUR",
       "market_code": "003",
       "variety": "लोकल",
       "unit": "क्विंटल",
-      "arrival": "368",
-      "min_price": "900",
-      "max_price": "1200",
-      "modal_price": "1000",
+      "arrival": "8",
+      "min_price": "7500",
+      "max_price": "7500",
+      "modal_price": "7500",
       "district": "",
       "taluka": ""
     },
@@ -20294,6 +20294,20 @@
       "modal_price": "2725",
       "district": "",
       "taluka": ""
+    },
+    {
+      "date": "05/12/2026",
+      "commodity": "गहू",
+      "market": "MALKAPUR",
+      "market_code": "083",
+      "variety": "लोकल",
+      "unit": "क्विंटल",
+      "arrival": "100",
+      "min_price": "2550",
+      "max_price": "3250",
+      "modal_price": "3000",
+      "district": "Buldhana",
+      "taluka": "Malkapur"
     }
   ]
 }
