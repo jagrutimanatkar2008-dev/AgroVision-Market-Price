@@ -1,9 +1,11 @@
+
 import ast
 import json
 import re
 import time
 from pathlib import Path
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -285,8 +287,6 @@ def map_market_location(
 
     if mapped:
 
-        # Mapping values are tuples:
-        # ("District", "Taluka")
         district, taluka = mapped
 
         return {
@@ -720,6 +720,67 @@ def save_json_safely(output):
 
 
 # =========================================================
+# MARKET DATE HELPERS (INDIA)
+# =========================================================
+
+def parse_market_date(value):
+
+    value = str(value or "").strip()
+
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y"):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            pass
+
+    return None
+
+
+def get_price_date_summary(records):
+
+    india_today = datetime.now(
+        ZoneInfo("Asia/Kolkata")
+    ).date()
+
+    dated_records = []
+
+    for record in records:
+        parsed = parse_market_date(
+            record.get("date", "")
+        )
+
+        if parsed:
+            dated_records.append((parsed, record))
+
+    latest_date = max(
+        (item[0] for item in dated_records),
+        default=None
+    )
+
+    today_records = [
+        record
+        for parsed, record in dated_records
+        if parsed == india_today
+    ]
+
+    today_markets = {
+        str(record.get("market_code", "")).strip()
+        for record in today_records
+        if record.get("market_code")
+    }
+
+    return {
+        "india_date": india_today.strftime("%d/%m/%Y"),
+        "latest_price_date": (
+            latest_date.strftime("%d/%m/%Y")
+            if latest_date else ""
+        ),
+        "today_records_count": len(today_records),
+        "today_markets_count": len(today_markets)
+    }
+
+
+# =========================================================
 # MAIN
 # =========================================================
 
@@ -806,6 +867,20 @@ def main():
             "Safety check failed. Previous JSON was not changed."
         )
 
+    # Show newest market dates first; retain all historical records.
+    all_records.sort(
+        key=lambda record: (
+            parse_market_date(
+                record.get("date", "")
+            ) or datetime.min.date()
+        ),
+        reverse=True
+    )
+
+    price_date_summary = get_price_date_summary(
+        new_records
+    )
+
     unmapped = get_unmapped_markets(all_records)
 
     output = {
@@ -817,6 +892,12 @@ def main():
         "updated_at": datetime.now(
             timezone.utc
         ).isoformat(),
+
+        "india_date": price_date_summary["india_date"],
+        "latest_price_date": price_date_summary["latest_price_date"],
+        "today_records_count": price_date_summary["today_records_count"],
+        "today_markets_count": price_date_summary["today_markets_count"],
+
         "total_records": len(all_records),
         "new_records": len(new_records),
         "new_distinct_records_added": added_count,
@@ -842,6 +923,19 @@ def main():
     print("Raw fetched rows:", len(new_records))
     print("Previous records:", len(old_records))
     print("Distinct new rows added:", added_count)
+    print("India date:", price_date_summary["india_date"])
+    print(
+        "Latest price date received:",
+        price_date_summary["latest_price_date"]
+    )
+    print(
+        "Today's price records:",
+        price_date_summary["today_records_count"]
+    )
+    print(
+        "Markets with today's prices:",
+        price_date_summary["today_markets_count"]
+    )
     print("Total saved records:", len(all_records))
     print("Unmapped markets:", len(unmapped))
     print("Backup:", BACKUP_FILE)
