@@ -49,7 +49,7 @@ jobs:
           for attempt in 1 2 3; do
             echo "Push attempt: $attempt"
 
-            git add market_prices.json
+            git add market_prices.json market_prices_backup.json
 
             if git diff --cached --quiet; then
               echo "No market price changes."
@@ -71,16 +71,18 @@ jobs:
               echo "Rebase successful."
             else
               echo "Conflict detected. Keeping latest remote JSON."
-
               git rebase --abort
-
               git reset --hard "origin/${BRANCH}"
 
-              echo "Running collector again with latest market history."
-
+              echo "Running collector again."
               python collector.py
 
-              git add market_prices.json
+              git add market_prices.json market_prices_backup.json
+
+              git diff --cached --quiet || git commit -m "Retry market price update"
+
+              git push origin "HEAD:${BRANCH}"
+              exit 0
             fi
           done
 
