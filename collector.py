@@ -1,3 +1,4 @@
+
 import ast
 import json
 import re
@@ -26,9 +27,16 @@ MARKET_LIST_URL = (
 OUTPUT_FILE = Path("market_prices.json")
 LOCATION_FILE = Path("maharashtra_locations.json")
 BACKUP_FILE = Path("market_prices_backup.json")
+COORDINATE_CACHE_FILE = Path("market_coordinates.json")
+
+NOMINATIM_URL = "https://nominatim.openstreetmap.org/search"
 
 REQUEST_TIMEOUT = 45
 REQUEST_DELAY = 0.3
+GEOCODING_DELAY = 1.1
+GEOCODING_CACHE_DAYS = 30
+
+INDIA_TZ = ZoneInfo("Asia/Kolkata")
 
 HEADERS = {
     "User-Agent": (
@@ -38,6 +46,14 @@ HEADERS = {
     "Accept": "text/html, */*",
     "X-Requested-With": "XMLHttpRequest",
     "Referer": PAGE_URL
+}
+
+GEOCODING_HEADERS = {
+    "User-Agent": (
+        "AgroVisionMarketPrice/1.0 "
+        "(https://github.com/jagrutimanatkar2008-dev/"
+        "AgroVision-Market-Price)"
+    )
 }
 
 
@@ -176,15 +192,13 @@ MARKET_CODE_MAP = {
     "17701": ("Chhatrapati Sambhajinagar", "Vaijapur"),
     "04901": ("Washim", "Washim"),
     "00501": ("Latur", "Latur"),
-
-    # Hingoli market
     "07501": ("Hingoli", ""),
     "24201": ("Yavatmal", "Umarkhed"),
 }
 
 
 # =========================================================
-# NAME ALIASES
+# ALIASES
 # =========================================================
 
 ALIASES = {
@@ -216,7 +230,7 @@ def normalize(value):
 
 
 # =========================================================
-# LOAD DISTRICT AND TALUKA DATA
+# LOAD LOCATION DATA
 # =========================================================
 
 def load_location_map():
@@ -229,9 +243,6 @@ def load_location_map():
     data = json.loads(
         LOCATION_FILE.read_text(encoding="utf-8")
     )
-
-    if not isinstance(data, dict):
-        raise RuntimeError("Invalid location JSON.")
 
     districts = data.get("districts", [])
 
@@ -260,17 +271,18 @@ def load_location_map():
                 "taluka": taluka_name
             }
 
-            key = normalize(taluka_name)
-            mapping.setdefault(key, []).append(entry)
+            mapping.setdefault(
+                normalize(taluka_name), []
+            ).append(entry)
 
     print("Districts loaded:", len(districts))
-    print("Unique taluka-name keys:", len(mapping))
+    print("Taluka keys loaded:", len(mapping))
 
     return mapping
 
 
 # =========================================================
-# MAP MARKET TO DISTRICT AND TALUKA
+# MAP MARKET LOCATION
 # =========================================================
 
 def map_market_location(
@@ -295,10 +307,7 @@ def map_market_location(
     original = str(market_name or "").strip()
 
     if not original:
-        return {
-            "district": "",
-            "taluka": ""
-        }
+        return {"district": "", "taluka": ""}
 
     candidates = location_map.get(
         normalize(original), []
@@ -318,14 +327,11 @@ def map_market_location(
         if len(candidates) == 1:
             return candidates[0].copy()
 
-    return {
-        "district": "",
-        "taluka": ""
-    }
+    return {"district": "", "taluka": ""}
 
 
 # =========================================================
-# LOAD APMC MARKET LIST
+# LOAD APMC LIST
 # =========================================================
 
 def load_market_codes(session):
@@ -351,9 +357,6 @@ def load_market_codes(session):
         )
 
     markets = ast.literal_eval(match.group(1))
-
-    if not isinstance(markets, list) or not markets:
-        raise RuntimeError("APMC market list is empty.")
 
     valid_markets = []
     seen_codes = set()
@@ -410,7 +413,7 @@ def extract_html(response):
         pass
 
     if not isinstance(html, str):
-        raise RuntimeError("MSAMB returned invalid HTML data.")
+        raise RuntimeError("MSAMB returned invalid HTML.")
 
     return html
 
@@ -423,15 +426,27 @@ def is_date_heading(value):
 
     value = str(value or "").strip()
 
-    patterns = [
-        r"^\d{1,2}/\d{1,2}/\d{4}$",
-        r"^\d{1,2}-\d{1,2}-\d{4}$"
-    ]
-
-    return any(
-        re.match(pattern, value)
-        for pattern in patterns
+    return bool(
+        re.match(
+            r"^\d{1,2}[/-]\d{1,2}[/-]\d{4}$",
+            value
+        )
     )
+
+
+def parse_market_date(value):
+
+    value = str(value or "").strip()
+
+    for fmt in ("%d/%m/%Y", "%d-%m-%Y"):
+
+        try:
+            return datetime.strptime(value, fmt).date()
+
+        except ValueError:
+            pass
+
+    return None
 
 
 # =========================================================
@@ -443,23 +458,22 @@ def fetch_market(session, market, location_map):
     market_name = market["text"]
     market_code = str(market["value"])
 
-    params = {
-        "commodityCode": "null",
-        "apmcCode": market_code
-    }
-
     response = session.get(
         DATA_URL,
-        params=params,
+        params={
+            "commodityCode": "null",
+            "apmcCode": market_code
+        },
         headers=HEADERS,
         timeout=REQUEST_TIMEOUT
     )
 
     response.raise_for_status()
 
-    html = extract_html(response)
-
-    soup = BeautifulSoup(html, "html.parser")
+    soup = BeautifulSoup(
+        extract_html(response),
+        "html.parser"
+    )
 
     location = map_market_location(
         market_name,
@@ -492,9 +506,7 @@ def fetch_market(session, market, location_map):
         if not values[0].strip():
             continue
 
-        header = normalize(values[0])
-
-        if header in {
+        if normalize(values[0]) in {
             "commodity",
             "crop",
             "commodityname"
@@ -504,28 +516,31 @@ def fetch_market(session, market, location_map):
         if not values[6].strip():
             continue
 
-        record = {
+        records.append({
+
             "date": current_date,
             "commodity": values[0].strip(),
             "market": market_name,
             "market_code": market_code,
+
             "variety": values[1].strip(),
             "unit": values[2].strip(),
             "arrival": values[3].strip(),
+
             "min_price": values[4].strip(),
             "max_price": values[5].strip(),
             "modal_price": values[6].strip(),
+
             "district": location["district"],
             "taluka": location["taluka"]
-        }
 
-        records.append(record)
+        })
 
     return records
 
 
 # =========================================================
-# RECORD FINGERPRINT
+# RECORD KEY
 # =========================================================
 
 def record_key(record):
@@ -550,7 +565,7 @@ def record_key(record):
 
 
 # =========================================================
-# LOAD OLD JSON
+# LOAD OLD RECORDS
 # =========================================================
 
 def load_old_records():
@@ -574,16 +589,17 @@ def load_old_records():
             raise ValueError("Records list missing.")
 
         valid_records = [
-            record.copy()
-            for record in records
-            if isinstance(record, dict)
+            item.copy()
+            for item in records
+            if isinstance(item, dict)
         ]
 
-        print("Previous records loaded:", len(valid_records))
+        print("Previous records:", len(valid_records))
 
         return valid_records
 
     except Exception as error:
+
         raise RuntimeError(
             "Previous market_prices.json could not be read. "
             "Existing file was not changed. " + str(error)
@@ -591,7 +607,7 @@ def load_old_records():
 
 
 # =========================================================
-# MERGE RECORDS WITHOUT LOSING OLD DATA
+# MERGE RECORDS
 # =========================================================
 
 def merge_records(old_records, new_records):
@@ -599,7 +615,8 @@ def merge_records(old_records, new_records):
     merged = []
     seen = set()
 
-    for record in old_records:
+    for record in old_records + new_records:
+
         if not isinstance(record, dict):
             continue
 
@@ -611,32 +628,26 @@ def merge_records(old_records, new_records):
         merged.append(record.copy())
         seen.add(key)
 
-    previous_unique_count = len(merged)
-    added = 0
+    added = sum(
+        1 for record in new_records
+        if record_key(record) in seen
+    )
 
-    for record in new_records:
-        if not isinstance(record, dict):
-            continue
+    old_keys = {
+        record_key(record)
+        for record in old_records
+        if isinstance(record, dict)
+    }
 
-        key = record_key(record)
+    added = len(seen - old_keys)
 
-        if not key.strip("|") or key in seen:
-            continue
-
-        merged.append(record.copy())
-        seen.add(key)
-        added += 1
-
-    removed_old_duplicates = len(old_records) - previous_unique_count
-
-    print("Duplicate old rows removed:", removed_old_duplicates)
     print("Distinct new rows added:", added)
 
     return merged, added
 
 
 # =========================================================
-# UPDATE LOCATIONS FOR ALL OLD AND NEW RECORDS
+# UPDATE RECORD LOCATIONS
 # =========================================================
 
 def update_record_locations(records, location_map):
@@ -657,28 +668,438 @@ def update_record_locations(records, location_map):
 
 
 # =========================================================
-# GET UNMAPPED MARKETS
+# PRICE DATE SUMMARY
 # =========================================================
 
-def get_unmapped_markets(records):
+def get_price_date_summary(records):
 
-    unmapped = {}
+    india_today = datetime.now(INDIA_TZ).date()
+
+    dated_records = []
 
     for record in records:
 
-        if not record.get("district"):
+        parsed = parse_market_date(
+            record.get("date", "")
+        )
 
-            key = (
-                record.get("market", ""),
-                str(record.get("market_code", ""))
+        if parsed:
+            dated_records.append(parsed)
+
+    latest_date = max(dated_records, default=None)
+
+    today_records = [
+        record
+        for record in records
+        if parse_market_date(
+            record.get("date", "")
+        ) == india_today
+    ]
+
+    today_markets = {
+        str(record.get("market_code", "")).strip()
+        for record in today_records
+        if record.get("market_code")
+    }
+
+    return {
+
+        "india_date": india_today.strftime("%d/%m/%Y"),
+
+        "latest_price_date": (
+            latest_date.strftime("%d/%m/%Y")
+            if latest_date else ""
+        ),
+
+        "today_records_count": len(today_records),
+
+        "today_markets_count": len(today_markets)
+
+    }
+
+
+# =========================================================
+# LOAD COORDINATE CACHE
+# =========================================================
+
+def load_coordinate_cache():
+
+    if not COORDINATE_CACHE_FILE.exists():
+
+        print("Creating market_coordinates.json")
+
+        save_coordinate_cache({})
+
+        return {}
+
+    try:
+
+        data = json.loads(
+            COORDINATE_CACHE_FILE.read_text(
+                encoding="utf-8"
+            )
+        )
+
+        if isinstance(data, dict):
+            return data
+
+        return {}
+
+    except Exception as error:
+
+        print("Coordinate cache read error:", error)
+
+        return {}
+
+
+# =========================================================
+# SAVE COORDINATE CACHE
+# =========================================================
+
+def save_coordinate_cache(cache):
+
+    temp_file = Path(
+        str(COORDINATE_CACHE_FILE) + ".tmp"
+    )
+
+    temp_file.write_text(
+        json.dumps(
+            cache,
+            ensure_ascii=False,
+            indent=2
+        ),
+        encoding="utf-8"
+    )
+
+    json.loads(
+        temp_file.read_text(encoding="utf-8")
+    )
+
+    temp_file.replace(COORDINATE_CACHE_FILE)
+
+
+# =========================================================
+# GEOCODE MARKET
+# =========================================================
+
+def get_market_coordinates(
+    session,
+    market_name,
+    district,
+    taluka,
+    cache
+):
+
+    cache_key = (
+        str(market_name).strip()
+        + "|"
+        + str(district).strip()
+        + "|"
+        + str(taluka).strip()
+    )
+
+    now = datetime.now(timezone.utc)
+
+    cached = cache.get(cache_key)
+
+    if isinstance(cached, dict):
+
+        try:
+
+            checked_at = datetime.fromisoformat(
+                cached.get("checked_at", "").replace(
+                    "Z", "+00:00"
+                )
             )
 
-            unmapped[key] = {
-                "market": key[0],
-                "code": key[1]
+            age_days = (
+                now - checked_at
+            ).total_seconds() / 86400
+
+            latitude = cached.get("latitude")
+            longitude = cached.get("longitude")
+
+            if (
+                age_days < GEOCODING_CACHE_DAYS
+                and latitude is not None
+                and longitude is not None
+            ):
+
+                return {
+                    "latitude": float(latitude),
+                    "longitude": float(longitude),
+                    "location_source": cached.get(
+                        "location_source",
+                        "OpenStreetMap Nominatim"
+                    ),
+                    "display_name": cached.get(
+                        "display_name", ""
+                    )
+                }
+
+        except Exception:
+            pass
+
+    search_parts = [
+        market_name,
+        taluka,
+        district,
+        "Maharashtra",
+        "India"
+    ]
+
+    search_query = ", ".join(
+        str(part).strip()
+        for part in search_parts
+        if str(part or "").strip()
+    )
+
+    try:
+
+        response = session.get(
+            NOMINATIM_URL,
+            params={
+                "q": search_query,
+                "format": "jsonv2",
+                "limit": 1,
+                "countrycodes": "in",
+                "addressdetails": 1
+            },
+            headers=GEOCODING_HEADERS,
+            timeout=25
+        )
+
+        response.raise_for_status()
+
+        results = response.json()
+
+        if not results:
+
+            print("Coordinates not found:", market_name)
+
+            # Do not cache unsuccessful searches.
+            return {
+                "latitude": None,
+                "longitude": None,
+                "location_source": "Not found",
+                "display_name": ""
             }
 
-    return list(unmapped.values())
+        item = results[0]
+
+        latitude = float(item["lat"])
+        longitude = float(item["lon"])
+
+        coordinates = {
+
+            "latitude": latitude,
+            "longitude": longitude,
+
+            "location_source": "OpenStreetMap Nominatim",
+
+            "display_name": str(
+                item.get("display_name", "")
+            )
+
+        }
+
+        cache[cache_key] = {
+            **coordinates,
+            "checked_at": now.isoformat()
+        }
+
+        save_coordinate_cache(cache)
+
+        print(
+            "Coordinates saved:",
+            market_name,
+            latitude,
+            longitude
+        )
+
+        time.sleep(GEOCODING_DELAY)
+
+        return coordinates
+
+    except Exception as error:
+
+        print(
+            "COORDINATE ERROR:",
+            market_name,
+            str(error)
+        )
+
+        return {
+            "latitude": None,
+            "longitude": None,
+            "location_source": "Not found",
+            "display_name": ""
+        }
+
+
+# =========================================================
+# BUILD MARKET MASTER LIST
+# =========================================================
+
+def build_market_master(
+    session,
+    markets,
+    records,
+    location_map,
+    india_today
+):
+
+    print()
+    print("BUILDING APMC MARKET MASTER LIST...")
+
+    coordinate_cache = load_coordinate_cache()
+
+    market_master = []
+
+    for index, market in enumerate(markets, start=1):
+
+        market_name = str(market["text"]).strip()
+        market_code = str(market["value"]).strip()
+
+        location = map_market_location(
+            market_name,
+            market_code,
+            location_map
+        )
+
+        market_records = [
+            record
+            for record in records
+            if str(
+                record.get("market_code", "")
+            ).strip() == market_code
+        ]
+
+        today_records = [
+            record
+            for record in market_records
+            if parse_market_date(
+                record.get("date", "")
+            ) == india_today
+        ]
+
+        latest_market_date = max(
+            (
+                parsed
+                for parsed in (
+                    parse_market_date(
+                        record.get("date", "")
+                    )
+                    for record in market_records
+                )
+                if parsed is not None
+            ),
+            default=None
+        )
+
+        print(
+            f"[{index}/{len(markets)}] "
+            f"Coordinates: {market_name} ({market_code})"
+        )
+
+        coordinates = get_market_coordinates(
+            session,
+            market_name,
+            location.get("district", ""),
+            location.get("taluka", ""),
+            coordinate_cache
+        )
+
+        market_master.append({
+
+            "market": market_name,
+            "market_code": market_code,
+
+            "district": location.get("district", ""),
+            "taluka": location.get("taluka", ""),
+
+            "latitude": coordinates["latitude"],
+            "longitude": coordinates["longitude"],
+
+            "location_source": coordinates["location_source"],
+
+            "location_display_name": coordinates.get(
+                "display_name", ""
+            ),
+
+            "has_prices": len(today_records) > 0,
+
+            "today_records_count": len(today_records),
+
+            "total_records_count": len(market_records),
+
+            "latest_price_date": (
+                latest_market_date.strftime("%d/%m/%Y")
+                if latest_market_date else ""
+            )
+
+        })
+
+    save_coordinate_cache(coordinate_cache)
+
+    with_prices = sum(
+        1 for item in market_master
+        if item["has_prices"]
+    )
+
+    without_prices = sum(
+        1 for item in market_master
+        if not item["has_prices"]
+    )
+
+    without_coordinates = sum(
+        1 for item in market_master
+        if item["latitude"] is None
+        or item["longitude"] is None
+    )
+
+    unmapped = sum(
+        1 for item in market_master
+        if not item["district"]
+        or not item["taluka"]
+    )
+
+    print()
+    print("MARKET MASTER SUMMARY")
+    print("Total markets:", len(market_master))
+    print("Markets with today's prices:", with_prices)
+    print("Markets without today's prices:", without_prices)
+    print("Markets without coordinates:", without_coordinates)
+    print("Incomplete district/taluka:", unmapped)
+
+    return market_master
+
+
+# =========================================================
+# UNMAPPED MARKETS
+# =========================================================
+
+def get_unmapped_markets_from_master(markets):
+
+    result = []
+
+    for market in markets:
+
+        if (
+            not market.get("district")
+            or not market.get("taluka")
+        ):
+
+            result.append({
+
+                "market": market.get("market", ""),
+                "code": market.get("market_code", ""),
+                "district": market.get("district", ""),
+                "taluka": market.get("taluka", "")
+
+            })
+
+    return result
 
 
 # =========================================================
@@ -693,7 +1114,9 @@ def save_json_safely(output):
         indent=2
     )
 
-    temp_file = Path(str(OUTPUT_FILE) + ".tmp")
+    temp_file = Path(
+        str(OUTPUT_FILE) + ".tmp"
+    )
 
     temp_file.write_text(
         json_text,
@@ -705,10 +1128,16 @@ def save_json_safely(output):
     )
 
     if not isinstance(check_data.get("records"), list):
-        raise RuntimeError("Temporary JSON verification failed.")
+        raise RuntimeError("Records verification failed.")
+
+    if not isinstance(check_data.get("markets"), list):
+        raise RuntimeError("Markets verification failed.")
 
     if len(check_data["records"]) != output["total_records"]:
         raise RuntimeError("Record count verification failed.")
+
+    if len(check_data["markets"]) != output["total_markets"]:
+        raise RuntimeError("Market count verification failed.")
 
     if OUTPUT_FILE.exists():
 
@@ -718,64 +1147,6 @@ def save_json_safely(output):
         )
 
     temp_file.replace(OUTPUT_FILE)
-
-
-# =========================================================
-# MARKET DATE HELPERS (INDIA)
-# =========================================================
-
-def parse_market_date(value):
-
-    value = str(value or "").strip()
-
-    for fmt in ("%d/%m/%Y", "%d-%m-%Y"):
-        try:
-            return datetime.strptime(value, fmt).date()
-        except ValueError:
-            pass
-
-    return None
-
-
-def get_price_date_summary(records):
-
-    india_today = datetime.now(
-        ZoneInfo("Asia/Kolkata")
-    ).date()
-
-    dated_records = []
-
-    for record in records:
-        parsed = parse_market_date(record.get("date", ""))
-
-        if parsed:
-            dated_records.append((parsed, record))
-
-    latest_date = max(
-        (item[0] for item in dated_records),
-        default=None
-    )
-
-    today_records = [
-        record for parsed, record in dated_records
-        if parsed == india_today
-    ]
-
-    today_markets = {
-        str(record.get("market_code", "")).strip()
-        for record in today_records
-        if record.get("market_code")
-    }
-
-    return {
-        "india_date": india_today.strftime("%d/%m/%Y"),
-        "latest_price_date": (
-            latest_date.strftime("%d/%m/%Y")
-            if latest_date else ""
-        ),
-        "today_records_count": len(today_records),
-        "today_markets_count": len(today_markets)
-    }
 
 
 # =========================================================
@@ -802,13 +1173,15 @@ def main():
         page.raise_for_status()
 
         markets = load_market_codes(session)
+
         location_map = load_location_map()
 
         for index, market in enumerate(markets, start=1):
 
             print(
                 f"[{index}/{len(markets)}] "
-                f"Fetching {market['text']} ({market['value']})"
+                f"Fetching {market['text']} "
+                f"({market['value']})"
             )
 
             try:
@@ -820,6 +1193,7 @@ def main():
                 )
 
                 new_records.extend(records)
+
                 successful_markets += 1
 
                 print("Prices found:", len(records))
@@ -827,79 +1201,153 @@ def main():
             except Exception as error:
 
                 failed_markets.append({
+
                     "market": market["text"],
                     "code": market["value"],
                     "error": str(error)
+
                 })
 
                 print("FAILED:", market["text"], error)
 
             time.sleep(REQUEST_DELAY)
 
-    if not new_records:
-        raise RuntimeError(
-            "No MSAMB price records received. "
-            "Previous JSON was not changed."
+        if not new_records:
+
+            raise RuntimeError(
+                "No MSAMB price records received. "
+                "Previous JSON was not changed."
+            )
+
+        if successful_markets < int(len(markets) * 0.90):
+
+            raise RuntimeError(
+                "More than 10% of markets failed. "
+                "Previous JSON was not changed."
+            )
+
+        old_records = load_old_records()
+
+        all_records, added_count = merge_records(
+            old_records,
+            new_records
         )
 
-    if successful_markets < int(len(markets) * 0.90):
-        raise RuntimeError(
-            "More than 10% of markets failed. "
-            "Previous JSON was not changed."
+        all_records = update_record_locations(
+            all_records,
+            location_map
         )
 
-    old_records = load_old_records()
+        if len(all_records) < len(old_records):
 
-    all_records, added_count = merge_records(
-        old_records,
-        new_records
-    )
+            raise RuntimeError(
+                "Safety check failed. Previous JSON was not changed."
+            )
 
-    all_records = update_record_locations(
-        all_records,
-        location_map
-    )
-
-    if len(all_records) < len(old_records):
-        raise RuntimeError(
-            "Safety check failed. Previous JSON was not changed."
+        all_records.sort(
+            key=lambda record: (
+                parse_market_date(
+                    record.get("date", "")
+                ) or datetime.min.date()
+            ),
+            reverse=True
         )
 
-    all_records.sort(
-        key=lambda record: (
-            parse_market_date(record.get("date", "")) or datetime.min.date()
-        ),
-        reverse=True
+        price_date_summary = get_price_date_summary(
+            new_records
+        )
+
+        india_today = datetime.now(INDIA_TZ).date()
+
+        market_master = build_market_master(
+            session,
+            markets,
+            all_records,
+            location_map,
+            india_today
+        )
+
+    # Session closed.
+
+    unmapped = get_unmapped_markets_from_master(
+        market_master
     )
 
-    price_date_summary = get_price_date_summary(new_records)
+    markets_with_prices = sum(
+        1 for market in market_master
+        if market["has_prices"]
+    )
 
-    unmapped = get_unmapped_markets(all_records)
+    markets_without_prices = sum(
+        1 for market in market_master
+        if not market["has_prices"]
+    )
+
+    markets_without_coordinates = sum(
+        1 for market in market_master
+        if market["latitude"] is None
+        or market["longitude"] is None
+    )
 
     output = {
+
         "source": "MSAMB",
+
         "source_url": (
             "https://www.msamb.com/"
             "ApmcDetail/APMCPriceInformation"
         ),
+
         "updated_at": datetime.now(
             timezone.utc
         ).isoformat(),
+
         "india_date": price_date_summary["india_date"],
-        "latest_price_date": price_date_summary["latest_price_date"],
-        "today_records_count": price_date_summary["today_records_count"],
-        "today_markets_count": price_date_summary["today_markets_count"],
+
+        "latest_price_date": (
+            price_date_summary["latest_price_date"]
+        ),
+
+        "today_records_count": (
+            price_date_summary["today_records_count"]
+        ),
+
+        "today_markets_count": (
+            price_date_summary["today_markets_count"]
+        ),
+
         "total_records": len(all_records),
+
         "new_records": len(new_records),
+
         "new_distinct_records_added": added_count,
+
         "previous_records": len(old_records),
-        "total_markets": len(markets),
+
+        "total_markets": len(market_master),
+
         "successful_markets": successful_markets,
+
+        "markets_with_prices": markets_with_prices,
+
+        "markets_without_prices": markets_without_prices,
+
+        "markets_without_coordinates": (
+            markets_without_coordinates
+        ),
+
         "failed_markets_count": len(failed_markets),
+
         "unmapped_markets_count": len(unmapped),
+
         "failed_markets": failed_markets,
+
         "unmapped_markets": unmapped,
+
+        "markets": market_master,
+
         "records": all_records
+
     }
 
     save_json_safely(output)
@@ -908,19 +1356,41 @@ def main():
     print("====================================")
     print("MSAMB COLLECTION COMPLETE")
     print("====================================")
+
     print("Markets:", len(markets))
     print("Successful markets:", successful_markets)
     print("Failed markets:", len(failed_markets))
     print("Raw fetched rows:", len(new_records))
     print("Previous records:", len(old_records))
-    print("Distinct new rows added:", added_count)
+    print("New distinct rows:", added_count)
+
     print("India date:", price_date_summary["india_date"])
-    print("Latest price date received:", price_date_summary["latest_price_date"])
-    print("Today's price records:", price_date_summary["today_records_count"])
-    print("Markets with today's prices:", price_date_summary["today_markets_count"])
+
+    print(
+        "Latest price date:",
+        price_date_summary["latest_price_date"]
+    )
+
+    print(
+        "Today's price records:",
+        price_date_summary["today_records_count"]
+    )
+
+    print("Markets with today's prices:", markets_with_prices)
+    print("Markets without today's prices:", markets_without_prices)
+
+    print(
+        "Markets without coordinates:",
+        markets_without_coordinates
+    )
+
     print("Total saved records:", len(all_records))
     print("Unmapped markets:", len(unmapped))
+
+    print("Output:", OUTPUT_FILE)
+    print("Coordinate cache:", COORDINATE_CACHE_FILE)
     print("Backup:", BACKUP_FILE)
+
     print("====================================")
 
 
@@ -930,6 +1400,7 @@ if __name__ == "__main__":
         main()
 
     except Exception as error:
+
         print()
         print("COLLECTOR STOPPED:")
         print(str(error))
