@@ -1,80 +1,45 @@
-
-name: Update AgroVision Market Prices
+name: AgroVision Daily Market Prices
 
 on:
   workflow_dispatch:
 
   schedule:
-    - cron: "30 3 * * *"
-    - cron: "0 14 * * *"
+    - cron: '30 4,7,10 * * *'
 
 permissions:
   contents: write
 
-concurrency:
-  group: agrovision-market-price-update
-  cancel-in-progress: false
-
 jobs:
-  update-market-prices:
+  collect-market-prices:
+
     runs-on: ubuntu-latest
 
+    timeout-minutes: 45
+
     steps:
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          ref: main
 
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.11'
 
-      - name: Install requirements
+      - name: Install dependencies
         run: |
-          pip install requests beautifulsoup4
+          python -m pip install --upgrade requests beautifulsoup4
 
-      - name: Collect market prices
+      - name: Collect MSAMB market prices
         run: |
           python collector.py
 
-      - name: Commit and push market prices
-        shell: bash
+      - name: Commit updated market prices
         run: |
-          set -e
-
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-
-          git add market_prices.json
-
-          if [ -f market_prices_backup.json ]; then
-            git add market_prices_backup.json
-          fi
-
-          if git diff --cached --quiet; then
-            echo "No JSON changes."
-            exit 0
-          fi
-
-          git commit -m "Update AgroVision market prices"
-
-          BRANCH="${GITHUB_REF_NAME}"
-
-          for attempt in 1 2 3; do
-
-            if git push origin "HEAD:${BRANCH}"; then
-              echo "Market prices updated successfully."
-              exit 0
-            fi
-
-            echo "Push failed. Rebase attempt: ${attempt}"
-
-            git fetch origin "${BRANCH}"
-
-            git pull --rebase origin "${BRANCH}"
-
-          done
-
-          echo "Unable to push changes."
-          exit 1
+          git add market_prices.json market_prices_backup.json
+          git diff --cached --quiet || git commit -m "Update daily market prices"
+          git push
