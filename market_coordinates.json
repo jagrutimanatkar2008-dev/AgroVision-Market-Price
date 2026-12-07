@@ -1,0 +1,1255 @@
+{
+  "ACHALPUR|Amravati|Achalpur": {
+    "latitude": 21.25467,
+    "longitude": 77.5086428,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Achalpur, Amravati, Maharashtra, 444806, India",
+    "checked_at": "2026-12-07T11:03:54.945393+00:00"
+  },
+  "AHILYANAGAR||": {
+    "latitude": 19.092952,
+    "longitude": 74.7493451,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ahilyanagar, Nagar Subdistrict, Ahilyanagar District, Maharashtra, 414001, India",
+    "checked_at": "2026-12-07T11:03:56.438471+00:00"
+  },
+  "AHMEDPUR||": {
+    "latitude": 18.6447571,
+    "longitude": 76.9346572,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Telgaon-Ahmedpur, Belure, Ahmadpur, Latur, Maharashtra, 413514, India",
+    "checked_at": "2026-12-07T11:03:57.998132+00:00"
+  },
+  "AKKALKUWA|Nandurbar|Akkalkuwa": {
+    "latitude": 21.5507172,
+    "longitude": 74.0180063,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rural Hospital, Akkalkuwa, NH753B, Akkalkuva, Akkalkuwa Taluka, Nandurbar, Maharashtra, 425415, India",
+    "checked_at": "2026-12-07T11:03:59.334815+00:00"
+  },
+  "AKLUJ||": {
+    "latitude": 17.8930069,
+    "longitude": 75.0204482,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Akluj, Malshiras, Solapur, Maharashtra, 413101, India",
+    "checked_at": "2026-12-07T11:04:00.863087+00:00"
+  },
+  "AKOLA|Akola|Akola": {
+    "latitude": 20.7116604,
+    "longitude": 77.002632,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Akola, Maharashtra, 444001, India",
+    "checked_at": "2026-12-07T11:04:02.190861+00:00"
+  },
+  "AKOLE|Ahilyanagar|Akole": {
+    "latitude": 19.5366025,
+    "longitude": 74.0210685,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Akole Road, Akole, Akola, Ahilyanagar District, Maharashtra, 422600, India",
+    "checked_at": "2026-12-07T11:04:03.594398+00:00"
+  },
+  "ALIBAG|Raigad|Alibag": {
+    "latitude": 18.6391092,
+    "longitude": 72.8717996,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Alibag Beach, Alibag, Alibag Taluka, Raigad, Maharashtra, 402200, India",
+    "checked_at": "2026-12-07T11:04:05.082049+00:00"
+  },
+  "AMALNER|Jalgaon|Amalner": {
+    "latitude": 21.0493189,
+    "longitude": 75.0573385,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Amalner, Railway Corters Road, Amalner, Jalgaon, Maharashtra, 425400, India",
+    "checked_at": "2026-12-07T11:04:06.675224+00:00"
+  },
+  "AMBEJOGAI|Beed|Ambejogai": {
+    "latitude": 18.7318232,
+    "longitude": 76.3854836,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ambajogai, Ambejogai, Beed, Maharashtra, 431517, India",
+    "checked_at": "2026-12-07T11:04:08.041241+00:00"
+  },
+  "AMRAVATI|Amravati|Amravati": {
+    "latitude": 21.0857492,
+    "longitude": 77.666978,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Amravati, Maharashtra, 444801, India",
+    "checked_at": "2026-12-07T11:04:09.542572+00:00"
+  },
+  "ARMORI|Gadchiroli|Armori": {
+    "latitude": 20.4711468,
+    "longitude": 79.9794563,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Armori, Armori Taluka, Gadchiroli, Maharashtra, 441208, India",
+    "checked_at": "2026-12-07T11:04:11.699598+00:00"
+  },
+  "ARMORI-DESAIGANJ|Gadchiroli|Desaiganj": {
+    "latitude": 20.6212964,
+    "longitude": 79.9655327,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "State Bank of India, NH353C, Armori, Desaiganj (Wadasa) Taluka, Gadchiroli, Maharashtra, 441207, India",
+    "checked_at": "2026-12-07T11:04:13.210488+00:00"
+  },
+  "ARVI|Wardha|Arvi": {
+    "latitude": 20.9985516,
+    "longitude": 78.230057,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Arvi, Wardha, Maharashtra, 442200, India",
+    "checked_at": "2026-12-07T11:04:14.477910+00:00"
+  },
+  "ASHTI (Wardha)|Wardha|Ashti": {
+    "latitude": 21.2009497,
+    "longitude": 78.1865311,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ashti, Wardha, Maharashtra, 442202, India",
+    "checked_at": "2026-12-07T11:04:16.003805+00:00"
+  },
+  "ATPADI|Sangli|Atpadi": {
+    "latitude": 17.4226767,
+    "longitude": 74.9391219,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Atpadi, Sangli, Maharashtra, 415300, India",
+    "checked_at": "2026-12-07T11:04:17.579985+00:00"
+  },
+  "AURAD SHAHAJANI|Latur|Nilanga": {
+    "latitude": 18.0555297,
+    "longitude": 76.9286183,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Aurad Shahajani, Nilanga, Latur, Maharashtra, 413522, India",
+    "checked_at": "2026-12-07T11:04:18.881662+00:00"
+  },
+  "AUSA|Latur|Ausa": {
+    "latitude": 18.2510243,
+    "longitude": 76.500958,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ausa, Latur, Maharashtra, 413520, India",
+    "checked_at": "2026-12-07T11:04:20.378939+00:00"
+  },
+  "BALAPUR|Akola|Balapur": {
+    "latitude": 20.6707333,
+    "longitude": 76.7693138,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Balapur (M Cl), Balapur, Akola, Maharashtra, India",
+    "checked_at": "2026-12-07T11:04:21.991566+00:00"
+  },
+  "BARAMATI|Pune|Baramati": {
+    "latitude": 18.1478834,
+    "longitude": 74.5733979,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Baramati, Pune, Maharashtra, 413102, India",
+    "checked_at": "2026-12-07T11:04:23.336012+00:00"
+  },
+  "BARSHI|Solapur|Barshi": {
+    "latitude": 18.2341108,
+    "longitude": 75.6875109,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Barshi, Solapur, Maharashtra, 413400, India",
+    "checked_at": "2026-12-07T11:04:25.083730+00:00"
+  },
+  "BEED|Beed|Beed": {
+    "latitude": 18.9904059,
+    "longitude": 75.7542291,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Beed, Maharashtra, 431122, India",
+    "checked_at": "2026-12-07T11:04:27.570775+00:00"
+  },
+  "BHANDARA|Bhandara|Bhandara": {
+    "latitude": 21.1706698,
+    "longitude": 79.65658,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bhandara City, Bhandara Taluka, Bhandara, Maharashtra, 441904, India",
+    "checked_at": "2026-12-07T11:04:29.094307+00:00"
+  },
+  "BHIVANDI|Thane|Bhiwandi": {
+    "latitude": 19.2688735,
+    "longitude": 73.0463121,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bhivandi Road, fffddss, Narpoli, Val, Bhiwandi Subdistrict, Thane, Maharashtra, 421305, India",
+    "checked_at": "2026-12-07T11:04:31.067053+00:00"
+  },
+  "BHIWAPUR|Nagpur|Bhiwapur": {
+    "latitude": 20.7638074,
+    "longitude": 79.5198922,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bhiwapur, Bhiwapur Taluka, Nagpur, Maharashtra, 441200, India",
+    "checked_at": "2026-12-07T11:04:32.380199+00:00"
+  },
+  "BHOKAR|Nanded|Bhokar": {
+    "latitude": 19.2195386,
+    "longitude": 77.668749,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bhokar, Nanded, Maharashtra, 431800, India",
+    "checked_at": "2026-12-07T11:04:33.925033+00:00"
+  },
+  "BHOKARDAN|Jalna|Bhokardan": {
+    "latitude": 20.2569753,
+    "longitude": 75.7702635,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bhokardan, Jalna, Maharashtra, 431114, India",
+    "checked_at": "2026-12-07T11:04:35.426639+00:00"
+  },
+  "BHOR|Pune|Bhor": {
+    "latitude": 18.1508064,
+    "longitude": 73.8430594,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bhor, Pune, Maharashtra, 412206, India",
+    "checked_at": "2026-12-07T11:04:36.963184+00:00"
+  },
+  "BHUSAVAL|Jalgaon|Bhusawal": {
+    "latitude": 21.0472554,
+    "longitude": 75.7880594,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bhusaval Junction, SH187, Bhusawal, Jalgaon, Maharashtra, 425200, India",
+    "checked_at": "2026-12-07T11:04:38.576709+00:00"
+  },
+  "CHAKUR|Latur|Chakur": {
+    "latitude": 18.5174717,
+    "longitude": 76.8766202,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chakur, Latur, Maharashtra, 413513, India",
+    "checked_at": "2026-12-07T11:04:40.714715+00:00"
+  },
+  "CHALISGAON|Jalgaon|Chalisgaon": {
+    "latitude": 20.4626213,
+    "longitude": 75.0069134,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chalisgaon, Jalgaon, Maharashtra, India",
+    "checked_at": "2026-12-07T11:04:42.237033+00:00"
+  },
+  "CHAMORSHI|Gadchiroli|Chamorshi": {
+    "latitude": 19.9370829,
+    "longitude": 79.8893906,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chamorshi, Chamorshi Taluka, Gadchiroli, Maharashtra, 442603, India",
+    "checked_at": "2026-12-07T11:04:43.733447+00:00"
+  },
+  "CHANDRAPUR|Chandrapur|Chandrapur": {
+    "latitude": 19.9508161,
+    "longitude": 79.2986673,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chandrapur, Chandrapur Taluka, Chandrapur, Maharashtra, 442401, India",
+    "checked_at": "2026-12-07T11:04:45.236978+00:00"
+  },
+  "CHANDVAD|Nashik|Chandvad": {
+    "latitude": 20.3290645,
+    "longitude": 74.2384137,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "SDH Chandvad, NH752G, Chandvad, Chandwad Taluka, Nashik, Maharashtra, 423101, India",
+    "checked_at": "2026-12-07T11:04:47.575984+00:00"
+  },
+  "CHHATRAPATI SAMBHAJINAGAR|Chhatrapati Sambhajinagar|Chhatrapati Sambhajinagar": {
+    "latitude": 19.877263,
+    "longitude": 75.3390241,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chhatrapati Sambhajinagar, Maharashtra, 431002, India",
+    "checked_at": "2026-12-07T11:04:49.739630+00:00"
+  },
+  "CHIKHALI|Buldhana|Chikhli": {
+    "latitude": 20.3263099,
+    "longitude": 76.2232094,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chandhai Pr.chikhali, Chikhli, Buldhana, Maharashtra, India",
+    "checked_at": "2026-12-07T11:04:51.089010+00:00"
+  },
+  "CHIMUR|Chandrapur|Chimur": {
+    "latitude": 20.4942258,
+    "longitude": 79.373825,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chimur, Chimur Taluka, Chandrapur, Maharashtra, 442903, India",
+    "checked_at": "2026-12-07T11:04:52.375718+00:00"
+  },
+  "CHOPDA|Jalgaon|Chopda": {
+    "latitude": 21.2471857,
+    "longitude": 75.2989555,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Chopda, Jalgaon, Maharashtra, India",
+    "checked_at": "2026-12-07T11:04:53.705600+00:00"
+  },
+  "DEULGAON RAJA|Buldhana|Deulgaon Raja": {
+    "latitude": 20.0151691,
+    "longitude": 76.0353471,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Deulgaon Raja, Buldhana, Maharashtra, 443204, India",
+    "checked_at": "2026-12-07T11:04:55.201920+00:00"
+  },
+  "DEVANI|Latur|Deoni": {
+    "latitude": 18.2500768,
+    "longitude": 77.1446108,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Devani, Murga.k, Wagadari, Deoni, Latur, Maharashtra, India",
+    "checked_at": "2026-12-07T11:04:57.153954+00:00"
+  },
+  "DHARASHIV|Dharashiv|Dharashiv": {
+    "latitude": 18.1853567,
+    "longitude": 76.0420253,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Dharashiv, Maharashtra, 413500, India",
+    "checked_at": "2026-12-07T11:04:58.814556+00:00"
+  },
+  "DHARMABAD|Nanded|Dharmabad": {
+    "latitude": 18.8915074,
+    "longitude": 77.8438253,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Dharmabad, Nanded, Maharashtra, 431809, India",
+    "checked_at": "2026-12-07T11:05:00.351080+00:00"
+  },
+  "DHULE|Dhule|Dhule": {
+    "latitude": 20.898,
+    "longitude": 74.7732,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Dhule, Dhule Taluka, Dhule, Maharashtra, 424001, India",
+    "checked_at": "2026-12-07T11:05:01.915353+00:00"
+  },
+  "DIGRAS|Yavatmal|Digras": {
+    "latitude": 20.1041813,
+    "longitude": 77.7167937,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Digras, Yavatmal, Maharashtra, 445203, India",
+    "checked_at": "2026-12-07T11:05:03.494163+00:00"
+  },
+  "DINDORI|Nashik|Dindori": {
+    "latitude": 20.2037292,
+    "longitude": 73.8325882,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Dindori, Dindori Taluka, Nashik, Maharashtra, India",
+    "checked_at": "2026-12-07T11:05:05.052195+00:00"
+  },
+  "DONDAICHA|Dhule|Shindkheda": {
+    "latitude": 21.3312641,
+    "longitude": 74.5628682,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Dondaicha, NH753BB;NH160H, Dondaicha, Shindkheda Taluka, Dhule, Maharashtra, 425408, India",
+    "checked_at": "2026-12-07T11:05:07.035232+00:00"
+  },
+  "DUDHANI|Solapur|Akkalkot": {
+    "latitude": 17.3596886,
+    "longitude": 76.3692208,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Dudhani, Akkalkot, Solapur, Maharashtra, 413220, India",
+    "checked_at": "2026-12-07T11:05:09.107693+00:00"
+  },
+  "GADCHIROLI|Gadchiroli|Gadchiroli": {
+    "latitude": 20.1853965,
+    "longitude": 80.003509,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Gadchiroli, Gadchiroli Taluka, Gadchiroli, Maharashtra, 442605, India",
+    "checked_at": "2026-12-07T11:05:10.411426+00:00"
+  },
+  "GANGAKHED|Parbhani|Gangakhed": {
+    "latitude": 18.9692648,
+    "longitude": 76.7504256,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Gangakhed, Parbhani, Maharashtra, 431514, India",
+    "checked_at": "2026-12-07T11:05:11.619482+00:00"
+  },
+  "GANGAPUR|Chhatrapati Sambhajinagar|Gangapur": {
+    "latitude": 19.6977616,
+    "longitude": 75.0124415,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Gangapur, Chhatrapati Sambhajinagar, Maharashtra, 431109, India",
+    "checked_at": "2026-12-07T11:05:12.922782+00:00"
+  },
+  "HADGAON|Nanded|Hadgaon": {
+    "latitude": 19.4961469,
+    "longitude": 77.6588734,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Hadgaon, Nanded, Maharashtra, 431712, India",
+    "checked_at": "2026-12-07T11:05:16.042147+00:00"
+  },
+  "HIMAYATNAGAR|Nanded|Himayatnagar": {
+    "latitude": 19.4259433,
+    "longitude": 77.8768022,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Himayatnagar, Nanded, Maharashtra, 431802, India",
+    "checked_at": "2026-12-07T11:05:17.796878+00:00"
+  },
+  "HINGANGHAT|Wardha|Hinganghat": {
+    "latitude": 20.542611,
+    "longitude": 78.8331636,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Hinganghat, Nagpur Adilabad Road, Hinganghat, Wardha, Maharashtra, 442300, India",
+    "checked_at": "2026-12-07T11:05:19.136040+00:00"
+  },
+  "HINGNA|Nagpur|Hingna": {
+    "latitude": 21.0751769,
+    "longitude": 78.9683723,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Hingna, Nagpur, Maharashtra, 441110, India",
+    "checked_at": "2026-12-07T11:05:20.417847+00:00"
+  },
+  "HINGOLI|Hingoli|Hingoli": {
+    "latitude": 19.8035118,
+    "longitude": 77.1792598,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Hingoli, Maharashtra, 431513, India",
+    "checked_at": "2026-12-07T11:05:21.931493+00:00"
+  },
+  "INDAPUR|Pune|Indapur": {
+    "latitude": 18.1171342,
+    "longitude": 75.0262819,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Indapur, Pune, Maharashtra, 413106, India",
+    "checked_at": "2026-12-07T11:05:23.701546+00:00"
+  },
+  "ISLAMPUR|Sangli|Walwa": {
+    "latitude": 17.0502198,
+    "longitude": 74.2661719,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Uran Ishwarpur, Walwa, Sangli, Maharashtra, 415409, India",
+    "checked_at": "2026-12-07T11:05:25.618601+00:00"
+  },
+  "JAFRABAD|Jalna|Jafrabad": {
+    "latitude": 20.207044,
+    "longitude": 76.004013,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rural Hospital Jafrabad, SH178, Mahora, Jafferabad, Jalna, Maharashtra, 431206, India",
+    "checked_at": "2026-12-07T11:05:27.123481+00:00"
+  },
+  "JALGAON|Jalgaon|Jalgaon": {
+    "latitude": 21.0100695,
+    "longitude": 75.5696003,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Jalgaon, Maharashtra, 425001, India",
+    "checked_at": "2026-12-07T11:05:28.442253+00:00"
+  },
+  "JALNA|Jalna|Jalna": {
+    "latitude": 19.8318228,
+    "longitude": 75.8909339,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Jalna, Railway Station Road, Nariman Nagar, Jalna, Maharashtra, 431200, India",
+    "checked_at": "2026-12-07T11:05:30.178436+00:00"
+  },
+  "JAMKHED|Ahilyanagar|Jamkhed": {
+    "latitude": 18.7362095,
+    "longitude": 75.3120538,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Jamkhed, Ahilyanagar District, Maharashtra, 413200, India",
+    "checked_at": "2026-12-07T11:05:31.773457+00:00"
+  },
+  "JINTUR|Parbhani|Jintur": {
+    "latitude": 19.6060365,
+    "longitude": 76.6889565,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Jintur, Parbhani, Maharashtra, 431509, India",
+    "checked_at": "2026-12-07T11:05:33.268775+00:00"
+  },
+  "JUNNAR (NARAYANGAON)|Pune|Junnar": {
+    "latitude": 19.1226814,
+    "longitude": 73.9706925,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Golden Park, Junnar Road, Amrutnagar Road, Narayangaon, Junnar, Pune, Maharashtra, 410504, India",
+    "checked_at": "2026-12-07T11:05:35.251736+00:00"
+  },
+  "JUNNAR-OTUR|Pune|Junnar": {
+    "latitude": 19.2623731,
+    "longitude": 73.9841887,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Union Bank Of India, Maharashtra District Road 21, Otur, Junnar, Pune, Maharashtra, 412409, India",
+    "checked_at": "2026-12-07T11:05:36.594906+00:00"
+  },
+  "KALAMB (Dharashiv)|Dharashiv|Kalamb": {
+    "latitude": 18.3244859,
+    "longitude": 75.9653371,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "State Bank of India, NH63, Yedshi, Dharashiv, Maharashtra, 413405, India",
+    "checked_at": "2026-12-07T11:05:38.129093+00:00"
+  },
+  "KALMESHWAR|Nagpur|Kalmeshwar": {
+    "latitude": 21.2295891,
+    "longitude": 78.9152033,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Kalmeshwar, Nagpur Katol Road, Kalmeshwar, Kalameshwar, Nagpur, Maharashtra, 441501, India",
+    "checked_at": "2026-12-07T11:05:39.873053+00:00"
+  },
+  "KALYAN|Thane|Kalyan": {
+    "latitude": 19.2358216,
+    "longitude": 73.1308101,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Kalyan Junction, Murbad Road, Kalyan West, Kalyan, Kalyan-Dombivli, Kalyan Subdistrict, Thane, Maharashtra, 421306, India",
+    "checked_at": "2026-12-07T11:05:41.885094+00:00"
+  },
+  "KAMTHI|Nagpur|Kamptee": {
+    "latitude": 21.2152375,
+    "longitude": 79.1670383,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nagpur Kamthi Road, Kamptee, Kamptee Taluka, Nagpur, Maharashtra, 441404, India",
+    "checked_at": "2026-12-07T11:05:43.523528+00:00"
+  },
+  "KANNAD|Chhatrapati Sambhajinagar|Kannad": {
+    "latitude": 20.2654298,
+    "longitude": 75.1322409,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Kannad, Chhatrapati Sambhajinagar, Maharashtra, 431103, India",
+    "checked_at": "2026-12-07T11:05:45.047757+00:00"
+  },
+  "KARAD|Satara|Karad": {
+    "latitude": 17.2852127,
+    "longitude": 74.1822147,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Karad, Satara, Maharashtra, 415100, India",
+    "checked_at": "2026-12-07T11:05:46.580200+00:00"
+  },
+  "KARANJA||": {
+    "latitude": 20.4820707,
+    "longitude": 77.489234,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Karanja Lad, Karanja, Washim, Maharashtra, 444105, India",
+    "checked_at": "2026-12-07T11:05:48.104602+00:00"
+  },
+  "KARJAT (Raigad)|Raigad|Karjat": {
+    "latitude": 18.9085763,
+    "longitude": 73.3211364,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "State Bank of India, NH548A, Karjat, Karjat Taluka, Raigad, Maharashtra, 410201, India",
+    "checked_at": "2026-12-07T11:05:50.149812+00:00"
+  },
+  "KARMALA|Solapur|Karmala": {
+    "latitude": 18.4076112,
+    "longitude": 75.1912966,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Karmala, Solapur, Maharashtra, 413203, India",
+    "checked_at": "2026-12-07T11:05:52.236715+00:00"
+  },
+  "KATOL|Nagpur|Katol": {
+    "latitude": 21.2751818,
+    "longitude": 78.5865696,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Katol, Nagpur, Maharashtra, 441302, India",
+    "checked_at": "2026-12-07T11:05:53.748620+00:00"
+  },
+  "KHAMGAON|Buldhana|Khamgaon": {
+    "latitude": 20.7072842,
+    "longitude": 76.573176,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Khamgaon (M Cl), Khamgaon, Buldhana, Maharashtra, 444300, India",
+    "checked_at": "2026-12-07T11:05:55.257075+00:00"
+  },
+  "KHED|Pune|Khed": {
+    "latitude": 18.8528676,
+    "longitude": 73.8846758,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Khed, Pune, Maharashtra, 412205, India",
+    "checked_at": "2026-12-07T11:05:56.594962+00:00"
+  },
+  "KHED-CHAKAN|Pune|Khed": {
+    "latitude": 18.7269205,
+    "longitude": 73.8562946,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Gabriel India Limited, Pune Nashik Road, Chakan, Khed, Pune, Maharashtra, 410500, India",
+    "checked_at": "2026-12-07T11:05:58.141206+00:00"
+  },
+  "KOLHAPUR|Kolhapur|Karvir": {
+    "latitude": 16.7028412,
+    "longitude": 74.2405329,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Kolhapur, Karvir, Kolhapur, Maharashtra, 416003, India",
+    "checked_at": "2026-12-07T11:06:00.112466+00:00"
+  },
+  "KOLHAPUR-LAXMIPURI|Kolhapur|Karvir": {
+    "latitude": 16.6978351,
+    "longitude": 74.2266285,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Kolhapur Municipal Transport Head Office, Lugadi Ol Road, Laxmipuri, Rajarampuri, Kolhapur, Karvir, Kolhapur, Maharashtra, 416002, India",
+    "checked_at": "2026-12-07T11:06:01.341945+00:00"
+  },
+  "KOPARGAON|Ahilyanagar|Kopargaon": {
+    "latitude": 19.885,
+    "longitude": 74.4762,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Kopargaon, Ahilyanagar District, Maharashtra, 423601, India",
+    "checked_at": "2026-12-07T11:06:02.652328+00:00"
+  },
+  "LASALGAON|Nashik|Niphad": {
+    "latitude": 20.1426837,
+    "longitude": 74.2377507,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Lasalgaon, Niphad Taluka, Nashik, Maharashtra, 422306, India",
+    "checked_at": "2026-12-07T11:06:05.232652+00:00"
+  },
+  "LASALGAON-NIPHAD|Nashik|Niphad": {
+    "latitude": 20.1362631,
+    "longitude": 74.2248584,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rural Hospital, Lasalgaon, MDR38, Shastrinagar, Kotamgaon, Niphad Taluka, Nashik, Maharashtra, 422306, India",
+    "checked_at": "2026-12-07T11:06:06.581912+00:00"
+  },
+  "LASUR STATION|Chhatrapati Sambhajinagar|Gangapur": {
+    "latitude": 19.9263446,
+    "longitude": 75.0118617,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Lasur, SH48, Bhagthan, Gangapur, Chhatrapati Sambhajinagar, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:08.158667+00:00"
+  },
+  "LATUR|Latur|Latur": {
+    "latitude": 18.3982273,
+    "longitude": 76.5625913,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Latur, Maharashtra, 413512, India",
+    "checked_at": "2026-12-07T11:06:09.683624+00:00"
+  },
+  "LATUR-MURUD|Latur|Latur": {
+    "latitude": 18.409642,
+    "longitude": 76.4661852,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Latur Airport Terminal, NH63, Murud Akola, Latur, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:11.267162+00:00"
+  },
+  "LOHA|Nanded|Loha": {
+    "latitude": 18.956788,
+    "longitude": 77.1243154,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Loha, Nanded, Maharashtra, 431708, India",
+    "checked_at": "2026-12-07T11:06:12.615790+00:00"
+  },
+  "LONAND|Satara|Khandala": {
+    "latitude": 18.0387975,
+    "longitude": 74.186926,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Lonand, Khandala, Satara, Maharashtra, 415521, India",
+    "checked_at": "2026-12-07T11:06:14.132666+00:00"
+  },
+  "LONAR|Buldhana|Lonar": {
+    "latitude": 19.9779027,
+    "longitude": 76.5201474,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Lonar (M Cl), Lonar, Buldhana, Maharashtra, 443302, India",
+    "checked_at": "2026-12-07T11:06:15.677772+00:00"
+  },
+  "MAJALGAON|Beed|Majalgaon": {
+    "latitude": 19.1558636,
+    "longitude": 76.2142395,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rural Hospital, Majalgaon, NH61;NH548C, Manur Wasahat, Majalgaon, Beed, Maharashtra, 431131, India",
+    "checked_at": "2026-12-07T11:06:17.188067+00:00"
+  },
+  "MALEGAON|Nashik|Malegaon": {
+    "latitude": 20.5576062,
+    "longitude": 74.5246514,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Malegaon, Malegaon Taluka, Nashik, Maharashtra, 423200, India",
+    "checked_at": "2026-12-07T11:06:18.713763+00:00"
+  },
+  "MALEGAON (Washim)|Washim|Malegaon": {
+    "latitude": 20.2367604,
+    "longitude": 76.9998051,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Malegaon, Washim, Maharashtra, 444503, India",
+    "checked_at": "2026-12-07T11:06:20.120378+00:00"
+  },
+  "MALKAPUR|Buldhana|Malkapur": {
+    "latitude": 20.891958,
+    "longitude": 76.2040353,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Malkapur, NH753A, Malkapur (M Cl), Malkapur, Buldhana, Maharashtra, 443100, India",
+    "checked_at": "2026-12-07T11:06:21.944421+00:00"
+  },
+  "MANCHAR|Pune|Ambegaon": {
+    "latitude": 19.0033298,
+    "longitude": 73.942711,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Manchar, Ambegaon, Pune, Maharashtra, 410503, India",
+    "checked_at": "2026-12-07T11:06:23.495772+00:00"
+  },
+  "MANDHAL|Nagpur|Kuhi": {
+    "latitude": 20.9522941,
+    "longitude": 79.4610983,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mandhal, Kuhi Taluka, Nagpur, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:25.184199+00:00"
+  },
+  "MANGALWEDHA|Solapur|Mangalwedha": {
+    "latitude": 17.5157845,
+    "longitude": 75.4460672,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mangalwedha  Bus Station, VR18, Mangalvedha, Mangalvedhe, Solapur, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:26.704990+00:00"
+  },
+  "MANMAD|Nashik|Nandgaon": {
+    "latitude": 20.2519828,
+    "longitude": 74.4392286,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Manmad, Nandgaon Taluka, Nashik, Maharashtra, 423104, India",
+    "checked_at": "2026-12-07T11:06:29.058094+00:00"
+  },
+  "MANORA|Washim|Manora": {
+    "latitude": 20.2194355,
+    "longitude": 77.5562238,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Manora, Washim, Maharashtra, 442701, India",
+    "checked_at": "2026-12-07T11:06:30.553275+00:00"
+  },
+  "MANTHA|Jalna|Mantha": {
+    "latitude": 19.6443869,
+    "longitude": 76.3869764,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mantha, Jalna, Maharashtra, 431504, India",
+    "checked_at": "2026-12-07T11:06:31.776202+00:00"
+  },
+  "MANWAT|Parbhani|Manwath": {
+    "latitude": 19.2990519,
+    "longitude": 76.4938736,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Manwat, Manwath, Parbhani, Maharashtra, 431505, India",
+    "checked_at": "2026-12-07T11:06:32.992687+00:00"
+  },
+  "MEHKAR|Buldhana|Mehkar": {
+    "latitude": 20.1455263,
+    "longitude": 76.568463,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mehkar (M Cl), Mehkar, Buldhana, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:34.486915+00:00"
+  },
+  "MOHOL|Solapur|Mohol": {
+    "latitude": 17.8091566,
+    "longitude": 75.6443849,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mohol, Solapur, Maharashtra, 413213, India",
+    "checked_at": "2026-12-07T11:06:35.991810+00:00"
+  },
+  "MORSHI|Amravati|Morshi": {
+    "latitude": 21.3416664,
+    "longitude": 78.0140337,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Morshi, Amravati, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:37.510268+00:00"
+  },
+  "MUDKHED|Nanded|Mudkhed": {
+    "latitude": 19.1485536,
+    "longitude": 77.505293,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mudkhed, Nanded, Maharashtra, 431806, India",
+    "checked_at": "2026-12-07T11:06:38.722897+00:00"
+  },
+  "MUKHED|Nanded|Mukhed": {
+    "latitude": 18.7057087,
+    "longitude": 77.3686564,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mukhed, Nanded, Maharashtra, 431715, India",
+    "checked_at": "2026-12-07T11:06:40.246932+00:00"
+  },
+  "MUL|Chandrapur|Mul": {
+    "latitude": 20.0651224,
+    "longitude": 79.6767277,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Mul, Mul Taluka, Chandrapur, Maharashtra, 441224, India",
+    "checked_at": "2026-12-07T11:06:41.802416+00:00"
+  },
+  "MUMBAI|Mumbai|": {
+    "latitude": 19.0592671,
+    "longitude": 72.861326,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Securities Exchange Board of India, mumbai, Bandra Kurla Complex Road, Sant Dnyaneshwar Nagar, Bandra Kurla Complex, H/E Ward, Mumbai Zone 3, Mumbai, Mumbai Suburban District, Maharashtra, 400051, India",
+    "checked_at": "2026-12-07T11:06:43.109115+00:00"
+  },
+  "MURBAD|Thane|Murbad": {
+    "latitude": 19.2658667,
+    "longitude": 73.3938823,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Murbad, Murbad Subdistrict, Thane, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:45.973149+00:00"
+  },
+  "MURTIZAPUR|Akola|Murtijapur": {
+    "latitude": 20.7354621,
+    "longitude": 77.3619083,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "SDH Murtizapur, MDR12, Chikhali, Murtijapur (M Cl), Murtijapur, Akola, Maharashtra, 444107, India",
+    "checked_at": "2026-12-07T11:06:47.503745+00:00"
+  },
+  "MURUD|Raigad|Murud": {
+    "latitude": 18.3269541,
+    "longitude": 72.9549464,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Murud Beach, Murud, Murud Taluka, Raigad, Maharashtra, 402400, India",
+    "checked_at": "2026-12-07T11:06:49.045228+00:00"
+  },
+  "NAGBHID|Chandrapur|Nagbhid": {
+    "latitude": 20.5836529,
+    "longitude": 79.6784561,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nagbhid, NH353D, Nilaj, Nagbhid, Nagbhir Taluka, Chandrapur, Maharashtra, 441205, India",
+    "checked_at": "2026-12-07T11:06:50.805326+00:00"
+  },
+  "NAGPUR|Nagpur|Nagpur": {
+    "latitude": 21.1498134,
+    "longitude": 79.0820556,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nagpur City, Nagpur Urban Taluka, Nagpur, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:52.330615+00:00"
+  },
+  "NAMPUR|Nashik|Baglan": {
+    "latitude": 20.7295457,
+    "longitude": 74.3109024,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nampur, Baglan Taluka, Nashik, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:53.951170+00:00"
+  },
+  "NANDED|Nanded|Nanded": {
+    "latitude": 19.1725722,
+    "longitude": 77.2914124,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nanded, Maharashtra, India",
+    "checked_at": "2026-12-07T11:06:55.470720+00:00"
+  },
+  "NANDGAON|Nashik|Nandgaon": {
+    "latitude": 20.3094018,
+    "longitude": 74.6597622,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nandgaon, SH25, Nandgaon, Nandgaon Taluka, Nashik, Maharashtra, 423106, India",
+    "checked_at": "2026-12-07T11:06:57.012877+00:00"
+  },
+  "NANDURA|Buldhana|Nandura": {
+    "latitude": 20.8385687,
+    "longitude": 76.4603069,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nandura, NH53, Ward Number 2, Mahamdpur, Nandura, Buldhana, Maharashtra, 443404, India",
+    "checked_at": "2026-12-07T11:06:58.384994+00:00"
+  },
+  "NANDURBAR|Nandurbar|Nandurbar": {
+    "latitude": 21.3737635,
+    "longitude": 74.2445558,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nandurbar, Street Havey, Nandurbar, Nandurbar Taluka, Nandurbar, Maharashtra, 425412, India",
+    "checked_at": "2026-12-07T11:06:59.918644+00:00"
+  },
+  "NARKHED|Nagpur|Narkhed": {
+    "latitude": 21.4713218,
+    "longitude": 78.5337171,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Narkhed, Nagpur, Maharashtra, 441304, India",
+    "checked_at": "2026-12-07T11:07:01.423576+00:00"
+  },
+  "NASHIK|Nashik|Nashik": {
+    "latitude": 20.0112475,
+    "longitude": 73.7902364,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nashik, Nashik Subdistrict, Nashik, Maharashtra, 422001, India",
+    "checked_at": "2026-12-07T11:07:02.720715+00:00"
+  },
+  "NAVAPUR|Nandurbar|Navapur": {
+    "latitude": 21.1666239,
+    "longitude": 73.7725174,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Navapur, NH53, Karanji Kh, Navapur Taluka, Nandurbar, Maharashtra, 425418, India",
+    "checked_at": "2026-12-07T11:07:04.484502+00:00"
+  },
+  "NEWASA|Ahilyanagar|Newasa": {
+    "latitude": 19.5297092,
+    "longitude": 74.9498365,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shri Dnyaneshwar Mahavidyalaya Newasa, Newasa Road, Newase Phata, Nevasa, Ahilyanagar District, Maharashtra, 414603, India",
+    "checked_at": "2026-12-07T11:07:06.031267+00:00"
+  },
+  "NILANGA|Latur|Nilanga": {
+    "latitude": 18.1291893,
+    "longitude": 76.7494127,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nilanga, Latur, Maharashtra, 413521, India",
+    "checked_at": "2026-12-07T11:07:07.538520+00:00"
+  },
+  "PACHORA|Jalgaon|Pachora": {
+    "latitude": 20.667858,
+    "longitude": 75.3505158,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Pachora, Jalgaon, Maharashtra, 424200, India",
+    "checked_at": "2026-12-07T11:07:09.114004+00:00"
+  },
+  "PAITHAN|Chhatrapati Sambhajinagar|Paithan": {
+    "latitude": 19.4733594,
+    "longitude": 75.3868103,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Paithan, Chhatrapati Sambhajinagar, Maharashtra, 431107, India",
+    "checked_at": "2026-12-07T11:07:10.827094+00:00"
+  },
+  "PALAM|Parbhani|Palam": {
+    "latitude": 19.0101426,
+    "longitude": 76.9516847,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Palam, Parbhani, Maharashtra, 431720, India",
+    "checked_at": "2026-12-07T11:07:12.151616+00:00"
+  },
+  "PALUS|Sangli|Palus": {
+    "latitude": 17.0955099,
+    "longitude": 74.4515545,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Palus, Sangli, Maharashtra, 416310, India",
+    "checked_at": "2026-12-07T11:07:13.997529+00:00"
+  },
+  "PANDHARKAWADA|Yavatmal|Kelapur": {
+    "latitude": 20.0231391,
+    "longitude": 78.5477347,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Pandharkawada, Kelapur, Yavatmal, Maharashtra, 445302, India",
+    "checked_at": "2026-12-07T11:07:15.403151+00:00"
+  },
+  "PANDHARPUR|Solapur|Pandharpur": {
+    "latitude": 17.6696359,
+    "longitude": 75.3208411,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Pandharpur, SH76, Pandharpur, Solapur, Maharashtra, 413300, India",
+    "checked_at": "2026-12-07T11:07:16.910131+00:00"
+  },
+  "PANVEL|Raigad|Panvel": {
+    "latitude": 18.9910971,
+    "longitude": 73.1205846,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Panvel (Suburban), Panvel Station Road, New Panvel, Panvel, Panvel Subdistrict, Raigad, Maharashtra, 410206, India",
+    "checked_at": "2026-12-07T11:07:18.446014+00:00"
+  },
+  "PARANDA|Dharashiv|Paranda": {
+    "latitude": 18.2683477,
+    "longitude": 75.4507536,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Paranda, Dharashiv, Maharashtra, 413502, India",
+    "checked_at": "2026-12-07T11:07:20.077542+00:00"
+  },
+  "PARBHANI|Parbhani|Parbhani": {
+    "latitude": 19.2447104,
+    "longitude": 76.776084,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Parbhani, Maharashtra, India",
+    "checked_at": "2026-12-07T11:07:21.415022+00:00"
+  },
+  "PARLI-VAIJNATH|Beed|Parli": {
+    "latitude": 18.8527263,
+    "longitude": 76.5248259,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Parli-Vaijnath, NH548B, Parli, Beed, Maharashtra, 431515, India",
+    "checked_at": "2026-12-07T11:07:22.972764+00:00"
+  },
+  "PARNER|Ahilyanagar|Parner": {
+    "latitude": 19.0106744,
+    "longitude": 74.4335632,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Parner, Ahilyanagar District, Maharashtra, 414302, India",
+    "checked_at": "2026-12-07T11:07:24.486694+00:00"
+  },
+  "PAROLA|Jalgaon|Parola": {
+    "latitude": 20.8763635,
+    "longitude": 75.114759,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Parola, Jalgaon, Maharashtra, 425111, India",
+    "checked_at": "2026-12-07T11:07:25.802529+00:00"
+  },
+  "PARTUR|Jalna|Partur": {
+    "latitude": 19.5856691,
+    "longitude": 76.2139769,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Partur, Jalna, Maharashtra, 431501, India",
+    "checked_at": "2026-12-07T11:07:27.679223+00:00"
+  },
+  "PATAN|Satara|Patan": {
+    "latitude": 17.376443,
+    "longitude": 73.9003086,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Patan, Satara, Maharashtra, 415206, India",
+    "checked_at": "2026-12-07T11:07:29.241515+00:00"
+  },
+  "PATHARDI|Ahilyanagar|Pathardi": {
+    "latitude": 19.1717199,
+    "longitude": 75.174557,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Pathardi, Ahilyanagar District, Maharashtra, 414102, India",
+    "checked_at": "2026-12-07T11:07:30.913919+00:00"
+  },
+  "PATHARI|Parbhani|Pathri": {
+    "latitude": 19.260569,
+    "longitude": 76.433307,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rural Hospital, Pathari, NH61;NH548B, Pathri, Parbhani, Maharashtra, 431506, India",
+    "checked_at": "2026-12-07T11:07:32.432735+00:00"
+  },
+  "PATUR|Akola|Patur": {
+    "latitude": 20.4732928,
+    "longitude": 76.9401755,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Patur (M Cl), Patur, Akola, Maharashtra, 444500, India",
+    "checked_at": "2026-12-07T11:07:33.764505+00:00"
+  },
+  "PEN|Raigad|Pen": {
+    "latitude": 18.735385,
+    "longitude": 73.0868161,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Pen, NH66, Pen, Pen Taluka, Raigad, Maharashtra, 402107, India",
+    "checked_at": "2026-12-07T11:07:35.348837+00:00"
+  },
+  "PHALTAN|Satara|Phaltan": {
+    "latitude": 17.9907746,
+    "longitude": 74.4298834,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Phaltan, Satara, Maharashtra, 415523, India",
+    "checked_at": "2026-12-07T11:07:36.896912+00:00"
+  },
+  "PULGAON|Wardha|Deoli": {
+    "latitude": 20.7258046,
+    "longitude": 78.3176198,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Pulgaon, Deoli, Wardha, Maharashtra, 442302, India",
+    "checked_at": "2026-12-07T11:07:40.165533+00:00"
+  },
+  "PUNE|Pune|Haveli": {
+    "latitude": 18.66603,
+    "longitude": 73.7935503,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "s.s.d gange prashala krishna nagar pune, Akurdi Chikhali Road, More Wasti, Pimpri-Chinchwad, Haveli Subdistrict, Pune, Maharashtra, 412114, India",
+    "checked_at": "2026-12-07T11:07:41.672106+00:00"
+  },
+  "PUNE-MOSHI|Pune|Haveli": {
+    "latitude": 18.6879806,
+    "longitude": 73.8343544,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Narayana e-Techno School Moshi, Pune, Swaraj Barne Patil Road, Pimpri-Chinchwad, Haveli Subdistrict, Pune, Maharashtra, 411062, India",
+    "checked_at": "2026-12-07T11:07:43.715365+00:00"
+  },
+  "PUNE-PIMPRI|Pune|Haveli": {
+    "latitude": 18.6265994,
+    "longitude": 73.8033559,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Bank of India, KBS Road Flyover, Pimpri, Pimpri-Chinchwad, Haveli Subdistrict, Pune, Maharashtra, 411089, India",
+    "checked_at": "2026-12-07T11:07:45.270440+00:00"
+  },
+  "PURNA|Parbhani|Purna": {
+    "latitude": 19.1829363,
+    "longitude": 77.026731,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Purna, Parbhani, Maharashtra, 431511, India",
+    "checked_at": "2026-12-07T11:07:46.614818+00:00"
+  },
+  "RAHATA|Ahilyanagar|Rahata": {
+    "latitude": 19.718625,
+    "longitude": 74.477939,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rahata Bazartal, Rahata, Rahta, Ahilyanagar District, Maharashtra, 423107, India",
+    "checked_at": "2026-12-07T11:07:48.117677+00:00"
+  },
+  "RAHURI|Ahilyanagar|Rahuri": {
+    "latitude": 19.3891776,
+    "longitude": 74.6499061,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rahuri, Ahilyanagar District, Maharashtra, 413705, India",
+    "checked_at": "2026-12-07T11:07:49.470121+00:00"
+  },
+  "RAJURA|Chandrapur|Rajura": {
+    "latitude": 19.7849661,
+    "longitude": 79.368773,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rajura, NH353B;NH930D, Rajura, Rajura Taluka, Chandrapur, Maharashtra, India",
+    "checked_at": "2026-12-07T11:07:51.446941+00:00"
+  },
+  "RALEGAON|Yavatmal|Ralegaon": {
+    "latitude": 20.4227234,
+    "longitude": 78.5218429,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ralegaon, Yavatmal, Maharashtra, 445402, India",
+    "checked_at": "2026-12-07T11:07:52.977861+00:00"
+  },
+  "RAMTEK|Nagpur|Ramtek": {
+    "latitude": 21.3935847,
+    "longitude": 79.2999141,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ramtek, NH753, Khairi, Ramtek Taluka, Nagpur, Maharashtra, 441401, India",
+    "checked_at": "2026-12-07T11:07:54.332178+00:00"
+  },
+  "RATANAGARI|Ratnagiri|Ratnagiri": {
+    "latitude": 16.9933521,
+    "longitude": 73.2954371,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ratnagiri, Ratnagiri Taluka, Ratnagiri, Maharashtra, 415612, India",
+    "checked_at": "2026-12-07T11:07:55.751572+00:00"
+  },
+  "RAVER|Jalgaon|Raver": {
+    "latitude": 21.2222313,
+    "longitude": 76.0444182,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Raver, NH753BE, Raver, Jalgaon, Maharashtra, 425508, India",
+    "checked_at": "2026-12-07T11:07:57.315610+00:00"
+  },
+  "RISOD|Washim|Risod": {
+    "latitude": 19.9778005,
+    "longitude": 76.7897566,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Risod, Washim, Maharashtra, 444506, India",
+    "checked_at": "2026-12-07T11:07:58.839004+00:00"
+  },
+  "ROHA|Raigad|Roha": {
+    "latitude": 18.44658,
+    "longitude": 73.1238722,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Roha, NH548A, Roha, Roha Taluka, Raigad, Maharashtra, 402105, India",
+    "checked_at": "2026-12-07T11:08:00.147256+00:00"
+  },
+  "SAILU|Parbhani|Selu": {
+    "latitude": 19.4548608,
+    "longitude": 76.4388052,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Selu, Parbhani, Maharashtra, 431503, India",
+    "checked_at": "2026-12-07T11:08:01.755387+00:00"
+  },
+  "SAKRI|Dhule|Sakri": {
+    "latitude": 20.9910829,
+    "longitude": 74.3154391,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Sakri, Sakri Taluka, Dhule, Maharashtra, 424304, India",
+    "checked_at": "2026-12-07T11:08:03.290834+00:00"
+  },
+  "SAMUDRAPUR|Wardha|Samudrapur": {
+    "latitude": 20.639933,
+    "longitude": 78.9640403,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Samudrapur, Wardha, Maharashtra, 442305, India",
+    "checked_at": "2026-12-07T11:08:04.808726+00:00"
+  },
+  "SANGALI|Sangli|Miraj": {
+    "latitude": 16.8812912,
+    "longitude": 74.5836681,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Sangali- Vita Road, Sangli, Miraj, Sangli, Maharashtra, 416416, India",
+    "checked_at": "2026-12-07T11:08:06.115346+00:00"
+  },
+  "SANGAMNER|Ahilyanagar|Sangamner": {
+    "latitude": 19.5663367,
+    "longitude": 74.2112649,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Sangamner, Ahilyanagar District, Maharashtra, 422605, India",
+    "checked_at": "2026-12-07T11:08:07.660810+00:00"
+  },
+  "SANGLI-MIRAJ|Sangli|Miraj": {
+    "latitude": 16.8204309,
+    "longitude": 74.5898456,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Cognizant india, Kolhapur-Miraj Road, Sangli, Miraj, Sangli, Maharashtra, 416416, India",
+    "checked_at": "2026-12-07T11:08:09.210574+00:00"
+  },
+  "SANGOLA|Solapur|Sangola": {
+    "latitude": 17.4446579,
+    "longitude": 75.1922507,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rural Hospital, Sangola, ODR111, Ingolevasti, Ekhatapur, Sangole, Solapur, Maharashtra, 413307, India",
+    "checked_at": "2026-12-07T11:08:11.212487+00:00"
+  },
+  "SATANA|Nashik|Baglan": {
+    "latitude": 20.5991006,
+    "longitude": 74.2021078,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Satana, Baglan Taluka, Nashik, Maharashtra, 423300, India",
+    "checked_at": "2026-12-07T11:08:12.710411+00:00"
+  },
+  "SATARA|Satara|Satara": {
+    "latitude": 17.688321,
+    "longitude": 74.0041726,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Satara, Maharashtra, 415002, India",
+    "checked_at": "2026-12-07T11:08:13.955240+00:00"
+  },
+  "SAVNER|Nagpur|Savner": {
+    "latitude": 21.3847093,
+    "longitude": 78.9188075,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Saoner, Savner, Nagpur, Maharashtra, 441107, India",
+    "checked_at": "2026-12-07T11:08:15.766217+00:00"
+  },
+  "SENGAON|Hingoli|Sengaon": {
+    "latitude": 19.793942,
+    "longitude": 76.8902421,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Sengaon, Hingoli, Maharashtra, 431542, India",
+    "checked_at": "2026-12-07T11:08:17.279197+00:00"
+  },
+  "SHAHADA|Nandurbar|Shahada": {
+    "latitude": 21.5409188,
+    "longitude": 74.4716616,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shahada, Shahada Taluka, Nandurbar, Maharashtra, 425409, India",
+    "checked_at": "2026-12-07T11:08:18.797037+00:00"
+  },
+  "SHAHAPUR|Thane|Shahapur": {
+    "latitude": 19.4517936,
+    "longitude": 73.3265956,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shahapur, Shahapur Subdistrict, Thane, Maharashtra, 421601, India",
+    "checked_at": "2026-12-07T11:08:20.309622+00:00"
+  },
+  "SHEGAON|Buldhana|Shegaon": {
+    "latitude": 20.8007513,
+    "longitude": 76.6905257,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shegaon, NH548C;161G, Shegaon (R), Shegaon, Buldhana, Maharashtra, 444203, India",
+    "checked_at": "2026-12-07T11:08:21.887365+00:00"
+  },
+  "SHEVGAON|Ahilyanagar|Shevgaon": {
+    "latitude": 19.3543392,
+    "longitude": 75.2222307,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shevgaon, Ahilyanagar District, Maharashtra, 414502, India",
+    "checked_at": "2026-12-07T11:08:23.464289+00:00"
+  },
+  "SHIRPUR|Dhule|Shirpur": {
+    "latitude": 21.3527715,
+    "longitude": 74.8841836,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shirpur, Shirpur Taluka, Dhule, Maharashtra, 425405, India",
+    "checked_at": "2026-12-07T11:08:25.193055+00:00"
+  },
+  "SHIRUR|Pune|Shirur": {
+    "latitude": 18.8265886,
+    "longitude": 74.3725252,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shirur, Pune, Maharashtra, 413249, India",
+    "checked_at": "2026-12-07T11:08:27.186697+00:00"
+  },
+  "SHRIGONDA|Ahilyanagar|Shrigonda": {
+    "latitude": 18.6145198,
+    "longitude": 74.6990672,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shrigonda, Ahilyanagar District, Maharashtra, 413726, India",
+    "checked_at": "2026-12-07T11:08:30.176102+00:00"
+  },
+  "SHRIRAMPUR|Ahilyanagar|Shrirampur": {
+    "latitude": 19.6199708,
+    "longitude": 74.6546944,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Shrirampur, Ahilyanagar District, Maharashtra, 413700, India",
+    "checked_at": "2026-12-07T11:08:31.390375+00:00"
+  },
+  "SILLOD|Chhatrapati Sambhajinagar|Sillod": {
+    "latitude": 20.2997045,
+    "longitude": 75.6524885,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Sillod, Chhatrapati Sambhajinagar, Maharashtra, 431112, India",
+    "checked_at": "2026-12-07T11:08:33.143990+00:00"
+  },
+  "SINDI|Wardha|Seloo": {
+    "latitude": 20.8046434,
+    "longitude": 78.8870287,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Sindi, Seloo, Wardha, Maharashtra, 442105, India",
+    "checked_at": "2026-12-07T11:08:35.263123+00:00"
+  },
+  "SINNER|Nashik|Sinnar": {
+    "latitude": 19.8507431,
+    "longitude": 73.9847858,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "GMD ARTS BW COMMERCE SCIENCE COLLAGE ,SINNER, Pune Nashik Road, Sinnar, Sinnar Taluka, Nashik, Maharashtra, 422103, India",
+    "checked_at": "2026-12-07T11:08:36.694119+00:00"
+  },
+  "SOLAPUR|Solapur|Solapur North": {
+    "latitude": 17.6699734,
+    "longitude": 75.9008118,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Solapur, Solapur North, Solapur, Maharashtra, 413001, India",
+    "checked_at": "2026-12-07T11:08:39.537527+00:00"
+  },
+  "TALODA|Nandurbar|Taloda": {
+    "latitude": 21.5627715,
+    "longitude": 74.2123371,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Taloda, Taloda Taluka, Nandurbar, Maharashtra, 425413, India",
+    "checked_at": "2026-12-07T11:08:40.841721+00:00"
+  },
+  "TASGAON|Sangli|Tasgaon": {
+    "latitude": 17.0375853,
+    "longitude": 74.6024851,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Tasgaon, Sangli, Maharashtra, 416312, India",
+    "checked_at": "2026-12-07T11:08:42.115382+00:00"
+  }
+}
