@@ -1,19 +1,19 @@
 {
   "source": "MSAMB",
   "source_url": "https://www.msamb.com/ApmcDetail/APMCPriceInformation",
-  "updated_at": "2026-12-07T12:56:44.918362+05:30",
+  "updated_at": "2026-12-07T13:11:07.694881+05:30",
   "india_date": "07/12/2026",
   "latest_price_date": "2026-12-07",
-  "today_records_count": 41,
-  "today_markets_count": 41,
-  "total_records": 1634,
-  "new_records": 11517,
-  "previous_records": 13139,
+  "today_records_count": 48,
+  "today_markets_count": 48,
+  "total_records": 1642,
+  "new_records": 11553,
+  "previous_records": 1634,
   "total_markets": 283,
   "successful_markets": 283,
   "failed_markets_count": 0,
   "unmapped_markets_count": 106,
-  "markets_without_today_prices_count": 242,
+  "markets_without_today_prices_count": 235,
   "failed_markets": [],
   "unmapped_markets": [
     {
@@ -113,6 +113,14 @@
       "code": "00801"
     },
     {
+      "market": "ASHTI (Wardha)",
+      "code": "269"
+    },
+    {
+      "market": "PIMPALGAON BASAWANT",
+      "code": "096"
+    },
+    {
       "market": "MANGALWEDHA",
       "code": "172"
     },
@@ -175,10 +183,6 @@
     {
       "market": "MANMAD",
       "code": "066"
-    },
-    {
-      "market": "PIMPALGAON BASAWANT",
-      "code": "096"
     },
     {
       "market": "VARORA-MADHELI",
@@ -399,10 +403,6 @@
     {
       "market": "CHANDUR BAJAR",
       "code": "118"
-    },
-    {
-      "market": "ASHTI (Wardha)",
-      "code": "269"
     },
     {
       "market": "UMRANE",
@@ -1015,6 +1015,104 @@
       "modal_price": "2700",
       "district": "",
       "taluka": ""
+    },
+    {
+      "date": "2026-12-07",
+      "commodity": "सोयाबिन",
+      "market": "ASHTI (Wardha)",
+      "market_code": "269",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "75",
+      "min_price": "7320",
+      "max_price": "7320",
+      "modal_price": "7320",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "2026-12-07",
+      "commodity": "गहू",
+      "market": "KALYAN",
+      "market_code": "102",
+      "variety": "शरबती",
+      "unit": "क्विंटल",
+      "arrival": "3",
+      "min_price": "3400",
+      "max_price": "3600",
+      "modal_price": "3500",
+      "district": "Thane",
+      "taluka": "Kalyan"
+    },
+    {
+      "date": "2026-12-07",
+      "commodity": "टोमॅटो",
+      "market": "KARAD",
+      "market_code": "105",
+      "variety": "वैशाली",
+      "unit": "क्विंटल",
+      "arrival": "60",
+      "min_price": "800",
+      "max_price": "1200",
+      "modal_price": "1200",
+      "district": "Satara",
+      "taluka": "Karad"
+    },
+    {
+      "date": "2026-12-07",
+      "commodity": "कांदा",
+      "market": "PIMPALGAON BASAWANT",
+      "market_code": "096",
+      "variety": "पोळ",
+      "unit": "क्विंटल",
+      "arrival": "19950",
+      "min_price": "800",
+      "max_price": "3691",
+      "modal_price": "2850",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "2026-12-07",
+      "commodity": "सोयाबिन",
+      "market": "RAJURA",
+      "market_code": "255",
+      "variety": "पिवळा",
+      "unit": "क्विंटल",
+      "arrival": "98",
+      "min_price": "7415",
+      "max_price": "7430",
+      "modal_price": "7420",
+      "district": "Chandrapur",
+      "taluka": "Rajura"
+    },
+    {
+      "date": "2026-12-07",
+      "commodity": "कापूस",
+      "market": "RALEGAON",
+      "market_code": "241",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "5700",
+      "min_price": "9000",
+      "max_price": "9330",
+      "modal_price": "9200",
+      "district": "Yavatmal",
+      "taluka": "Ralegaon"
+    },
+    {
+      "date": "2026-12-07",
+      "commodity": "गहू",
+      "market": "TULJAPUR",
+      "market_code": "207",
+      "variety": "---",
+      "unit": "क्विंटल",
+      "arrival": "15",
+      "min_price": "2800",
+      "max_price": "4000",
+      "modal_price": "3800",
+      "district": "Dharashiv",
+      "taluka": "Tuljapur"
     },
     {
       "date": "2026-12-06",
@@ -1881,6 +1979,20 @@
       "min_price": "1000",
       "max_price": "1500",
       "modal_price": "1200",
+      "district": "",
+      "taluka": ""
+    },
+    {
+      "date": "2026-12-06",
+      "commodity": "कापूस",
+      "market": "ASHTI (Wardha)",
+      "market_code": "269",
+      "variety": "ए.के.एच. ४ - लांब स्टेपल",
+      "unit": "क्विंटल",
+      "arrival": "178",
+      "min_price": "9200",
+      "max_price": "9200",
+      "modal_price": "9200",
       "district": "",
       "taluka": ""
     },
