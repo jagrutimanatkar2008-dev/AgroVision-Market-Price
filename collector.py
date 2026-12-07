@@ -113,7 +113,7 @@ def parse_number(value):
 
     try:
         return float(value)
-    except ValueError:
+    except (ValueError, TypeError):
         return None
 
 
@@ -293,7 +293,8 @@ def map_market_location(
     locations
 ):
 
-    # First priority: verified code mapping.
+    code = clean_text(code)
+
     if code in MARKET_LOCATION_OVERRIDES:
 
         district, taluka = (
@@ -309,7 +310,7 @@ def map_market_location(
 
     candidates = {}
 
-    # Exact market name = taluka name.
+    # Exact match
     for item in locations:
 
         taluka_key = normalize(
@@ -327,7 +328,7 @@ def map_market_location(
 
     if len(candidates) == 1:
 
-        item = list(candidates.values())[0]
+        item = next(iter(candidates.values()))
 
         return {
             "district": item["district"],
@@ -340,7 +341,9 @@ def map_market_location(
             "taluka": ""
         }
 
-    # Match full taluka name in market name.
+    # Match taluka inside market name
+    candidates = {}
+
     for item in locations:
 
         taluka_key = normalize(
@@ -361,14 +364,13 @@ def map_market_location(
 
     if len(candidates) == 1:
 
-        item = list(candidates.values())[0]
+        item = next(iter(candidates.values()))
 
         return {
             "district": item["district"],
             "taluka": item["taluka"]
         }
 
-    # Ambiguous names are not guessed.
     return {
         "district": "",
         "taluka": ""
@@ -434,10 +436,7 @@ def is_date_heading(row):
 # FETCH ONE MARKET
 # =====================================================
 
-def fetch_market(
-    market,
-    locations
-):
+def fetch_market(market, locations):
 
     market_name = market["market"]
     market_code = market["code"]
@@ -493,7 +492,7 @@ def fetch_market(
             for cell in cells
         ]
 
-        # Expected columns:
+        # Expected:
         # Commodity, Variety, Unit, Arrival,
         # Minimum, Maximum, Modal
 
@@ -520,11 +519,6 @@ def fetch_market(
             continue
 
         if not current_date:
-            print(
-                "Skipped date-less record:",
-                market_name,
-                commodity
-            )
             continue
 
         records.append({
@@ -602,7 +596,7 @@ def normalize_old_records(
         if normalized_date:
             item["date"] = normalized_date
 
-        # Repair missing old mappings.
+        # Repair missing location
         if (
             not item.get("district")
             or not item.get("taluka")
@@ -610,9 +604,7 @@ def normalize_old_records(
 
             location = map_market_location(
                 item.get("market", ""),
-                clean_text(
-                    item.get("market_code", "")
-                ),
+                item.get("market_code", ""),
                 locations
             )
 
@@ -632,45 +624,81 @@ def normalize_old_records(
 
 
 # =====================================================
-# RECORD KEY AND MERGE
+# RECORD KEY
 # =====================================================
 
 def record_key(record):
+
+    # Market name is used as primary identity.
+    # This also handles older records with empty codes.
+
+    market_identity = normalize(
+        record.get("market", "")
+    )
+
+    if not market_identity:
+        market_identity = clean_text(
+            record.get("market_code", "")
+        )
 
     date = parse_date(
         record.get("date", "")
     )
 
+    district = normalize(
+        record.get("district", "")
+    )
+
+    taluka = normalize(
+        record.get("taluka", "")
+    )
+
     return "|".join([
-        clean_text(
-            record.get("market_code")
-        ),
+        market_identity,
+        district,
+        taluka,
         date,
-        normalize(
-            record.get("commodity")
-        ),
-        normalize(
-            record.get("variety")
-        ),
-        normalize(
-            record.get("unit")
-        )
+        normalize(record.get("commodity")),
+        normalize(record.get("variety")),
+        normalize(record.get("unit"))
     ])
 
 
-def merge_records(
-    old_records,
-    new_records
-):
+# =====================================================
+# MERGE WITHOUT DELETING OLD RECORDS
+# =====================================================
 
-    merged = {}
+def merge_records(old_records, new_records):
 
-    for record in old_records + new_records:
+    # Keep every old record.
+    # Do not rebuild old data using a dictionary,
+    # because that can silently remove old rows.
 
-        if not isinstance(record, dict):
+    result = [
+        dict(record)
+        for record in old_records
+        if isinstance(record, dict)
+    ]
+
+    # Index existing rows.
+    index_map = {}
+
+    for index, record in enumerate(result):
+
+        key = record_key(record)
+
+        if key.strip("|"):
+            index_map[key] = index
+
+    added_count = 0
+    updated_count = 0
+
+    for new_record in new_records:
+
+        if not isinstance(new_record, dict):
             continue
 
-        item = dict(record)
+        item = dict(new_record)
 
         normalized_date = parse_date(
             item.get("date", "")
@@ -681,19 +709,63 @@ def merge_records(
 
         key = record_key(item)
 
-        if key.strip("|"):
-            merged[key] = item
+        if not key.strip("|"):
+            continue
 
-    result = list(
-        merged.values()
-    )
+        if key in index_map:
 
+            existing_index = index_map[key]
+
+            old_item = result[existing_index]
+
+            # New values update old record.
+            # Preserve old location if new location is blank.
+
+            if not item.get("district"):
+                item["district"] = old_item.get(
+                    "district", ""
+                )
+
+            if not item.get("taluka"):
+                item["taluka"] = old_item.get(
+                    "taluka", ""
+                )
+
+            if not item.get("market_code"):
+                item["market_code"] = old_item.get(
+                    "market_code", ""
+                )
+
+            result[existing_index] = item
+            updated_count += 1
+
+        else:
+
+            index_map[key] = len(result)
+            result.append(item)
+            added_count += 1
+
+    # Sort newest first.
     result.sort(
         key=lambda item: parse_date(
             item.get("date", "")
         ),
         reverse=True
     )
+
+    print("\n========== MERGE REPORT ==========")
+    print("Old records preserved:", len(old_records))
+    print("New records received:", len(new_records))
+    print("New records added:", added_count)
+    print("Existing records updated:", updated_count)
+    print("Final records:", len(result))
+    print("==================================\n")
+
+    if len(result) < len(old_records):
+        raise RuntimeError(
+            "SAFETY ERROR: Old records were lost. "
+            "JSON was not saved."
+        )
 
     return result
 
@@ -711,9 +783,7 @@ def build_output(
     failed_markets
 ):
 
-    today = now.strftime(
-        "%Y-%m-%d"
-    )
+    today = now.strftime("%Y-%m-%d")
 
     today_records = [
         r for r in all_records
@@ -749,13 +819,18 @@ def build_output(
             or not record.get("taluka")
         ):
 
-            code = record.get(
-                "market_code",
-                ""
+            code = clean_text(
+                record.get("market_code", "")
             )
 
-            unmapped[code] = {
-                "market": record.get("market", ""),
+            name = clean_text(
+                record.get("market", "")
+            )
+
+            identity = code or name
+
+            unmapped[identity] = {
+                "market": name,
                 "code": code
             }
 
@@ -799,10 +874,9 @@ def build_output(
 
 def save_output(output):
 
-    temp_file = OUTPUT_FILE.with_suffix(
-        ".tmp"
-    )
+    temp_file = OUTPUT_FILE.with_suffix(".tmp")
 
+    # First create a complete temporary JSON.
     with open(
         temp_file,
         "w",
@@ -816,7 +890,26 @@ def save_output(output):
             indent=2
         )
 
-    # Backup only after new JSON is ready.
+    # Validate temporary JSON.
+    with open(
+        temp_file,
+        "r",
+        encoding="utf-8"
+    ) as file:
+
+        check = json.load(file)
+
+    if not isinstance(check.get("records"), list):
+        raise RuntimeError(
+            "Temporary JSON validation failed."
+        )
+
+    if len(check["records"]) != output["total_records"]:
+        raise RuntimeError(
+            "Record count validation failed."
+        )
+
+    # Backup old JSON before replacing it.
     if OUTPUT_FILE.exists():
 
         shutil.copy2(
@@ -824,7 +917,15 @@ def save_output(output):
             BACKUP_FILE
         )
 
-    temp_file.replace(
+        print(
+            "Backup created:",
+            BACKUP_FILE
+        )
+
+    temp_file.replace(OUTPUT_FILE)
+
+    print(
+        "JSON saved successfully:",
         OUTPUT_FILE
     )
 
@@ -850,6 +951,11 @@ def main():
     old_records = normalize_old_records(
         old_records,
         locations
+    )
+
+    print(
+        "Old records after normalization:",
+        len(old_records)
     )
 
     new_records = []
@@ -896,6 +1002,11 @@ def main():
 
         time.sleep(0.5)
 
+    print("\n========== COLLECTION COMPLETED ==========")
+    print("Fetched records:", len(new_records))
+    print("Failed markets:", len(failed_markets))
+    print("==========================================\n")
+
     all_records = merge_records(
         old_records,
         new_records
@@ -916,6 +1027,7 @@ def main():
     print("UPDATE COMPLETED")
     print("================================")
     print("Fetched records:", len(new_records))
+    print("Previous records:", len(old_records))
     print("Total records:", len(all_records))
     print(
         "Today's records:",
@@ -937,6 +1049,7 @@ def main():
         "Unmapped markets:",
         output["unmapped_markets_count"]
     )
+    print("================================")
 
 
 if __name__ == "__main__":
