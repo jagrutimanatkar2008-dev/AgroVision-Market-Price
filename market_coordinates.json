@@ -1251,5 +1251,47 @@
     "location_source": "OpenStreetMap Nominatim",
     "display_name": "Tasgaon, Sangli, Maharashtra, 416312, India",
     "checked_at": "2026-12-07T11:08:42.115382+00:00"
+  },
+  "VASAI|Palghar|Vasai": {
+    "latitude": 19.3305391,
+    "longitude": 72.8147546,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Vasai, MG Parulekar Marg, Vasai, Pachu Bandar, Vasai-Virar, Vasai Subdistrict, Palghar, Maharashtra, 401200, India",
+    "checked_at": "2026-12-10T20:08:32.529631+00:00"
+  },
+  "VITA|Sangli|Khanapur": {
+    "latitude": 17.271977,
+    "longitude": 74.5372841,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Vita, Khanapur, Sangli, Maharashtra, 415311, India",
+    "checked_at": "2026-12-10T20:08:33.758875+00:00"
+  },
+  "WARDHA|Wardha|Wardha": {
+    "latitude": 20.7464941,
+    "longitude": 78.5997922,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Wardha, Maharashtra, 442001, India",
+    "checked_at": "2026-12-10T20:08:35.049331+00:00"
+  },
+  "WASHIM|Washim|Washim": {
+    "latitude": 20.1029211,
+    "longitude": 77.1353872,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Washim, Maharashtra, 444505, India",
+    "checked_at": "2026-12-10T20:08:36.604065+00:00"
+  },
+  "YAWAL|Jalgaon|Yawal": {
+    "latitude": 21.1691008,
+    "longitude": 75.6993641,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Yawal, Jalgaon, Maharashtra, India",
+    "checked_at": "2026-12-10T20:08:38.617853+00:00"
+  },
+  "YEOLA|Nashik|Yeola": {
+    "latitude": 20.0226326,
+    "longitude": 74.4962262,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Yeola, NH752G, Yeola, Yeola Taluka, Nashik, Maharashtra, 423400, India",
+    "checked_at": "2026-12-10T20:08:39.891552+00:00"
   }
 }
