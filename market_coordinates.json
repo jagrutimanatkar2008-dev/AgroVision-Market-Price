@@ -1293,5 +1293,75 @@
     "location_source": "OpenStreetMap Nominatim",
     "display_name": "Yeola, NH752G, Yeola, Yeola Taluka, Nashik, Maharashtra, 423400, India",
     "checked_at": "2026-12-10T20:08:39.891552+00:00"
+  },
+  "INDAPUR-BHIGWAN||": {
+    "latitude": 18.1462392,
+    "longitude": 74.5742212,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Indapur Chowk, Bhigwan Road, Suryanagari, Samarth Nagar, Baramati, Pune, Maharashtra, 413102, India",
+    "checked_at": "2026-12-14T21:33:05.016408+00:00"
+  },
+  "TUMSAR|Bhandara|Tumsar": {
+    "latitude": 21.3870199,
+    "longitude": 79.7476574,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Tumsar Lake, Tumsar City, Tumsar Taluka, Bhandara, Maharashtra, India",
+    "checked_at": "2026-12-14T21:34:29.523630+00:00"
+  },
+  "ULHASNAGAR|Thane|Ulhasnagar": {
+    "latitude": 19.2178804,
+    "longitude": 73.1630778,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Ulhasnagar, Railway Station Road, Vitthalwadi, Ulhasnagar, Ulhasnagar Subdistrict, Thane, Maharashtra, 410209, India",
+    "checked_at": "2026-12-14T21:34:31.145257+00:00"
+  },
+  "UMARKHED|Yavatmal|Umarkhed": {
+    "latitude": 19.6001568,
+    "longitude": 77.6904744,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Umarkhed, Yavatmal, Maharashtra, 445206, India",
+    "checked_at": "2026-12-14T21:34:33.690575+00:00"
+  },
+  "UMRANE|Nashik|Deola": {
+    "latitude": 20.42407,
+    "longitude": 74.346869,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Rural Hospital, Umrane, SH8, Umbrane, Deola Taluka, Nashik, Maharashtra, 423110, India",
+    "checked_at": "2026-12-14T21:34:35.382928+00:00"
+  },
+  "VADUJ|Satara|Khatav": {
+    "latitude": 17.5950822,
+    "longitude": 74.4504661,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Vaduj, Khatav, Satara, Maharashtra, 415506, India",
+    "checked_at": "2026-12-14T21:34:36.648681+00:00"
+  },
+  "VAI|Satara|Wai": {
+    "latitude": 17.9519941,
+    "longitude": 73.8912964,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Wai, Satara, Maharashtra, 412803, India",
+    "checked_at": "2026-12-14T21:34:38.105452+00:00"
+  },
+  "VAIJAPUR|Chhatrapati Sambhajinagar|Vaijapur": {
+    "latitude": 19.9266272,
+    "longitude": 74.7286135,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Vaijapur, Chhatrapati Sambhajinagar, Maharashtra, 423700, India",
+    "checked_at": "2026-12-14T21:34:39.785977+00:00"
+  },
+  "VANI|Nashik|Dindori": {
+    "latitude": 20.3306136,
+    "longitude": 73.8894554,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Vani, Dindori Taluka, Nashik, Maharashtra, 422215, India",
+    "checked_at": "2026-12-14T21:34:41.344829+00:00"
+  },
+  "VARORA|Chandrapur|Warora": {
+    "latitude": 20.1971246,
+    "longitude": 79.0087533,
+    "location_source": "OpenStreetMap Nominatim",
+    "display_name": "Nagpur Wani Road, Sembal, Warora Taluka, Chandrapur, Maharashtra, India",
+    "checked_at": "2026-12-14T21:34:42.935369+00:00"
   }
 }
